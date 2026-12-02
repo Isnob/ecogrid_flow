@@ -27,7 +27,7 @@ class _Window:
     datacenter: DatacenterInput
     start: datetime
     hours: tuple[HourInput, ...]
-    minutes: tuple[int, ...]
+    minutes: tuple[float, ...]
     uses_estimated_price: bool
     cost_eur: float
 
@@ -62,19 +62,19 @@ def _interval_rows(
     datacenter: DatacenterInput,
     start: datetime,
     duration_minutes: int,
-) -> tuple[tuple[HourInput, ...], tuple[int, ...]] | None:
+) -> tuple[tuple[HourInput, ...], tuple[float, ...]] | None:
     """Return source hours and occupied minutes for an arbitrary start."""
 
     by_timestamp = {hour.timestamp: hour for hour in datacenter.hours}
     end = start + timedelta(minutes=duration_minutes)
     hour_start = _first_hour(start)
     selected: list[HourInput] = []
-    minutes: list[int] = []
+    minutes: list[float] = []
     while hour_start < end:
         hour_end = hour_start + timedelta(hours=1)
         overlap_start = max(start, hour_start)
         overlap_end = min(end, hour_end)
-        occupied_minutes = int((overlap_end - overlap_start).total_seconds() / 60)
+        occupied_minutes = (overlap_end - overlap_start).total_seconds() / 60
         hour = by_timestamp.get(hour_start)
         if hour is None or occupied_minutes <= 0:
             return None
@@ -87,7 +87,7 @@ def _interval_rows(
 def _cost_for_interval(
     datacenter: DatacenterInput,
     hours: tuple[HourInput, ...],
-    minutes: tuple[int, ...],
+    minutes: tuple[float, ...],
     required_power_kw: float,
 ) -> float:
     return sum(

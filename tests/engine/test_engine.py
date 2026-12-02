@@ -107,7 +107,7 @@ def test_dynamic_pue_is_used_for_warm_hours():
 
 
 def test_mid_hour_earliest_start_moves_candidate_to_next_full_hour():
-    mid_hour = START + timedelta(minutes=30)
+    mid_hour = START + timedelta(minutes=30, seconds=30)
     request = _request(
         [_datacenter("FI-1", [100, 10, 100])],
         deadline_hours=2,
@@ -120,7 +120,7 @@ def test_mid_hour_earliest_start_moves_candidate_to_next_full_hour():
     recommendation = response.recommendations[0]
     assert recommendation.recommended_start == START + timedelta(hours=1)
     assert recommendation.recommended_end == START + timedelta(hours=2)
-    assert recommendation.baseline_cost_eur == pytest.approx(6.6)
+    assert recommendation.baseline_cost_eur == pytest.approx(6.51)
     assert recommendation.estimated_cost_eur == pytest.approx(1.2)
 
 
@@ -188,8 +188,9 @@ def test_baseline_estimated_excludes_confirmed_recommendation():
 def test_no_candidate_window_returns_data_unavailable():
     request = _request(
         [_datacenter("FI-1", [10])],
-        earliest_start=START + timedelta(minutes=30),
-        baseline_start=START + timedelta(minutes=30),
+        duration_minutes=30,
+        earliest_start=START + timedelta(minutes=20),
+        baseline_start=START + timedelta(minutes=20),
         deadline_hours=1,
     )
 

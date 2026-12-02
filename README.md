@@ -58,9 +58,9 @@
 
 ## 🚀 Локальный запуск
 
-Сейчас в стеке два сервиса: `postgres` и `etl-worker` (почасовой прогноз погоды обновляется каждые 3 часа, цены ENTSO-E загружаются после ежедневной публикации около 13:00 CET).
+В стеке работают `postgres`, `etl-worker` и `api`. Воркер обновляет прогноз погоды каждые 3 часа и загружает цены ENTSO-E после ежедневной публикации около 13:00 CET.
 
-1. Скопировать настройки, вписать токен ENTSO-E в `ENTSOE_API_TOKEN` и при необходимости поменять пароль БД. Без токена погода загружается, а цены — нет:
+1. Скопировать настройки. Задать `API_TOKEN` для запросов рекомендаций и `ENTSOE_API_TOKEN` для загрузки цен. При необходимости поменять пароль БД:
    ```shell
    cp .env.example .env
    ```
@@ -69,6 +69,7 @@
    docker compose up -d
    docker compose ps
    ```
+   Готовность API проверяется по [`/health`](http://localhost:8000/health). В [Swagger UI](http://localhost:8000/docs) нажать **Authorize** и ввести значение `API_TOKEN`. Для отдельного веб-интерфейса задать его origin в `API_CORS_ORIGINS` (несколько значений через запятую).
 3. Проверить подключение к БД:
    ```shell
    docker compose exec postgres psql -U ecogrid -d ecogrid -c "SELECT datacenter_id FROM datacenters;"
@@ -77,7 +78,7 @@
    ```shell
    docker compose run --rm etl-worker python run_historical_weather.py --start-date 2023-10-01 --end-date 2026-10-20
    ```
-5. Загрузить архив цен (разово, по всем зонам; период — сутки поставки включительно):
+5. Загрузить архив цен по всем зонам за последние 21 сутки UTC для fallback. Даты в команде включительные:
    ```shell
    docker compose run --rm etl-worker python run_prices.py --start-date 2023-10-01 --end-date 2026-10-28
    ```

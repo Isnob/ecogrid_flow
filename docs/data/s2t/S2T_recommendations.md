@@ -30,7 +30,7 @@ savings  = baseline_cost − estimated_cost
 | **3** | `target_datacenter` | `string` | `"FI-HELSINKI-01"` | Площадка выбранного окна | `datacenter_id` | `VARCHAR(50)` | `NOT NULL`, FK $\to$ `datacenters` | `target_datacenter` |
 | **4** | `recommended_start` | `datetime (UTC)`| `"2026-10-25T23:00:00Z"` | Начало выбранного окна на границе часа | `recommended_start` | `TIMESTAMPTZ` | `NOT NULL` | `recommended_start` |
 | **5** | `recommended_end` | `datetime (UTC)`| `"2026-10-26T03:00:00Z"` | `recommended_start + duration_minutes` без округления | `recommended_end` | `TIMESTAMPTZ` | `NOT NULL` | `recommended_end` |
-| **6** | `hourly_costs[].pue` + `job.required_power_kw` | `float` | `2300.00` | API суммирует `power_kw × PUE × (занятые минуты / 60)` по часам окна | `estimated_energy_kwh` | `NUMERIC(12, 4)` | `NOT NULL` | *(Аналитика)* |
+| **6** | `recommendation.estimated_energy_kwh` | `float` | `2300.00` | API сохраняет значение из результата K3 | `estimated_energy_kwh` | `NUMERIC(12, 4)` | `NOT NULL` | *(Аналитика)* |
 | **7** | `estimated_cost_eur` | `float` | `112.50` | Сумма `hourly_costs[].cost_eur` (€) | `estimated_cost` | `NUMERIC(12, 4)` | `NOT NULL` | `estimated_cost_eur` |
 | **8** | `baseline_cost_eur` | `float` | `145.00` | Базовая стоимость в preferred ЦОД (€) | `baseline_cost` | `NUMERIC(12, 4)` | `NOT NULL` | `baseline_cost_eur` |
 | **9** | `estimated_savings_eur` | `float` | `32.50` | `baseline_cost − estimated_cost` | `estimated_savings` | `NUMERIC(12, 4)` | `NOT NULL` | `estimated_savings_eur` |
