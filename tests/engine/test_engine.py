@@ -190,7 +190,7 @@ def test_no_candidate_window_returns_data_unavailable():
         [_datacenter("FI-1", [10])],
         earliest_start=START + timedelta(minutes=30),
         baseline_start=START + timedelta(minutes=30),
-        deadline_hours=1,
+        deadline_hours=1.5,
     )
 
     response = recommend(request)
