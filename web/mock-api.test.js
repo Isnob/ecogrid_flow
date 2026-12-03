@@ -1,38 +1,72 @@
 'use strict';
 
 const assert = require('node:assert/strict');
-const {createRecommendationResponse} = require('./mock-api.js');
+const {createRecommendationResponse, MockApiError} = require('./mock-api.js');
 
-const response = createRecommendationResponse({
-    job_id: 'job-test',
-    duration_minutes: 180,
+const request = {
+    job_id: 'job-k4-contract',
+    duration_minutes: 150,
     required_power_kw: 80,
-    earliest_start: '2026-11-22T10:00:00.000Z',
-    deadline: '2026-11-23T10:00:00.000Z',
-    allowed_zones: ['FI', 'SE3', 'DE-LU']
-});
-assert.equal(response.recommendations.length, 1);
-assert.equal(response.recommendations[0].is_fallback, false);
-assert.equal(response.recommendations[0].target_datacenter, 'dc-helsinki-1');
-assert.equal(response.recommendations[0].recommendation_id, 1);
+    earliest_start: '2026-12-04T08:00:00Z',
+    baseline_start: '2026-12-04T09:00:00Z',
+    deadline: '2026-12-05T08:00:00Z',
+    allowed_zones: ['FI'],
+    preferred_datacenter_id: 'FI-HELSINKI-01'
+};
+
+const response = createRecommendationResponse(request);
+assert.deepEqual(Object.keys(response).sort(), ['job_id', 'reason', 'recommendations']);
+assert.equal(response.job_id, request.job_id);
 assert.equal(response.reason, null);
-assert.deepEqual(Object.keys(response).sort(), ['job_id', 'reason', 'recommendations', 'search_timelines']);
-assert.deepEqual(response.search_timelines.map(item => item.target_datacenter), [
-    'dc-helsinki-1',
-    'dc-stockholm-1',
-    'dc-frankfurt-1'
-]);
-assert.ok(response.search_timelines.every(item => item.hours.length === 24));
-assert.equal(response.search_timelines[0].hours[0].timestamp, '2026-11-22T10:00:00.000Z');
-assert.deepEqual(
-    Object.keys(response.search_timelines[0].hours[0]).sort(),
-    ['price_eur_per_mwh', 'price_is_estimated', 'temperature_c', 'timestamp']
+assert.deepEqual(response.recommendations.map(item => item.is_fallback), [false, true]);
+
+const recommendationKeys = [
+    'baseline_cost_eur', 'estimated_cost_eur', 'estimated_savings_eur',
+    'estimated_savings_percent', 'hourly_costs', 'is_fallback',
+    'recommendation_id', 'recommended_end', 'recommended_start', 'target_datacenter'
+];
+const hourlyCostKeys = [
+    'cost_eur', 'minutes', 'price_eur_per_mwh', 'price_is_estimated',
+    'pue', 'temperature_c', 'timestamp'
+];
+
+for (const item of response.recommendations) {
+    assert.deepEqual(Object.keys(item).sort(), recommendationKeys);
+    assert.equal(typeof item.recommendation_id, 'number');
+    assert.equal(item.target_datacenter, 'FI-HELSINKI-01');
+    assert.deepEqual(item.hourly_costs.map(point => point.minutes), [60, 60, 30]);
+    assert.deepEqual(Object.keys(item.hourly_costs[0]).sort(), hourlyCostKeys);
+    assert.equal(item.estimated_cost_eur, Number(item.hourly_costs.reduce((sum, point) => sum + point.cost_eur, 0).toFixed(4)));
+}
+assert.ok(response.recommendations.some(item => item.hourly_costs.some(point => point.price_eur_per_mwh < 0)));
+assert.ok(response.recommendations[1].hourly_costs.every(point => point.price_is_estimated));
+
+const noWindow = createRecommendationResponse(request, 'no_confirmed_window');
+assert.equal(noWindow.reason, 'no_confirmed_window');
+assert.equal(noWindow.recommendations.length, 1);
+assert.equal(noWindow.recommendations[0].is_fallback, true);
+assert.ok(noWindow.recommendations[0].hourly_costs.some(point => point.price_is_estimated));
+
+const baselineEstimated = createRecommendationResponse(request, 'baseline_estimated');
+assert.equal(baselineEstimated.reason, 'baseline_estimated');
+assert.equal(baselineEstimated.recommendations.length, 1);
+assert.equal(baselineEstimated.recommendations[0].is_fallback, true);
+assert.ok(baselineEstimated.recommendations[0].hourly_costs.every(point => !point.price_is_estimated));
+
+for (const [scenario, status, code] of [
+    ['401', 401, 'unauthorized'],
+    ['422', 422, 'invalid_request'],
+    ['503', 503, 'data_unavailable']
+]) {
+    assert.throws(
+        () => createRecommendationResponse(request, scenario),
+        error => error instanceof MockApiError && error.status === status && error.body.error.code === code
+    );
+}
+
+assert.throws(
+    () => createRecommendationResponse({...request, preferred_datacenter_id: 'DE-FRANKFURT-01'}),
+    error => error.status === 422 && error.body.error.details.some(detail => detail.field === 'preferred_datacenter_id')
 );
-assert.equal(typeof response.recommendations[0].hourly_costs[0].pue, 'number');
-assert.ok(new Date(response.search_timelines[0].hours.at(-1).timestamp) < new Date('2026-11-23T10:00:00.000Z'));
-assert.equal(response.recommendations[0].hourly_costs.length, 3);
-assert.ok(new Date(response.recommendations[0].recommended_start) >= new Date(response.search_timelines[0].hours[0].timestamp));
-assert.ok(new Date(response.recommendations[0].recommended_end) <= new Date('2026-11-23T10:00:00.000Z'));
-assert.ok(response.recommendations[0].estimated_cost_eur <= response.recommendations[0].baseline_cost_eur);
-assert.ok(!JSON.stringify(response).includes('Оценка, цены ещё не опубликованы'));
-console.log('Confirmed recommendation mock: OK');
+
+console.log('K4 RecommendationResponse mock: OK');

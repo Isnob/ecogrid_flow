@@ -1,131 +1,183 @@
 (function exposeMockApi(globalScope) {
     'use strict';
 
-    const PRICES_EUR_MWH = [67, 61, 54, 46, 38, 32, 29, 34, 43, 52, 58, 63];
     const DATACENTERS = {
-        FI: {id: 'dc-helsinki-1', priceOffset: -5, phase: 0},
-        SE3: {id: 'dc-stockholm-1', priceOffset: 1, phase: 2},
-        'DE-LU': {id: 'dc-frankfurt-1', priceOffset: 9, phase: 5}
+        FI: {id: 'FI-HELSINKI-01', pue: 1.15, temperature: 4},
+        'DE-LU': {id: 'DE-FRANKFURT-01', pue: 1.25, temperature: 10},
+        SE3: {id: 'SE-STOCKHOLM-01', pue: 1.15, temperature: 5}
     };
+    const DATACENTER_ZONES = Object.fromEntries(
+        Object.entries(DATACENTERS).map(([zone, datacenter]) => [datacenter.id, zone])
+    );
+    const CONFIRMED_PRICES = [46, 19, -8, 12, 35, 41, 52, 48];
+    const ESTIMATED_PRICES = [30, 14, -11, -3, 22, 29, 37, 40];
 
-    function addMinutes(value, minutes) {
-        return new Date(new Date(value).getTime() + minutes * 60000).toISOString();
-    }
-
-    function priceForHour(index, zone) {
-        const profile = DATACENTERS[zone];
-        const dayOffset = Math.floor(index / 24);
-        const basePrice = PRICES_EUR_MWH[(index + profile.phase) % PRICES_EUR_MWH.length];
-        return Math.max(12, basePrice + profile.priceOffset + ((dayOffset * 7) % 13) - 6);
-    }
-
-    function firstCandidateHour(value) {
-        const date = new Date(value);
-        const isWholeHour = date.getUTCMinutes() === 0 && date.getUTCSeconds() === 0 && date.getUTCMilliseconds() === 0;
-        date.setUTCMinutes(0, 0, 0);
-        if (!isWholeHour) date.setUTCHours(date.getUTCHours() + 1);
-        return date.toISOString();
-    }
-
-    function timelineHour(start, index, zone) {
-        const temperatureOffset = zone === 'FI' ? -3 : zone === 'SE3' ? -1 : 2;
-        return {
-            timestamp: addMinutes(start, index * 60),
-            price_eur_per_mwh: priceForHour(index, zone),
-            temperature_c: Number((6 + temperatureOffset + Math.sin(index / 4) * 3).toFixed(1)),
-            pue: zone === 'FI' ? 1.12 : zone === 'SE3' ? 1.15 : 1.2,
-            price_is_estimated: false
-        };
-    }
-
-    function buildSearchTimeline(request, zone) {
-        const startIso = firstCandidateHour(request.earliest_start);
-        const start = new Date(startIso).getTime();
-        const deadline = new Date(request.deadline).getTime();
-        const hours = Math.max(1, Math.ceil((deadline - start) / (60 * 60 * 1000)));
-        return {
-            target_datacenter: DATACENTERS[zone].id,
-            hours: Array.from({length: hours}, (_, index) => timelineHour(startIso, index, zone))
-        };
-    }
-
-    function windowCost(hours, startIndex, durationMinutes, requiredPowerKw) {
-        let minutesLeft = durationMinutes;
-        let cost = 0;
-        for (let index = startIndex; index < hours.length && minutesLeft > 0; index += 1) {
-            const occupiedMinutes = Math.min(60, minutesLeft);
-            const hour = hours[index];
-            cost += requiredPowerKw * hour.pue * hour.price_eur_per_mwh / 1000 * (occupiedMinutes / 60);
-            minutesLeft -= occupiedMinutes;
+    class MockApiError extends Error {
+        constructor(status, code, message, details = []) {
+            super(message);
+            this.name = 'MockApiError';
+            this.status = status;
+            this.body = {error: {code, message, details}};
         }
-        return cost;
     }
 
-    function findCheapestWindow(request, timelines) {
-        const deadline = new Date(request.deadline).getTime();
-        let cheapest = {timeline: timelines[0], index: 0, cost: Number.POSITIVE_INFINITY};
-        timelines.forEach(timeline => {
-            timeline.hours.forEach((hour, index) => {
-                const end = new Date(hour.timestamp).getTime() + request.duration_minutes * 60000;
-                if (end > deadline) return;
-                const cost = windowCost(timeline.hours, index, request.duration_minutes, request.required_power_kw);
-                if (cost < cheapest.cost) cheapest = {timeline, index, cost};
-            });
-        });
-        return cheapest;
+    const round = (value, digits = 4) => Number(value.toFixed(digits));
+    const addMinutes = (value, minutes) => new Date(new Date(value).getTime() + minutes * 60000);
+
+    function floorHour(value) {
+        const result = new Date(value);
+        result.setUTCMinutes(0, 0, 0);
+        return result;
     }
 
-    function buildHourlyCosts(request, hours, startIndex) {
-        let minutesLeft = request.duration_minutes;
+    function ceilHour(value) {
+        const original = new Date(value);
+        const result = floorHour(original);
+        if (result.getTime() < original.getTime()) result.setUTCHours(result.getUTCHours() + 1);
+        return result;
+    }
+
+    function requestContext(request) {
+        const details = [];
+        const allowedZones = Array.isArray(request.allowed_zones) ? request.allowed_zones : [];
+        const earliestStart = request.earliest_start ? new Date(request.earliest_start) : new Date();
+        const deadline = new Date(request.deadline);
+        const duration = request.duration_minutes;
+
+        if (typeof request.job_id !== 'string' || !request.job_id.trim() || request.job_id.length > 100) {
+            details.push({field: 'job_id', message: 'Must contain from 1 to 100 characters'});
+        }
+        if (!Number.isInteger(duration) || duration <= 0) {
+            details.push({field: 'duration_minutes', message: 'Must be a positive integer'});
+        }
+        if (typeof request.required_power_kw !== 'number' || !Number.isFinite(request.required_power_kw) || request.required_power_kw <= 0) {
+            details.push({field: 'required_power_kw', message: 'Must be greater than zero'});
+        }
+        if (!allowedZones.length || allowedZones.some(zone => !DATACENTERS[zone]) || new Set(allowedZones).size !== allowedZones.length) {
+            details.push({field: 'allowed_zones', message: 'Select unique supported zones'});
+        }
+        if (Number.isNaN(earliestStart.getTime()) || Number.isNaN(deadline.getTime()) || deadline < addMinutes(earliestStart, duration || 0)) {
+            details.push({field: 'deadline', message: 'Must allow the full duration after earliest_start'});
+        }
+        const preferredZone = request.preferred_datacenter_id && DATACENTER_ZONES[request.preferred_datacenter_id];
+        if (request.preferred_datacenter_id && (!preferredZone || !allowedZones.includes(preferredZone))) {
+            details.push({field: 'preferred_datacenter_id', message: 'Datacenter must belong to allowed_zones'});
+        }
+        const baselineStart = request.baseline_start ? new Date(request.baseline_start) : earliestStart;
+        const latestStart = addMinutes(deadline, -(duration || 0));
+        if (Number.isNaN(baselineStart.getTime()) || baselineStart < earliestStart || baselineStart > latestStart) {
+            details.push({field: 'baseline_start', message: 'Must be within the allowed execution window'});
+        }
+        if (details.length) {
+            throw new MockApiError(422, 'invalid_request', 'Invalid recommendation request', details);
+        }
+
+        const targetZone = preferredZone || allowedZones[0];
+        return {
+            ...request,
+            job_id: request.job_id.trim(),
+            earliestStart,
+            baselineStart,
+            deadline,
+            latestStart,
+            targetZone,
+            datacenter: DATACENTERS[targetZone]
+        };
+    }
+
+    function hourlyCosts(context, start, pricesEstimated) {
+        const prices = pricesEstimated ? ESTIMATED_PRICES : CONFIRMED_PRICES;
+        const end = addMinutes(start, context.duration_minutes);
         const result = [];
-        for (let index = startIndex; index < hours.length && minutesLeft > 0; index += 1) {
-            const hour = hours[index];
-            const minutes = Math.min(60, minutesLeft);
-            const cost = request.required_power_kw * hour.pue * hour.price_eur_per_mwh / 1000 * (minutes / 60);
-            result.push({...hour, minutes, cost_eur: Number(cost.toFixed(4))});
-            minutesLeft -= minutes;
+        let hour = floorHour(start);
+        let index = 0;
+
+        while (hour < end) {
+            const hourEnd = addMinutes(hour, 60);
+            const occupiedStart = Math.max(start.getTime(), hour.getTime());
+            const occupiedEnd = Math.min(end.getTime(), hourEnd.getTime());
+            const minutes = Math.round((occupiedEnd - occupiedStart) / 60000);
+            const price = prices[index % prices.length];
+            const temperature = index % 5 === 4 ? null : round(context.datacenter.temperature - index * 0.3, 1);
+            const cost = context.required_power_kw * context.datacenter.pue * price / 1000 * (minutes / 60);
+            result.push({
+                timestamp: hour.toISOString(),
+                minutes,
+                price_eur_per_mwh: price,
+                temperature_c: temperature,
+                pue: context.datacenter.pue,
+                cost_eur: round(cost),
+                price_is_estimated: pricesEstimated
+            });
+            hour = hourEnd;
+            index += 1;
         }
         return result;
     }
 
-    function createRecommendationResponse(request) {
-        const searchTimelines = request.allowed_zones.map(zone => buildSearchTimeline(request, zone));
-        const cheapest = findCheapestWindow(request, searchTimelines);
-        const recommendedStart = cheapest.timeline.hours[cheapest.index].timestamp;
-        const targetDatacenter = cheapest.timeline.target_datacenter;
-        const hourlyCosts = buildHourlyCosts(request, cheapest.timeline.hours, cheapest.index);
-        const estimatedCost = hourlyCosts.reduce((sum, point) => sum + point.cost_eur, 0);
-        const baselineCost = windowCost(searchTimelines[0].hours, 0, request.duration_minutes, request.required_power_kw);
-        const savings = baselineCost - estimatedCost;
-
+    function recommendation(context, {id, start, pricesEstimated, baselineEstimated}) {
+        const costs = hourlyCosts(context, start, pricesEstimated);
+        const baselineCosts = hourlyCosts(context, context.baselineStart, baselineEstimated);
+        const estimatedCost = round(costs.reduce((sum, point) => sum + point.cost_eur, 0));
+        const baselineCost = round(baselineCosts.reduce((sum, point) => sum + point.cost_eur, 0));
+        const savings = round(baselineCost - estimatedCost);
         return {
-            job_id: request.job_id,
-            recommendations: [{
-                recommendation_id: 1,
-                target_datacenter: targetDatacenter,
-                recommended_start: recommendedStart,
-                recommended_end: addMinutes(recommendedStart, request.duration_minutes),
-                estimated_cost_eur: estimatedCost,
-                baseline_cost_eur: baselineCost,
-                estimated_savings_eur: savings,
-                estimated_savings_percent: baselineCost === 0 ? null : savings / baselineCost * 100,
-                is_fallback: false,
-                hourly_costs: hourlyCosts
-            }],
-            reason: null,
-            search_timelines: searchTimelines.map(({target_datacenter, hours}) => ({
-                target_datacenter,
-                hours: hours.map(({timestamp, price_eur_per_mwh, temperature_c, price_is_estimated}) => ({
-                    timestamp,
-                    price_eur_per_mwh,
-                    temperature_c,
-                    price_is_estimated
-                }))
-            }))
+            recommendation_id: id,
+            target_datacenter: context.datacenter.id,
+            recommended_start: start.toISOString(),
+            recommended_end: addMinutes(start, context.duration_minutes).toISOString(),
+            estimated_cost_eur: estimatedCost,
+            baseline_cost_eur: baselineCost,
+            estimated_savings_eur: savings,
+            estimated_savings_percent: baselineCost === 0 ? null : round(savings / baselineCost * 100, 5),
+            is_fallback: pricesEstimated || baselineEstimated,
+            hourly_costs: costs
         };
     }
 
-    const api = {createRecommendationResponse};
+    function createRecommendationResponse(request, scenario = 'combined') {
+        if (scenario === '401') {
+            throw new MockApiError(401, 'unauthorized', 'Bearer token is missing or invalid');
+        }
+        const context = requestContext(request);
+        if (scenario === '422') {
+            throw new MockApiError(422, 'invalid_request', 'Invalid recommendation request', [
+                {field: 'preferred_datacenter_id', message: 'Unknown or unavailable datacenter'}
+            ]);
+        }
+        if (scenario === '503') {
+            throw new MockApiError(503, 'data_unavailable', 'Not enough price data to calculate a recommendation');
+        }
+
+        const confirmedStart = new Date(Math.min(ceilHour(context.earliestStart).getTime(), context.latestStart.getTime()));
+        const fallbackStart = new Date(Math.min(addMinutes(confirmedStart, 2 * 60).getTime(), context.latestStart.getTime()));
+
+        if (scenario === 'no_confirmed_window') {
+            return {
+                job_id: context.job_id,
+                recommendations: [recommendation(context, {id: 102, start: fallbackStart, pricesEstimated: true, baselineEstimated: false})],
+                reason: 'no_confirmed_window'
+            };
+        }
+        if (scenario === 'baseline_estimated') {
+            return {
+                job_id: context.job_id,
+                recommendations: [recommendation(context, {id: 103, start: confirmedStart, pricesEstimated: false, baselineEstimated: true})],
+                reason: 'baseline_estimated'
+            };
+        }
+
+        return {
+            job_id: context.job_id,
+            recommendations: [
+                recommendation(context, {id: 101, start: confirmedStart, pricesEstimated: false, baselineEstimated: false}),
+                recommendation(context, {id: 102, start: fallbackStart, pricesEstimated: true, baselineEstimated: false})
+            ],
+            reason: null
+        };
+    }
+
+    const api = {createRecommendationResponse, MockApiError};
     globalScope.EcoGridMockApi = api;
     if (typeof module !== 'undefined' && module.exports) module.exports = api;
 })(typeof window !== 'undefined' ? window : globalThis);
