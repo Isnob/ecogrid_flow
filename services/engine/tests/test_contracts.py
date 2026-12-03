@@ -277,6 +277,21 @@ def test_api_schemas_validate_request_response_and_error() -> None:
                     ],
                 },
             ],
+            "search_timelines": [
+                {
+                    "target_datacenter": "FI-HELSINKI-01",
+                    "hours": [
+                        {
+                            "timestamp": f"2026-11-03T{hour}:00:00Z",
+                            "price_eur_per_mwh": price,
+                            "temperature_c": temperature,
+                            "pue": 1.15,
+                            "price_is_estimated": False,
+                        }
+                        for hour, price, temperature in [(11, 39, 4.5), (12, 35, 5.0)]
+                    ],
+                },
+            ],
             "reason": None,
         },
     )

@@ -265,4 +265,6 @@ class EngineResponse(EngineModel):
 def recommend(request: EngineRequest) -> EngineResponse:
     """Return the cheapest feasible recommendation(s) for the request."""
 
-    ...
+    from .engine import recommend as calculate
+
+    return calculate(request)

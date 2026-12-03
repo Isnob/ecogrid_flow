@@ -19,7 +19,9 @@
 хронологическом порядке и не содержать дубликатов. Сетка ядра — один час.
 `duration_minutes` может быть не кратен 60: последний час тарифицируется
 пропорционально, а его фактическое количество минут передается в
-`HourCost.minutes`. Ядро не читает БД и не вызывает внешние API.
+`HourCost.minutes`. Для базового сценария используются точный `baseline_start`
+и фактическое пересечение с каждым часом, включая доли минуты. Ядро не читает
+БД и не вызывает внешние API.
 
 Дополнительные правила подготовки входа и фильтрации ЦОД:
 
@@ -83,7 +85,8 @@
 ```python
 from datetime import datetime, timezone
 
-from services.engine.contracts import EngineRequest, recommend
+from services.engine import recommend
+from services.engine.contracts import EngineRequest
 
 request = EngineRequest(
     job_id="job-123",
@@ -118,7 +121,7 @@ request = EngineRequest(
     ],
 )
 
-response = recommend(request)  # реализация появится в следующей задаче
+response = recommend(request)
 ```
 
 Для отсутствия подтвержденного окна API проверяет
