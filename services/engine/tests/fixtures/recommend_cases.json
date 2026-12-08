@@ -1,0 +1,1572 @@
+[
+  {
+    "name": "geo_FI",
+    "request": {
+      "job_id": "k3-test",
+      "duration_minutes": 60,
+      "required_power_kw": 100,
+      "earliest_start": "2026-11-26T10:00:00Z",
+      "deadline": "2026-11-26T11:00:00Z",
+      "baseline_start": "2026-11-26T10:00:00Z",
+      "preferred_datacenter_id": "FI-HELSINKI-01",
+      "allowed_zones": [
+        "FI",
+        "DE-LU",
+        "SE3"
+      ],
+      "datacenters": [
+        {
+          "datacenter_id": "FI-HELSINKI-01",
+          "zone": "FI",
+          "base_pue": 1.2,
+          "max_power_kw": 500,
+          "hours": [
+            {
+              "timestamp": "2026-11-26T10:00:00Z",
+              "price_eur_per_mwh": 20,
+              "temperature_c": 5,
+              "price_is_estimated": false
+            }
+          ]
+        },
+        {
+          "datacenter_id": "DE-FRANKFURT-01",
+          "zone": "DE-LU",
+          "base_pue": 1.2,
+          "max_power_kw": 500,
+          "hours": [
+            {
+              "timestamp": "2026-11-26T10:00:00Z",
+              "price_eur_per_mwh": 100,
+              "temperature_c": 5,
+              "price_is_estimated": false
+            }
+          ]
+        },
+        {
+          "datacenter_id": "SE-STOCKHOLM-01",
+          "zone": "SE3",
+          "base_pue": 1.2,
+          "max_power_kw": 500,
+          "hours": [
+            {
+              "timestamp": "2026-11-26T10:00:00Z",
+              "price_eur_per_mwh": 100,
+              "temperature_c": 5,
+              "price_is_estimated": false
+            }
+          ]
+        }
+      ]
+    },
+    "expected": {
+      "reason": null,
+      "recommendations": [
+        {
+          "target_datacenter": "FI-HELSINKI-01",
+          "recommended_start": "2026-11-26T10:00:00Z",
+          "estimated_cost_eur": 2.4,
+          "baseline_cost_eur": 2.4,
+          "estimated_energy_kwh": 120,
+          "minutes": [
+            60
+          ],
+          "is_fallback": false,
+          "baseline_has_estimated_price": false
+        }
+      ]
+    }
+  },
+  {
+    "name": "geo_DE-LU",
+    "request": {
+      "job_id": "k3-test",
+      "duration_minutes": 60,
+      "required_power_kw": 100,
+      "earliest_start": "2026-11-26T10:00:00Z",
+      "deadline": "2026-11-26T11:00:00Z",
+      "baseline_start": "2026-11-26T10:00:00Z",
+      "preferred_datacenter_id": "FI-HELSINKI-01",
+      "allowed_zones": [
+        "FI",
+        "DE-LU",
+        "SE3"
+      ],
+      "datacenters": [
+        {
+          "datacenter_id": "FI-HELSINKI-01",
+          "zone": "FI",
+          "base_pue": 1.2,
+          "max_power_kw": 500,
+          "hours": [
+            {
+              "timestamp": "2026-11-26T10:00:00Z",
+              "price_eur_per_mwh": 100,
+              "temperature_c": 5,
+              "price_is_estimated": false
+            }
+          ]
+        },
+        {
+          "datacenter_id": "DE-FRANKFURT-01",
+          "zone": "DE-LU",
+          "base_pue": 1.2,
+          "max_power_kw": 500,
+          "hours": [
+            {
+              "timestamp": "2026-11-26T10:00:00Z",
+              "price_eur_per_mwh": 20,
+              "temperature_c": 5,
+              "price_is_estimated": false
+            }
+          ]
+        },
+        {
+          "datacenter_id": "SE-STOCKHOLM-01",
+          "zone": "SE3",
+          "base_pue": 1.2,
+          "max_power_kw": 500,
+          "hours": [
+            {
+              "timestamp": "2026-11-26T10:00:00Z",
+              "price_eur_per_mwh": 100,
+              "temperature_c": 5,
+              "price_is_estimated": false
+            }
+          ]
+        }
+      ]
+    },
+    "expected": {
+      "reason": null,
+      "recommendations": [
+        {
+          "target_datacenter": "DE-FRANKFURT-01",
+          "recommended_start": "2026-11-26T10:00:00Z",
+          "estimated_cost_eur": 2.4,
+          "baseline_cost_eur": 12,
+          "estimated_energy_kwh": 120,
+          "minutes": [
+            60
+          ],
+          "is_fallback": false,
+          "baseline_has_estimated_price": false
+        }
+      ]
+    }
+  },
+  {
+    "name": "geo_SE3",
+    "request": {
+      "job_id": "k3-test",
+      "duration_minutes": 60,
+      "required_power_kw": 100,
+      "earliest_start": "2026-11-26T10:00:00Z",
+      "deadline": "2026-11-26T11:00:00Z",
+      "baseline_start": "2026-11-26T10:00:00Z",
+      "preferred_datacenter_id": "FI-HELSINKI-01",
+      "allowed_zones": [
+        "FI",
+        "DE-LU",
+        "SE3"
+      ],
+      "datacenters": [
+        {
+          "datacenter_id": "FI-HELSINKI-01",
+          "zone": "FI",
+          "base_pue": 1.2,
+          "max_power_kw": 500,
+          "hours": [
+            {
+              "timestamp": "2026-11-26T10:00:00Z",
+              "price_eur_per_mwh": 100,
+              "temperature_c": 5,
+              "price_is_estimated": false
+            }
+          ]
+        },
+        {
+          "datacenter_id": "DE-FRANKFURT-01",
+          "zone": "DE-LU",
+          "base_pue": 1.2,
+          "max_power_kw": 500,
+          "hours": [
+            {
+              "timestamp": "2026-11-26T10:00:00Z",
+              "price_eur_per_mwh": 100,
+              "temperature_c": 5,
+              "price_is_estimated": false
+            }
+          ]
+        },
+        {
+          "datacenter_id": "SE-STOCKHOLM-01",
+          "zone": "SE3",
+          "base_pue": 1.2,
+          "max_power_kw": 500,
+          "hours": [
+            {
+              "timestamp": "2026-11-26T10:00:00Z",
+              "price_eur_per_mwh": 20,
+              "temperature_c": 5,
+              "price_is_estimated": false
+            }
+          ]
+        }
+      ]
+    },
+    "expected": {
+      "reason": null,
+      "recommendations": [
+        {
+          "target_datacenter": "SE-STOCKHOLM-01",
+          "recommended_start": "2026-11-26T10:00:00Z",
+          "estimated_cost_eur": 2.4,
+          "baseline_cost_eur": 12,
+          "estimated_energy_kwh": 120,
+          "minutes": [
+            60
+          ],
+          "is_fallback": false,
+          "baseline_has_estimated_price": false
+        }
+      ]
+    }
+  },
+  {
+    "name": "minutes_15",
+    "request": {
+      "job_id": "k3-test",
+      "duration_minutes": 15,
+      "required_power_kw": 100,
+      "earliest_start": "2026-11-26T10:00:00Z",
+      "deadline": "2026-11-26T10:15:00Z",
+      "baseline_start": "2026-11-26T10:00:00Z",
+      "preferred_datacenter_id": "FI-HELSINKI-01",
+      "allowed_zones": [
+        "FI"
+      ],
+      "datacenters": [
+        {
+          "datacenter_id": "FI-HELSINKI-01",
+          "zone": "FI",
+          "base_pue": 1.2,
+          "max_power_kw": 500,
+          "hours": [
+            {
+              "timestamp": "2026-11-26T10:00:00Z",
+              "price_eur_per_mwh": 100,
+              "temperature_c": 5,
+              "price_is_estimated": false
+            }
+          ]
+        }
+      ]
+    },
+    "expected": {
+      "reason": null,
+      "recommendations": [
+        {
+          "target_datacenter": "FI-HELSINKI-01",
+          "recommended_start": "2026-11-26T10:00:00Z",
+          "estimated_cost_eur": 3,
+          "baseline_cost_eur": 3,
+          "estimated_energy_kwh": 30,
+          "minutes": [
+            15
+          ],
+          "is_fallback": false,
+          "baseline_has_estimated_price": false
+        }
+      ]
+    }
+  },
+  {
+    "name": "minutes_61",
+    "request": {
+      "job_id": "k3-test",
+      "duration_minutes": 61,
+      "required_power_kw": 100,
+      "earliest_start": "2026-11-26T10:00:00Z",
+      "deadline": "2026-11-26T11:01:00Z",
+      "baseline_start": "2026-11-26T10:00:00Z",
+      "preferred_datacenter_id": "FI-HELSINKI-01",
+      "allowed_zones": [
+        "FI"
+      ],
+      "datacenters": [
+        {
+          "datacenter_id": "FI-HELSINKI-01",
+          "zone": "FI",
+          "base_pue": 1.2,
+          "max_power_kw": 500,
+          "hours": [
+            {
+              "timestamp": "2026-11-26T10:00:00Z",
+              "price_eur_per_mwh": 100,
+              "temperature_c": 5,
+              "price_is_estimated": false
+            },
+            {
+              "timestamp": "2026-11-26T11:00:00Z",
+              "price_eur_per_mwh": 40,
+              "temperature_c": 5,
+              "price_is_estimated": false
+            }
+          ]
+        }
+      ]
+    },
+    "expected": {
+      "reason": null,
+      "recommendations": [
+        {
+          "target_datacenter": "FI-HELSINKI-01",
+          "recommended_start": "2026-11-26T10:00:00Z",
+          "estimated_cost_eur": 12.08,
+          "baseline_cost_eur": 12.08,
+          "estimated_energy_kwh": 122,
+          "minutes": [
+            60,
+            1
+          ],
+          "is_fallback": false,
+          "baseline_has_estimated_price": false
+        }
+      ]
+    }
+  },
+  {
+    "name": "minutes_90",
+    "request": {
+      "job_id": "k3-test",
+      "duration_minutes": 90,
+      "required_power_kw": 100,
+      "earliest_start": "2026-11-26T10:00:00Z",
+      "deadline": "2026-11-26T11:30:00Z",
+      "baseline_start": "2026-11-26T10:00:00Z",
+      "preferred_datacenter_id": "FI-HELSINKI-01",
+      "allowed_zones": [
+        "FI"
+      ],
+      "datacenters": [
+        {
+          "datacenter_id": "FI-HELSINKI-01",
+          "zone": "FI",
+          "base_pue": 1.2,
+          "max_power_kw": 500,
+          "hours": [
+            {
+              "timestamp": "2026-11-26T10:00:00Z",
+              "price_eur_per_mwh": 100,
+              "temperature_c": 5,
+              "price_is_estimated": false
+            },
+            {
+              "timestamp": "2026-11-26T11:00:00Z",
+              "price_eur_per_mwh": 40,
+              "temperature_c": 5,
+              "price_is_estimated": false
+            }
+          ]
+        }
+      ]
+    },
+    "expected": {
+      "reason": null,
+      "recommendations": [
+        {
+          "target_datacenter": "FI-HELSINKI-01",
+          "recommended_start": "2026-11-26T10:00:00Z",
+          "estimated_cost_eur": 14.4,
+          "baseline_cost_eur": 14.4,
+          "estimated_energy_kwh": 180,
+          "minutes": [
+            60,
+            30
+          ],
+          "is_fallback": false,
+          "baseline_has_estimated_price": false
+        }
+      ]
+    }
+  },
+  {
+    "name": "negative_price",
+    "request": {
+      "job_id": "k3-test",
+      "duration_minutes": 60,
+      "required_power_kw": 100,
+      "earliest_start": "2026-11-26T10:00:00Z",
+      "deadline": "2026-11-26T13:00:00Z",
+      "baseline_start": "2026-11-26T10:00:00Z",
+      "preferred_datacenter_id": "FI-HELSINKI-01",
+      "allowed_zones": [
+        "FI"
+      ],
+      "datacenters": [
+        {
+          "datacenter_id": "FI-HELSINKI-01",
+          "zone": "FI",
+          "base_pue": 1.2,
+          "max_power_kw": 500,
+          "hours": [
+            {
+              "timestamp": "2026-11-26T10:00:00Z",
+              "price_eur_per_mwh": 100,
+              "temperature_c": 5,
+              "price_is_estimated": false
+            },
+            {
+              "timestamp": "2026-11-26T11:00:00Z",
+              "price_eur_per_mwh": -50,
+              "temperature_c": 5,
+              "price_is_estimated": false
+            },
+            {
+              "timestamp": "2026-11-26T12:00:00Z",
+              "price_eur_per_mwh": 20,
+              "temperature_c": 5,
+              "price_is_estimated": false
+            }
+          ]
+        }
+      ]
+    },
+    "expected": {
+      "reason": null,
+      "recommendations": [
+        {
+          "target_datacenter": "FI-HELSINKI-01",
+          "recommended_start": "2026-11-26T11:00:00Z",
+          "estimated_cost_eur": -6,
+          "baseline_cost_eur": 12,
+          "estimated_energy_kwh": 120,
+          "minutes": [
+            60
+          ],
+          "is_fallback": false,
+          "baseline_has_estimated_price": false
+        }
+      ]
+    }
+  },
+  {
+    "name": "negative_baseline",
+    "request": {
+      "job_id": "k3-test",
+      "duration_minutes": 60,
+      "required_power_kw": 100,
+      "earliest_start": "2026-11-26T10:00:00Z",
+      "deadline": "2026-11-26T12:00:00Z",
+      "baseline_start": "2026-11-26T10:00:00Z",
+      "preferred_datacenter_id": "FI-HELSINKI-01",
+      "allowed_zones": [
+        "FI"
+      ],
+      "datacenters": [
+        {
+          "datacenter_id": "FI-HELSINKI-01",
+          "zone": "FI",
+          "base_pue": 1.2,
+          "max_power_kw": 500,
+          "hours": [
+            {
+              "timestamp": "2026-11-26T10:00:00Z",
+              "price_eur_per_mwh": -50,
+              "temperature_c": 5,
+              "price_is_estimated": false
+            },
+            {
+              "timestamp": "2026-11-26T11:00:00Z",
+              "price_eur_per_mwh": -100,
+              "temperature_c": 5,
+              "price_is_estimated": false
+            }
+          ]
+        }
+      ]
+    },
+    "expected": {
+      "reason": null,
+      "recommendations": [
+        {
+          "target_datacenter": "FI-HELSINKI-01",
+          "recommended_start": "2026-11-26T11:00:00Z",
+          "estimated_cost_eur": -12,
+          "baseline_cost_eur": -6,
+          "estimated_energy_kwh": 120,
+          "minutes": [
+            60
+          ],
+          "is_fallback": false,
+          "baseline_has_estimated_price": false
+        }
+      ]
+    }
+  },
+  {
+    "name": "zero_baseline",
+    "request": {
+      "job_id": "k3-test",
+      "duration_minutes": 60,
+      "required_power_kw": 100,
+      "earliest_start": "2026-11-26T10:00:00Z",
+      "deadline": "2026-11-26T12:00:00Z",
+      "baseline_start": "2026-11-26T10:00:00Z",
+      "preferred_datacenter_id": "FI-HELSINKI-01",
+      "allowed_zones": [
+        "FI"
+      ],
+      "datacenters": [
+        {
+          "datacenter_id": "FI-HELSINKI-01",
+          "zone": "FI",
+          "base_pue": 1.2,
+          "max_power_kw": 500,
+          "hours": [
+            {
+              "timestamp": "2026-11-26T10:00:00Z",
+              "price_eur_per_mwh": 0,
+              "temperature_c": 5,
+              "price_is_estimated": false
+            },
+            {
+              "timestamp": "2026-11-26T11:00:00Z",
+              "price_eur_per_mwh": -50,
+              "temperature_c": 5,
+              "price_is_estimated": false
+            }
+          ]
+        }
+      ]
+    },
+    "expected": {
+      "reason": null,
+      "recommendations": [
+        {
+          "target_datacenter": "FI-HELSINKI-01",
+          "recommended_start": "2026-11-26T11:00:00Z",
+          "estimated_cost_eur": -6,
+          "baseline_cost_eur": 0,
+          "estimated_energy_kwh": 120,
+          "minutes": [
+            60
+          ],
+          "is_fallback": false,
+          "baseline_has_estimated_price": false
+        }
+      ]
+    }
+  },
+  {
+    "name": "no_weather",
+    "request": {
+      "job_id": "k3-test",
+      "duration_minutes": 60,
+      "required_power_kw": 100,
+      "earliest_start": "2026-11-26T10:00:00Z",
+      "deadline": "2026-11-26T12:00:00Z",
+      "baseline_start": "2026-11-26T10:00:00Z",
+      "preferred_datacenter_id": "FI-HELSINKI-01",
+      "allowed_zones": [
+        "FI"
+      ],
+      "datacenters": [
+        {
+          "datacenter_id": "FI-HELSINKI-01",
+          "zone": "FI",
+          "base_pue": 1.2,
+          "max_power_kw": 500,
+          "hours": [
+            {
+              "timestamp": "2026-11-26T10:00:00Z",
+              "price_eur_per_mwh": 100,
+              "temperature_c": null,
+              "price_is_estimated": false
+            },
+            {
+              "timestamp": "2026-11-26T11:00:00Z",
+              "price_eur_per_mwh": 20,
+              "temperature_c": null,
+              "price_is_estimated": false
+            }
+          ]
+        }
+      ]
+    },
+    "expected": {
+      "reason": null,
+      "recommendations": [
+        {
+          "target_datacenter": "FI-HELSINKI-01",
+          "recommended_start": "2026-11-26T11:00:00Z",
+          "estimated_cost_eur": 2.4,
+          "baseline_cost_eur": 12,
+          "estimated_energy_kwh": 120,
+          "minutes": [
+            60
+          ],
+          "is_fallback": false,
+          "baseline_has_estimated_price": false
+        }
+      ]
+    }
+  },
+  {
+    "name": "confirmed_and_estimated",
+    "request": {
+      "job_id": "k3-test",
+      "duration_minutes": 60,
+      "required_power_kw": 100,
+      "earliest_start": "2026-11-26T10:00:00Z",
+      "deadline": "2026-11-26T13:00:00Z",
+      "baseline_start": "2026-11-26T10:00:00Z",
+      "preferred_datacenter_id": "FI-HELSINKI-01",
+      "allowed_zones": [
+        "FI"
+      ],
+      "datacenters": [
+        {
+          "datacenter_id": "FI-HELSINKI-01",
+          "zone": "FI",
+          "base_pue": 1.2,
+          "max_power_kw": 500,
+          "hours": [
+            {
+              "timestamp": "2026-11-26T10:00:00Z",
+              "price_eur_per_mwh": 100,
+              "temperature_c": 5,
+              "price_is_estimated": false
+            },
+            {
+              "timestamp": "2026-11-26T11:00:00Z",
+              "price_eur_per_mwh": 50,
+              "temperature_c": 5,
+              "price_is_estimated": false
+            },
+            {
+              "timestamp": "2026-11-26T12:00:00Z",
+              "price_eur_per_mwh": 10,
+              "temperature_c": 5,
+              "price_is_estimated": true
+            }
+          ]
+        }
+      ]
+    },
+    "expected": {
+      "reason": null,
+      "recommendations": [
+        {
+          "target_datacenter": "FI-HELSINKI-01",
+          "recommended_start": "2026-11-26T11:00:00Z",
+          "estimated_cost_eur": 6,
+          "baseline_cost_eur": 12,
+          "estimated_energy_kwh": 120,
+          "minutes": [
+            60
+          ],
+          "is_fallback": false,
+          "baseline_has_estimated_price": false
+        },
+        {
+          "target_datacenter": "FI-HELSINKI-01",
+          "recommended_start": "2026-11-26T12:00:00Z",
+          "estimated_cost_eur": 1.2,
+          "baseline_cost_eur": 12,
+          "estimated_energy_kwh": 120,
+          "minutes": [
+            60
+          ],
+          "is_fallback": true,
+          "baseline_has_estimated_price": false
+        }
+      ]
+    }
+  },
+  {
+    "name": "partial_estimated_window",
+    "request": {
+      "job_id": "k3-test",
+      "duration_minutes": 120,
+      "required_power_kw": 100,
+      "earliest_start": "2026-11-26T10:00:00Z",
+      "deadline": "2026-11-26T13:00:00Z",
+      "baseline_start": "2026-11-26T10:00:00Z",
+      "preferred_datacenter_id": "FI-HELSINKI-01",
+      "allowed_zones": [
+        "FI"
+      ],
+      "datacenters": [
+        {
+          "datacenter_id": "FI-HELSINKI-01",
+          "zone": "FI",
+          "base_pue": 1.2,
+          "max_power_kw": 500,
+          "hours": [
+            {
+              "timestamp": "2026-11-26T10:00:00Z",
+              "price_eur_per_mwh": 100,
+              "temperature_c": 5,
+              "price_is_estimated": false
+            },
+            {
+              "timestamp": "2026-11-26T11:00:00Z",
+              "price_eur_per_mwh": 100,
+              "temperature_c": 5,
+              "price_is_estimated": false
+            },
+            {
+              "timestamp": "2026-11-26T12:00:00Z",
+              "price_eur_per_mwh": 10,
+              "temperature_c": 5,
+              "price_is_estimated": true
+            }
+          ]
+        }
+      ]
+    },
+    "expected": {
+      "reason": null,
+      "recommendations": [
+        {
+          "target_datacenter": "FI-HELSINKI-01",
+          "recommended_start": "2026-11-26T10:00:00Z",
+          "estimated_cost_eur": 24,
+          "baseline_cost_eur": 24,
+          "estimated_energy_kwh": 240,
+          "minutes": [
+            60,
+            60
+          ],
+          "is_fallback": false,
+          "baseline_has_estimated_price": false
+        },
+        {
+          "target_datacenter": "FI-HELSINKI-01",
+          "recommended_start": "2026-11-26T11:00:00Z",
+          "estimated_cost_eur": 13.2,
+          "baseline_cost_eur": 24,
+          "estimated_energy_kwh": 240,
+          "minutes": [
+            60,
+            60
+          ],
+          "is_fallback": true,
+          "baseline_has_estimated_price": false
+        }
+      ]
+    }
+  },
+  {
+    "name": "no_confirmed_window",
+    "request": {
+      "job_id": "k3-test",
+      "duration_minutes": 60,
+      "required_power_kw": 100,
+      "earliest_start": "2026-11-26T10:00:00Z",
+      "deadline": "2026-11-26T12:00:00Z",
+      "baseline_start": "2026-11-26T10:00:00Z",
+      "preferred_datacenter_id": "FI-HELSINKI-01",
+      "allowed_zones": [
+        "FI",
+        "DE-LU"
+      ],
+      "datacenters": [
+        {
+          "datacenter_id": "FI-HELSINKI-01",
+          "zone": "FI",
+          "base_pue": 1.2,
+          "max_power_kw": 500,
+          "hours": [
+            {
+              "timestamp": "2026-11-26T10:00:00Z",
+              "price_eur_per_mwh": 100,
+              "temperature_c": 5,
+              "price_is_estimated": true
+            },
+            {
+              "timestamp": "2026-11-26T11:00:00Z",
+              "price_eur_per_mwh": 50,
+              "temperature_c": 5,
+              "price_is_estimated": true
+            }
+          ]
+        },
+        {
+          "datacenter_id": "DE-FRANKFURT-01",
+          "zone": "DE-LU",
+          "base_pue": 1.2,
+          "max_power_kw": 500,
+          "hours": [
+            {
+              "timestamp": "2026-11-26T10:00:00Z",
+              "price_eur_per_mwh": 10,
+              "temperature_c": 5,
+              "price_is_estimated": true
+            },
+            {
+              "timestamp": "2026-11-26T11:00:00Z",
+              "price_eur_per_mwh": 20,
+              "temperature_c": 5,
+              "price_is_estimated": true
+            }
+          ]
+        }
+      ]
+    },
+    "expected": {
+      "reason": "no_confirmed_window",
+      "recommendations": [
+        {
+          "target_datacenter": "DE-FRANKFURT-01",
+          "recommended_start": "2026-11-26T10:00:00Z",
+          "estimated_cost_eur": 1.2,
+          "baseline_cost_eur": 12,
+          "estimated_energy_kwh": 120,
+          "minutes": [
+            60
+          ],
+          "is_fallback": true,
+          "baseline_has_estimated_price": true
+        }
+      ]
+    }
+  },
+  {
+    "name": "baseline_estimated",
+    "request": {
+      "job_id": "k3-test",
+      "duration_minutes": 60,
+      "required_power_kw": 100,
+      "earliest_start": "2026-11-26T10:00:00Z",
+      "deadline": "2026-11-26T13:00:00Z",
+      "baseline_start": "2026-11-26T11:00:00Z",
+      "preferred_datacenter_id": "FI-HELSINKI-01",
+      "allowed_zones": [
+        "FI"
+      ],
+      "datacenters": [
+        {
+          "datacenter_id": "FI-HELSINKI-01",
+          "zone": "FI",
+          "base_pue": 1.2,
+          "max_power_kw": 500,
+          "hours": [
+            {
+              "timestamp": "2026-11-26T10:00:00Z",
+              "price_eur_per_mwh": 10,
+              "temperature_c": 5,
+              "price_is_estimated": false
+            },
+            {
+              "timestamp": "2026-11-26T11:00:00Z",
+              "price_eur_per_mwh": 100,
+              "temperature_c": 5,
+              "price_is_estimated": true
+            },
+            {
+              "timestamp": "2026-11-26T12:00:00Z",
+              "price_eur_per_mwh": 20,
+              "temperature_c": 5,
+              "price_is_estimated": true
+            }
+          ]
+        }
+      ]
+    },
+    "expected": {
+      "reason": "baseline_estimated",
+      "recommendations": [
+        {
+          "target_datacenter": "FI-HELSINKI-01",
+          "recommended_start": "2026-11-26T10:00:00Z",
+          "estimated_cost_eur": 1.2,
+          "baseline_cost_eur": 12,
+          "estimated_energy_kwh": 120,
+          "minutes": [
+            60
+          ],
+          "is_fallback": true,
+          "baseline_has_estimated_price": true
+        }
+      ]
+    }
+  },
+  {
+    "name": "data_unavailable",
+    "request": {
+      "job_id": "k3-test",
+      "duration_minutes": 60,
+      "required_power_kw": 100,
+      "earliest_start": "2026-11-26T10:00:00Z",
+      "deadline": "2026-11-26T12:00:00Z",
+      "baseline_start": "2026-11-26T10:00:00Z",
+      "preferred_datacenter_id": "FI-HELSINKI-01",
+      "allowed_zones": [
+        "FI",
+        "DE-LU",
+        "SE3"
+      ],
+      "datacenters": [
+        {
+          "datacenter_id": "FI-HELSINKI-01",
+          "zone": "FI",
+          "base_pue": 1.2,
+          "max_power_kw": 500,
+          "hours": []
+        },
+        {
+          "datacenter_id": "DE-FRANKFURT-01",
+          "zone": "DE-LU",
+          "base_pue": 1.2,
+          "max_power_kw": 500,
+          "hours": []
+        },
+        {
+          "datacenter_id": "SE-STOCKHOLM-01",
+          "zone": "SE3",
+          "base_pue": 1.2,
+          "max_power_kw": 500,
+          "hours": []
+        }
+      ]
+    },
+    "expected": {
+      "reason": "data_unavailable",
+      "recommendations": []
+    }
+  },
+  {
+    "name": "ignore_empty_datacenter",
+    "request": {
+      "job_id": "k3-test",
+      "duration_minutes": 60,
+      "required_power_kw": 100,
+      "earliest_start": "2026-11-26T10:00:00Z",
+      "deadline": "2026-11-26T11:00:00Z",
+      "baseline_start": "2026-11-26T10:00:00Z",
+      "preferred_datacenter_id": "FI-HELSINKI-01",
+      "allowed_zones": [
+        "FI",
+        "DE-LU",
+        "SE3"
+      ],
+      "datacenters": [
+        {
+          "datacenter_id": "FI-HELSINKI-01",
+          "zone": "FI",
+          "base_pue": 1.2,
+          "max_power_kw": 500,
+          "hours": [
+            {
+              "timestamp": "2026-11-26T10:00:00Z",
+              "price_eur_per_mwh": 100,
+              "temperature_c": 5,
+              "price_is_estimated": false
+            }
+          ]
+        },
+        {
+          "datacenter_id": "DE-FRANKFURT-01",
+          "zone": "DE-LU",
+          "base_pue": 1.2,
+          "max_power_kw": 500,
+          "hours": []
+        },
+        {
+          "datacenter_id": "SE-STOCKHOLM-01",
+          "zone": "SE3",
+          "base_pue": 1.2,
+          "max_power_kw": 500,
+          "hours": [
+            {
+              "timestamp": "2026-11-26T10:00:00Z",
+              "price_eur_per_mwh": 20,
+              "temperature_c": 5,
+              "price_is_estimated": false
+            }
+          ]
+        }
+      ]
+    },
+    "expected": {
+      "reason": null,
+      "recommendations": [
+        {
+          "target_datacenter": "SE-STOCKHOLM-01",
+          "recommended_start": "2026-11-26T10:00:00Z",
+          "estimated_cost_eur": 2.4,
+          "baseline_cost_eur": 12,
+          "estimated_energy_kwh": 120,
+          "minutes": [
+            60
+          ],
+          "is_fallback": false,
+          "baseline_has_estimated_price": false
+        }
+      ]
+    }
+  },
+  {
+    "name": "insufficient_power",
+    "request": {
+      "job_id": "k3-test",
+      "duration_minutes": 60,
+      "required_power_kw": 100,
+      "earliest_start": "2026-11-26T10:00:00Z",
+      "deadline": "2026-11-26T11:00:00Z",
+      "baseline_start": "2026-11-26T10:00:00Z",
+      "preferred_datacenter_id": "FI-HELSINKI-01",
+      "allowed_zones": [
+        "FI",
+        "DE-LU",
+        "SE3"
+      ],
+      "datacenters": [
+        {
+          "datacenter_id": "FI-HELSINKI-01",
+          "zone": "FI",
+          "base_pue": 1.2,
+          "max_power_kw": 500,
+          "hours": [
+            {
+              "timestamp": "2026-11-26T10:00:00Z",
+              "price_eur_per_mwh": 100,
+              "temperature_c": 5,
+              "price_is_estimated": false
+            }
+          ]
+        },
+        {
+          "datacenter_id": "DE-FRANKFURT-01",
+          "zone": "DE-LU",
+          "base_pue": 1.2,
+          "max_power_kw": 50,
+          "hours": [
+            {
+              "timestamp": "2026-11-26T10:00:00Z",
+              "price_eur_per_mwh": 1,
+              "temperature_c": 5,
+              "price_is_estimated": false
+            }
+          ]
+        },
+        {
+          "datacenter_id": "SE-STOCKHOLM-01",
+          "zone": "SE3",
+          "base_pue": 1.2,
+          "max_power_kw": 500,
+          "hours": [
+            {
+              "timestamp": "2026-11-26T10:00:00Z",
+              "price_eur_per_mwh": 20,
+              "temperature_c": 5,
+              "price_is_estimated": false
+            }
+          ]
+        }
+      ]
+    },
+    "expected": {
+      "reason": null,
+      "recommendations": [
+        {
+          "target_datacenter": "SE-STOCKHOLM-01",
+          "recommended_start": "2026-11-26T10:00:00Z",
+          "estimated_cost_eur": 2.4,
+          "baseline_cost_eur": 12,
+          "estimated_energy_kwh": 120,
+          "minutes": [
+            60
+          ],
+          "is_fallback": false,
+          "baseline_has_estimated_price": false
+        }
+      ]
+    }
+  },
+  {
+    "name": "deadline_excludes_cheaper_hour",
+    "request": {
+      "job_id": "k3-test",
+      "duration_minutes": 90,
+      "required_power_kw": 100,
+      "earliest_start": "2026-11-26T10:00:00Z",
+      "deadline": "2026-11-26T11:30:00Z",
+      "baseline_start": "2026-11-26T10:00:00Z",
+      "preferred_datacenter_id": "FI-HELSINKI-01",
+      "allowed_zones": [
+        "FI"
+      ],
+      "datacenters": [
+        {
+          "datacenter_id": "FI-HELSINKI-01",
+          "zone": "FI",
+          "base_pue": 1.2,
+          "max_power_kw": 500,
+          "hours": [
+            {
+              "timestamp": "2026-11-26T10:00:00Z",
+              "price_eur_per_mwh": 100,
+              "temperature_c": 5,
+              "price_is_estimated": false
+            },
+            {
+              "timestamp": "2026-11-26T11:00:00Z",
+              "price_eur_per_mwh": 50,
+              "temperature_c": 5,
+              "price_is_estimated": false
+            },
+            {
+              "timestamp": "2026-11-26T12:00:00Z",
+              "price_eur_per_mwh": 1,
+              "temperature_c": 5,
+              "price_is_estimated": false
+            }
+          ]
+        }
+      ]
+    },
+    "expected": {
+      "reason": null,
+      "recommendations": [
+        {
+          "target_datacenter": "FI-HELSINKI-01",
+          "recommended_start": "2026-11-26T10:00:00Z",
+          "estimated_cost_eur": 15,
+          "baseline_cost_eur": 15,
+          "estimated_energy_kwh": 180,
+          "minutes": [
+            60,
+            30
+          ],
+          "is_fallback": false,
+          "baseline_has_estimated_price": false
+        }
+      ]
+    }
+  },
+  {
+    "name": "pue_below_threshold",
+    "request": {
+      "job_id": "k3-test",
+      "duration_minutes": 60,
+      "required_power_kw": 100,
+      "earliest_start": "2026-11-26T10:00:00Z",
+      "deadline": "2026-11-26T11:00:00Z",
+      "baseline_start": "2026-11-26T10:00:00Z",
+      "preferred_datacenter_id": "FI-HELSINKI-01",
+      "allowed_zones": [
+        "FI"
+      ],
+      "datacenters": [
+        {
+          "datacenter_id": "FI-HELSINKI-01",
+          "zone": "FI",
+          "base_pue": 1.2,
+          "max_power_kw": 500,
+          "hours": [
+            {
+              "timestamp": "2026-11-26T10:00:00Z",
+              "price_eur_per_mwh": 100,
+              "temperature_c": -5,
+              "price_is_estimated": false
+            }
+          ]
+        }
+      ]
+    },
+    "expected": {
+      "reason": null,
+      "recommendations": [
+        {
+          "target_datacenter": "FI-HELSINKI-01",
+          "recommended_start": "2026-11-26T10:00:00Z",
+          "estimated_cost_eur": 12,
+          "baseline_cost_eur": 12,
+          "estimated_energy_kwh": 120,
+          "minutes": [
+            60
+          ],
+          "is_fallback": false,
+          "baseline_has_estimated_price": false
+        }
+      ]
+    }
+  },
+  {
+    "name": "pue_at_threshold",
+    "request": {
+      "job_id": "k3-test",
+      "duration_minutes": 60,
+      "required_power_kw": 100,
+      "earliest_start": "2026-11-26T10:00:00Z",
+      "deadline": "2026-11-26T11:00:00Z",
+      "baseline_start": "2026-11-26T10:00:00Z",
+      "preferred_datacenter_id": "FI-HELSINKI-01",
+      "allowed_zones": [
+        "FI"
+      ],
+      "datacenters": [
+        {
+          "datacenter_id": "FI-HELSINKI-01",
+          "zone": "FI",
+          "base_pue": 1.2,
+          "max_power_kw": 500,
+          "hours": [
+            {
+              "timestamp": "2026-11-26T10:00:00Z",
+              "price_eur_per_mwh": 100,
+              "temperature_c": 10,
+              "price_is_estimated": false
+            }
+          ]
+        }
+      ]
+    },
+    "expected": {
+      "reason": null,
+      "recommendations": [
+        {
+          "target_datacenter": "FI-HELSINKI-01",
+          "recommended_start": "2026-11-26T10:00:00Z",
+          "estimated_cost_eur": 12,
+          "baseline_cost_eur": 12,
+          "estimated_energy_kwh": 120,
+          "minutes": [
+            60
+          ],
+          "is_fallback": false,
+          "baseline_has_estimated_price": false
+        }
+      ]
+    }
+  },
+  {
+    "name": "pue_above_threshold",
+    "request": {
+      "job_id": "k3-test",
+      "duration_minutes": 60,
+      "required_power_kw": 100,
+      "earliest_start": "2026-11-26T10:00:00Z",
+      "deadline": "2026-11-26T11:00:00Z",
+      "baseline_start": "2026-11-26T10:00:00Z",
+      "preferred_datacenter_id": "FI-HELSINKI-01",
+      "allowed_zones": [
+        "FI"
+      ],
+      "datacenters": [
+        {
+          "datacenter_id": "FI-HELSINKI-01",
+          "zone": "FI",
+          "base_pue": 1.2,
+          "max_power_kw": 500,
+          "hours": [
+            {
+              "timestamp": "2026-11-26T10:00:00Z",
+              "price_eur_per_mwh": 100,
+              "temperature_c": 10.1,
+              "price_is_estimated": false
+            }
+          ]
+        }
+      ]
+    },
+    "expected": {
+      "reason": null,
+      "recommendations": [
+        {
+          "target_datacenter": "FI-HELSINKI-01",
+          "recommended_start": "2026-11-26T10:00:00Z",
+          "estimated_cost_eur": 12.008,
+          "baseline_cost_eur": 12.008,
+          "estimated_energy_kwh": 120.08,
+          "minutes": [
+            60
+          ],
+          "is_fallback": false,
+          "baseline_has_estimated_price": false
+        }
+      ]
+    }
+  },
+  {
+    "name": "pue_at_old_threshold",
+    "request": {
+      "job_id": "k3-test",
+      "duration_minutes": 60,
+      "required_power_kw": 100,
+      "earliest_start": "2026-11-26T10:00:00Z",
+      "deadline": "2026-11-26T11:00:00Z",
+      "baseline_start": "2026-11-26T10:00:00Z",
+      "preferred_datacenter_id": "FI-HELSINKI-01",
+      "allowed_zones": [
+        "FI"
+      ],
+      "datacenters": [
+        {
+          "datacenter_id": "FI-HELSINKI-01",
+          "zone": "FI",
+          "base_pue": 1.2,
+          "max_power_kw": 500,
+          "hours": [
+            {
+              "timestamp": "2026-11-26T10:00:00Z",
+              "price_eur_per_mwh": 100,
+              "temperature_c": 15,
+              "price_is_estimated": false
+            }
+          ]
+        }
+      ]
+    },
+    "expected": {
+      "reason": null,
+      "recommendations": [
+        {
+          "target_datacenter": "FI-HELSINKI-01",
+          "recommended_start": "2026-11-26T10:00:00Z",
+          "estimated_cost_eur": 12.4,
+          "baseline_cost_eur": 12.4,
+          "estimated_energy_kwh": 124,
+          "minutes": [
+            60
+          ],
+          "is_fallback": false,
+          "baseline_has_estimated_price": false
+        }
+      ]
+    }
+  },
+  {
+    "name": "pue_warm",
+    "request": {
+      "job_id": "k3-test",
+      "duration_minutes": 60,
+      "required_power_kw": 100,
+      "earliest_start": "2026-11-26T10:00:00Z",
+      "deadline": "2026-11-26T11:00:00Z",
+      "baseline_start": "2026-11-26T10:00:00Z",
+      "preferred_datacenter_id": "FI-HELSINKI-01",
+      "allowed_zones": [
+        "FI"
+      ],
+      "datacenters": [
+        {
+          "datacenter_id": "FI-HELSINKI-01",
+          "zone": "FI",
+          "base_pue": 1.2,
+          "max_power_kw": 500,
+          "hours": [
+            {
+              "timestamp": "2026-11-26T10:00:00Z",
+              "price_eur_per_mwh": 100,
+              "temperature_c": 25,
+              "price_is_estimated": false
+            }
+          ]
+        }
+      ]
+    },
+    "expected": {
+      "reason": null,
+      "recommendations": [
+        {
+          "target_datacenter": "FI-HELSINKI-01",
+          "recommended_start": "2026-11-26T10:00:00Z",
+          "estimated_cost_eur": 13.2,
+          "baseline_cost_eur": 13.2,
+          "estimated_energy_kwh": 132,
+          "minutes": [
+            60
+          ],
+          "is_fallback": false,
+          "baseline_has_estimated_price": false
+        }
+      ]
+    }
+  },
+  {
+    "name": "pue_hot",
+    "request": {
+      "job_id": "k3-test",
+      "duration_minutes": 60,
+      "required_power_kw": 100,
+      "earliest_start": "2026-11-26T10:00:00Z",
+      "deadline": "2026-11-26T11:00:00Z",
+      "baseline_start": "2026-11-26T10:00:00Z",
+      "preferred_datacenter_id": "FI-HELSINKI-01",
+      "allowed_zones": [
+        "FI"
+      ],
+      "datacenters": [
+        {
+          "datacenter_id": "FI-HELSINKI-01",
+          "zone": "FI",
+          "base_pue": 1.2,
+          "max_power_kw": 500,
+          "hours": [
+            {
+              "timestamp": "2026-11-26T10:00:00Z",
+              "price_eur_per_mwh": 100,
+              "temperature_c": 35,
+              "price_is_estimated": false
+            }
+          ]
+        }
+      ]
+    },
+    "expected": {
+      "reason": null,
+      "recommendations": [
+        {
+          "target_datacenter": "FI-HELSINKI-01",
+          "recommended_start": "2026-11-26T10:00:00Z",
+          "estimated_cost_eur": 14,
+          "baseline_cost_eur": 14,
+          "estimated_energy_kwh": 140,
+          "minutes": [
+            60
+          ],
+          "is_fallback": false,
+          "baseline_has_estimated_price": false
+        }
+      ]
+    }
+  },
+  {
+    "name": "pue_variable_partial_hour",
+    "request": {
+      "job_id": "k3-test",
+      "duration_minutes": 90,
+      "required_power_kw": 100,
+      "earliest_start": "2026-11-26T10:00:00Z",
+      "deadline": "2026-11-26T11:30:00Z",
+      "baseline_start": "2026-11-26T10:00:00Z",
+      "preferred_datacenter_id": "FI-HELSINKI-01",
+      "allowed_zones": [
+        "FI"
+      ],
+      "datacenters": [
+        {
+          "datacenter_id": "FI-HELSINKI-01",
+          "zone": "FI",
+          "base_pue": 1.2,
+          "max_power_kw": 500,
+          "hours": [
+            {
+              "timestamp": "2026-11-26T10:00:00Z",
+              "price_eur_per_mwh": 100,
+              "temperature_c": 25,
+              "price_is_estimated": false
+            },
+            {
+              "timestamp": "2026-11-26T11:00:00Z",
+              "price_eur_per_mwh": 100,
+              "temperature_c": 35,
+              "price_is_estimated": false
+            }
+          ]
+        }
+      ]
+    },
+    "expected": {
+      "reason": null,
+      "recommendations": [
+        {
+          "target_datacenter": "FI-HELSINKI-01",
+          "recommended_start": "2026-11-26T10:00:00Z",
+          "estimated_cost_eur": 20.2,
+          "baseline_cost_eur": 20.2,
+          "estimated_energy_kwh": 202,
+          "minutes": [
+            60,
+            30
+          ],
+          "is_fallback": false,
+          "baseline_has_estimated_price": false
+        }
+      ]
+    }
+  },
+  {
+    "name": "geo_temperature_changes_winner",
+    "request": {
+      "job_id": "k3-test",
+      "duration_minutes": 60,
+      "required_power_kw": 100,
+      "earliest_start": "2026-11-26T10:00:00Z",
+      "deadline": "2026-11-26T11:00:00Z",
+      "baseline_start": "2026-11-26T10:00:00Z",
+      "preferred_datacenter_id": "FI-HELSINKI-01",
+      "allowed_zones": [
+        "FI",
+        "DE-LU",
+        "SE3"
+      ],
+      "datacenters": [
+        {
+          "datacenter_id": "FI-HELSINKI-01",
+          "zone": "FI",
+          "base_pue": 1.2,
+          "max_power_kw": 500,
+          "hours": [
+            {
+              "timestamp": "2026-11-26T10:00:00Z",
+              "price_eur_per_mwh": 100,
+              "temperature_c": 25,
+              "price_is_estimated": false
+            }
+          ]
+        },
+        {
+          "datacenter_id": "DE-FRANKFURT-01",
+          "zone": "DE-LU",
+          "base_pue": 1.2,
+          "max_power_kw": 500,
+          "hours": [
+            {
+              "timestamp": "2026-11-26T10:00:00Z",
+              "price_eur_per_mwh": 100,
+              "temperature_c": 10,
+              "price_is_estimated": false
+            }
+          ]
+        },
+        {
+          "datacenter_id": "SE-STOCKHOLM-01",
+          "zone": "SE3",
+          "base_pue": 1.2,
+          "max_power_kw": 500,
+          "hours": [
+            {
+              "timestamp": "2026-11-26T10:00:00Z",
+              "price_eur_per_mwh": 100,
+              "temperature_c": 35,
+              "price_is_estimated": false
+            }
+          ]
+        }
+      ]
+    },
+    "expected": {
+      "reason": null,
+      "recommendations": [
+        {
+          "target_datacenter": "DE-FRANKFURT-01",
+          "recommended_start": "2026-11-26T10:00:00Z",
+          "estimated_cost_eur": 12,
+          "baseline_cost_eur": 13.2,
+          "estimated_energy_kwh": 120,
+          "minutes": [
+            60
+          ],
+          "is_fallback": false,
+          "baseline_has_estimated_price": false
+        }
+      ]
+    }
+  }
+]

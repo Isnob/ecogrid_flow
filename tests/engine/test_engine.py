@@ -122,6 +122,9 @@ def test_mid_hour_earliest_start_moves_candidate_to_next_full_hour():
     assert recommendation.recommended_end == START + timedelta(hours=2)
     assert recommendation.baseline_cost_eur == pytest.approx(6.51)
     assert recommendation.estimated_cost_eur == pytest.approx(1.2)
+    (hour,) = recommendation.model_dump(mode="json")["hourly_costs"]
+    assert type(hour["minutes"]) is int
+    assert hour["minutes"] == 60
 
 
 def test_negative_price_and_zero_baseline_keep_percent_null():

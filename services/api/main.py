@@ -16,7 +16,6 @@ from psycopg import Error as DatabaseError
 from psycopg_pool import ConnectionPool, PoolTimeout
 
 from services.engine import contracts as engine
-from services.engine.engine import _pue
 
 from .data import InvalidRequest, ceil_hour, load_engine_request
 from .persistence import save_recommendations
@@ -160,10 +159,7 @@ def build_search_timelines(request: engine.EngineRequest) -> list[SearchTimeline
     timelines = []
     for dc in request.datacenters:
         hours = [
-            SearchTimelineHour(
-                **hour.model_dump(),
-                pue=_pue(dc.base_pue, hour.temperature_c),
-            )
+            SearchTimelineHour(**hour.model_dump())
             for hour in dc.hours if first_candidate <= hour.timestamp < request.deadline
         ]
         if hours:
