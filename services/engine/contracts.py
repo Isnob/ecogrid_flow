@@ -265,6 +265,8 @@ class EngineResponse(EngineModel):
 def recommend(request: EngineRequest) -> EngineResponse:
     """Return the cheapest feasible recommendation(s) for the request."""
 
+    # Keep the public contract import usable by the API and acceptance tests,
+    # while avoiding a module-level circular import with engine.py.
     from .engine import recommend as calculate
 
     return calculate(request)

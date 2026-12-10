@@ -27,13 +27,7 @@ class _Window:
     datacenter: DatacenterInput
     start: datetime
     hours: tuple[HourInput, ...]
-    minutes: tuple[int, ...]
-    uses_estimated_price: bool
-    cost_eur: float
-
-
-@dataclass(frozen=True)
-class _Baseline:
+    minutes: tuple[float, ...]
     uses_estimated_price: bool
     cost_eur: float
 
@@ -125,12 +119,16 @@ def _window_at(
     start: datetime,
     duration_minutes: int,
     required_power_kw: float,
-) -> _Baseline | None:
+) -> _Window | None:
     rows = _interval_rows(datacenter, start, duration_minutes)
     if rows is None:
         return None
     selected_tuple, minutes = rows
-    return _Baseline(
+    return _Window(
+        datacenter=datacenter,
+        start=start,
+        hours=selected_tuple,
+        minutes=minutes,
         uses_estimated_price=any(hour.price_is_estimated for hour in selected_tuple),
         cost_eur=_cost_for_interval(
             datacenter,
@@ -221,7 +219,7 @@ def _best_window(windows: list[_Window]) -> _Window | None:
     )
 
 
-def _baseline_window(request: EngineRequest) -> _Baseline | None:
+def _baseline_window(request: EngineRequest) -> _Window | None:
     datacenter = next(
         (
             item
@@ -242,7 +240,7 @@ def _baseline_window(request: EngineRequest) -> _Baseline | None:
 
 def _recommendation(
     window: _Window,
-    baseline: _Baseline,
+    baseline: _Window,
     request: EngineRequest,
 ) -> Recommendation:
     end = window.start + timedelta(minutes=request.duration_minutes)
@@ -253,7 +251,10 @@ def _recommendation(
     hourly_costs = [
         HourCost(
             timestamp=hour.timestamp,
-            minutes=window.minutes[index],
+            # Candidate windows always start on an hour boundary, so their
+            # occupied minutes are integral even though baseline calculation
+            # may contain seconds.
+            minutes=int(window.minutes[index]),
             price_eur_per_mwh=hour.price_eur_per_mwh,
             temperature_c=hour.temperature_c,
             pue=_pue(window.datacenter.base_pue, hour.temperature_c),
