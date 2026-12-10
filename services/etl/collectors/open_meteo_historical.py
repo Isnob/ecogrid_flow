@@ -3,11 +3,12 @@
 Отвечает за выгрузку исторического архива метеоданных для ЦОД.
 """
 
+import os
 from datetime import datetime, timezone
 from typing import Any, Dict, List, Tuple
 import requests
 
-OPEN_METEO_ARCHIVE_URL = "https://archive-api.open-meteo.com/v1/archive"
+OPEN_METEO_ARCHIVE_URL = os.getenv("OPEN_METEO_ARCHIVE_URL", "https://archive-api.open-meteo.com/v1/archive")
 
 # Список метрик, согласованный в S2T и PreColumns.md
 HOURLY_VARIABLES = [

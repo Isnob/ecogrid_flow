@@ -58,7 +58,7 @@
 
 ## 🚀 Локальный запуск
 
-В стеке работают `postgres`, `etl-worker` и `api`. Воркер обновляет прогноз погоды каждые 3 часа и загружает цены ENTSO-E после ежедневной публикации около 13:00 CET.
+В стеке работают `web` (Nginx), `api`, `postgres`, `etl-worker` и шлюз `egress`. Воркер обновляет прогноз каждые 3 часа и загружает цены ENTSO-E после ежедневной публикации около 13:00 CET.
 
 1. Скопировать настройки. Задать `API_TOKEN` для запросов рекомендаций и `ENTSOE_API_TOKEN` для загрузки цен. При необходимости поменять пароль БД:
    ```shell
@@ -69,7 +69,9 @@
    docker compose up -d
    docker compose ps
    ```
-   Готовность API проверяется по [`/health`](http://localhost:8000/health). В [Swagger UI](http://localhost:8000/docs) нажать **Authorize** и ввести значение `API_TOKEN`. Для отдельного веб-интерфейса задать его origin в `API_CORS_ORIGINS` (несколько значений через запятую).
+   После обновления уже собранного стека выполни `docker compose up -d --build`.
+   [Веб-калькулятор](http://localhost:8080/) доступен на `WEB_PORT` и использует мок. На том же адресе Nginx проксирует [`/health`](http://localhost:8080/health), [Swagger UI](http://localhost:8080/docs) и запросы под `/api/`. В Swagger нажать **Authorize** и ввести значение `API_TOKEN`. Для доступа с другого origin задать его в `API_CORS_ORIGINS`.
+   По умолчанию опубликованные порты доступны на loopback. `WEB_BIND_ADDRESS` управляет адресом веб-порта. Для локальных подключений сохраняются `API_PORT` и `POSTGRES_PORT`.
 3. Проверить подключение к БД:
    ```shell
    docker compose exec postgres psql -U ecogrid -d ecogrid -c "SELECT datacenter_id FROM datacenters;"
@@ -94,3 +96,7 @@ docker compose exec -T postgres psql -U ecogrid -d ecogrid < infra/db/init.sql
 ```shell
 docker compose down
 ```
+
+Для просмотра логов в JSON Lines используй `docker compose logs --no-log-prefix`.
+Правила исходящего трафика описаны в [ADR-004](docs/adr/ADR-004-compose-egress.md).
+На каждый PR в `develop` [CI](.github/workflows/ci.yml) запускает Ruff и pytest, в том числе тесты DQ с PostgreSQL.
