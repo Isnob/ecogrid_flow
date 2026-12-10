@@ -17,3 +17,45 @@ body{background:radial-gradient(circle at 15% 20%,rgba(90,150,255,.16),transpare
 .recommendation-id{display:block;margin-top:-1px;color:#718079;font-size:12px;font-weight:600}
 @media(max-width:900px){#taskForm{grid-template-columns:1fr 1fr}.zones-group,.submit-button{grid-column:1/-1}.chart-controls-panel{grid-template-columns:1fr}.time-control-group{justify-content:flex-start}}
 @media(max-width:650px){.main{width:min(100% - 22px,1240px);padding-top:24px}.form-card,.chart-card{padding:22px}#taskForm{grid-template-columns:1fr}.zones-group,.submit-button{grid-column:1}.zones-group .zones{grid-template-columns:1fr}.recommendations{grid-template-columns:1fr}.chart-heading{flex-direction:column}.window-legend{align-self:flex-start}.chart-controls-panel{padding:13px}.series-controls{display:grid;grid-template-columns:1fr}.series-toggle{width:100%}.time-control-group{display:grid;grid-template-columns:1fr 1fr}.time-control-group label{grid-column:1/-1}.time-control-group select{grid-column:1/-1;width:100%}.chart-window-label{font-size:12px}.cost-chart{height:280px;overflow-x:auto}.cost-chart-svg{min-width:640px}}
+
+/* K4 request options stay out of the main form until the user needs them. */
+.advanced-options{grid-column:1/-1;padding:13px 15px;border:1px solid #dbe5ef;border-radius:15px;background:rgba(247,250,253,.8)}
+.advanced-options summary{width:fit-content;color:#285d82;font-size:14px;font-weight:800;cursor:pointer}
+.advanced-options[open] summary{margin-bottom:14px}
+.advanced-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;align-items:start}
+.advanced-grid>.form-group{min-width:0}
+.advanced-grid>.form-group>label{min-height:2.7em;display:flex;align-items:flex-end;line-height:1.35}
+.advanced-grid input,.advanced-grid select{height:46px;min-width:0}
+.mock-control span{color:#7a8781;font-size:12px;line-height:1.35}
+
+/* RecommendationResponse-only result view. */
+.reason-card{grid-column:1/-1;padding:16px 19px;display:flex;gap:12px;align-items:center;border-color:#efc37a;background:rgba(255,248,232,.88)}
+.reason-card strong{color:#875707;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:13px}
+.reason-card span{color:#705c39;font-size:13px;line-height:1.4}
+.chart-unit{padding:7px 10px;border:1px solid #d6e0ed;border-radius:999px;color:#4a6174;background:#f7faff;font-size:12px;font-weight:800;white-space:nowrap}
+.cost-chart{height:auto;margin-top:22px;display:grid;gap:20px;overflow:visible}
+.window-chart{padding:16px 16px 24px;border:1px solid #dce5ea;border-radius:17px;background:rgba(248,251,253,.82)}
+.window-chart.estimated{border-color:#edcf97;background:rgba(255,251,239,.8)}
+.window-chart-heading{display:flex;justify-content:space-between;gap:14px;margin-bottom:12px;color:#52645c;font-size:12px}
+.window-chart-heading strong{color:#217349}
+.window-chart.estimated .window-chart-heading strong{color:#9a6408}
+.price-plot{position:relative;height:220px;display:flex;gap:8px;border-bottom:1px solid #cad7df}
+.zero-axis{position:absolute;z-index:0;top:50%;right:0;left:0;border-top:1px dashed #9aa8b1}
+.price-column{position:relative;z-index:1;flex:1;min-width:34px;height:100%}
+.price-value{position:absolute;top:2px;right:0;left:0;color:#64736c;font-size:11px;text-align:center}
+.price-bar{position:absolute;bottom:50%;left:13%;width:74%;height:var(--bar-height);min-height:3px;border-radius:6px 6px 0 0;background:linear-gradient(#55ba84,#208b59)}
+.price-bar.negative{top:50%;bottom:auto;border-radius:0 0 6px 6px;background:linear-gradient(#d75656,#ed8585)}
+.price-bar.estimated:not(.negative){background:linear-gradient(#f1bd56,#d99125)}
+.price-bar.estimated.negative{background:linear-gradient(#d68b27,#efb85a)}
+.price-time{position:absolute;right:0;bottom:-19px;left:0;color:#697872;font-size:10px;text-align:center}
+
+@media(max-width:900px){
+    .advanced-grid{grid-template-columns:1fr 1fr}
+}
+@media(max-width:650px){
+    .advanced-options{grid-column:1}
+    .advanced-grid{grid-template-columns:1fr}
+    .advanced-grid>.form-group>label{min-height:auto;display:block}
+    .reason-card,.window-chart-heading{align-items:flex-start;flex-direction:column}
+    .price-plot{min-width:520px}
+}
