@@ -7,7 +7,7 @@
 """
 
 import argparse
-import sys
+import logging
 from datetime import date, datetime, time, timedelta, timezone
 from typing import Optional, Set
 from zoneinfo import ZoneInfo
@@ -17,7 +17,9 @@ from db import get_connection
 from decimal import Decimal, InvalidOperation
 from uuid import uuid4
 from psycopg.types.json import Jsonb
+from services.observability import configure_logging, log_operation
 
+logger = logging.getLogger(__name__)
 UTC = timezone.utc
 STEPS = {"PT60M": timedelta(hours=1), "PT15M": timedelta(minutes=15)}
 
@@ -176,6 +178,7 @@ def save_checked_prices(conn, zone, records, start, end):
     return len(rows), len(events)
 
 
+@log_operation()
 def run_pipeline(start_date: Optional[date] = None, end_date: Optional[date] = None):
     """
     Загружает цены за диапазон дат [start_date; end_date] включительно — любой длины.
@@ -185,8 +188,7 @@ def run_pipeline(start_date: Optional[date] = None, end_date: Optional[date] = N
     start_date = start_date or today
     end_date = end_date or today + timedelta(days=1)
 
-    print("=== Запуск ETL-пайплайна цен Day-Ahead ENTSO-E ===")
-    print(f"Сутки поставки: с {start_date} по {end_date}")
+    logger.info("Загрузка цен ENTSO-E за %s — %s", start_date, end_date)
 
     with get_connection() as conn:
         total_saved = 0
@@ -194,7 +196,7 @@ def run_pipeline(start_date: Optional[date] = None, end_date: Optional[date] = N
             chunk_start = start_date
             while chunk_start <= end_date:
                 chunk_end = min(chunk_start + timedelta(days=MAX_CHUNK_DAYS - 1), end_date)
-                print(f"\nЗапрос цен для {zone}: {chunk_start} — {chunk_end}...")
+                logger.info("Запрос цен для %s за %s — %s", zone, chunk_start, chunk_end)
                 try:
                     records = fetch_day_ahead_prices(
                         zone,
@@ -202,17 +204,16 @@ def run_pipeline(start_date: Optional[date] = None, end_date: Optional[date] = N
                         _market_midnight(chunk_end + timedelta(days=1)),
                     )
                     if not records:
-                        print("  Цены за период ещё не опубликованы")
+                        logger.info("Цены за период ещё не опубликованы")
                     count, issues = save_checked_prices(conn, zone, records, _market_midnight(chunk_start).astimezone(UTC), _market_midnight(chunk_end + timedelta(days=1)).astimezone(UTC))
-                    print(f"  DQ: {issues} событий в журнале")
-                    print(f"✓ Успешно сохранено/обновлено {count} интервалов для {zone}")
+                    logger.info("Зона %s: сохранено %s интервалов, событий DQ: %s", zone, count, issues)
                     total_saved += count
                 except Exception as e:
                     # Ошибка одной зоны не ломает сбор для остальных
-                    print(f"✗ Ошибка при обработке {zone}: {e}", file=sys.stderr)
+                    logger.error("Ошибка обработки %s: %s", zone, e)
                 chunk_start = chunk_end + timedelta(days=1)
 
-    print(f"\n=== Пайплайн цен завершён. Всего сохранено интервалов: {total_saved} ===")
+    logger.info("Загрузка цен завершена, сохранено интервалов: %s", total_saved)
 
 
 def missing_zones_for_tomorrow() -> Set[str]:
@@ -248,4 +249,5 @@ def main():
 
 
 if __name__ == "__main__":
+    configure_logging("etl-worker")
     main()

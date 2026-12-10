@@ -1,5 +1,9 @@
 **
+!infra/
+!infra/logging/
+!infra/logging/stream.py
 !services/
+!services/observability.py
 !services/api/
 !services/api/*.py
 !services/api/requirements.txt

@@ -3,11 +3,12 @@
 Отвечает за получение и парсинг сырого ответа в унифицированный список записей.
 """
 
+import os
 from datetime import datetime, timezone
 from typing import Any, Dict, List, Tuple
 import requests
 
-OPEN_METEO_BASE_URL = "https://api.open-meteo.com/v1/forecast"
+OPEN_METEO_BASE_URL = os.getenv("OPEN_METEO_BASE_URL", "https://api.open-meteo.com/v1/forecast")
 
 # Список метрик, согласованный в S2T
 HOURLY_VARIABLES = [

@@ -2,12 +2,17 @@
 Оркестратор ETL-пайплайна сбора метеопрогнозов для активных дата-центров.
 """
 
+import logging
+
 from collectors.open_meteo import fetch_weather_forecast
 from db import get_connection, get_active_datacenters
 from datetime import datetime, timedelta, timezone
 from decimal import Decimal, InvalidOperation
 from uuid import uuid4
 from psycopg.types.json import Jsonb
+from services.observability import configure_logging, log_operation
+
+logger = logging.getLogger(__name__)
 
 
 def number(value, low, high):
@@ -138,21 +143,22 @@ def save_checked_weather(conn, dc_id, records, start, end):
     return len(rows), len(events)
 
 
+@log_operation()
 def run_pipeline():
-    print("=== Запуск ETL-пайплайна прогноза погоды ===")
+    logger.info("Загрузка прогноза погоды")
 
     with get_connection() as conn:
         # 1. Получаем список активных дата-центров
         datacenters = get_active_datacenters(conn)
         if not datacenters:
-            print("Внимание: нет активных площадок в таблице datacenters.")
+            logger.warning("Нет активных площадок в таблице datacenters")
             return
 
-        print(f"Найдено активных ЦОД для опроса: {len(datacenters)}")
+        logger.info("Найдено активных ЦОД для опроса: %s", len(datacenters))
 
         # 2. Опрашиваем каждый ЦОД
         for dc_id, lat, lon in datacenters:
-            print(f"\nЗапрос прогноза для {dc_id} (lat={lat}, lon={lon})...")
+            logger.info("Запрос прогноза для %s", dc_id)
             try:
                 # Клиент сам скачивает и возвращает готовые нормализованные данные
                 forecast_records = fetch_weather_forecast(float(lat), float(lon), forecast_days=16)
@@ -160,15 +166,15 @@ def run_pipeline():
                 # Сохраняем в БД
                 start = datetime.now(timezone.utc).replace(hour=0, minute=0, second=0, microsecond=0)
                 count, issues = save_checked_weather(conn, dc_id, forecast_records, start, start + timedelta(days=16))
-                print(f"  DQ: {issues} событий в журнале")
-                print(f"✓ Успешно сохранено/обновлено {count} точек прогноза для {dc_id}")
+                logger.info("ЦОД %s: сохранено %s точек прогноза, событий DQ: %s", dc_id, count, issues)
 
             except Exception as e:
                 # Ошибка одного ЦОД не ломает сбор для остальных
-                print(f"✗ Ошибка при обработке {dc_id}: {e}")
+                logger.error("Ошибка обработки %s: %s", dc_id, e)
 
-    print("\n=== Пайплайн завершён ===")
+    logger.info("Загрузка прогноза завершена")
 
 
 if __name__ == "__main__":
+    configure_logging("etl-worker")
     run_pipeline()

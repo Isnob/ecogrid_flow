@@ -14,7 +14,7 @@ from decimal import Decimal
 from typing import Dict, List, Tuple
 import requests
 
-ENTSOE_API_URL = "https://web-api.tp.entsoe.eu/api"
+ENTSOE_API_URL = os.getenv("ENTSOE_API_URL", "https://web-api.tp.entsoe.eu/api")
 
 # EIC-коды энергозон MVP
 BIDDING_ZONES: Dict[str, str] = {

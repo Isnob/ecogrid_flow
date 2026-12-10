@@ -4,28 +4,31 @@
 """
 
 import argparse
+import logging
 import os
-import sys
 from datetime import datetime
 from collectors.open_meteo_historical import fetch_historical_weather
 from db import get_connection, get_active_datacenters, save_historical_weather
+from services.observability import configure_logging, log_operation
+
+logger = logging.getLogger(__name__)
 
 
+@log_operation()
 def run_pipeline(start_date: str, end_date: str):
-    print("=== Запуск выгрузки архива погоды Open-Meteo ===")
-    print(f"Период выборки: с {start_date} по {end_date}")
+    logger.info("Загрузка архива погоды за %s — %s", start_date, end_date)
 
     with get_connection() as conn:
         datacenters = get_active_datacenters(conn)
         if not datacenters:
-            print("Внимание: нет активных площадок в таблице datacenters.")
+            logger.warning("Нет активных площадок в таблице datacenters")
             return
 
-        print(f"Найдено активных ЦОД: {len(datacenters)}")
+        logger.info("Найдено активных ЦОД: %s", len(datacenters))
 
         total_saved = 0
         for dc_id, lat, lon in datacenters:
-            print(f"\nЗапрос архива для {dc_id} (lat={lat}, lon={lon})...")
+            logger.info("Запрос архива для %s", dc_id)
             try:
                 t0 = datetime.now()
                 records = fetch_historical_weather(
@@ -35,15 +38,15 @@ def run_pipeline(start_date: str, end_date: str):
                     end_date=end_date,
                 )
                 fetch_time = (datetime.now() - t0).total_seconds()
-                print(f"  Скачано и нормализовано {len(records)} записей за {fetch_time:.2f} сек.")
+                logger.info("Нормализовано %s записей за %.2f сек.", len(records), fetch_time)
 
                 count = save_historical_weather(conn, dc_id, records)
-                print(f"✓ Успешно сохранено/обновлено в БД: {count} строк для {dc_id}")
+                logger.info("ЦОД %s: сохранено %s строк архива", dc_id, count)
                 total_saved += count
             except Exception as e:
-                print(f"✗ Ошибка при обработке {dc_id}: {e}", file=sys.stderr)
+                logger.error("Ошибка обработки %s: %s", dc_id, e)
 
-    print(f"\n=== Выгрузка архива завершена. Всего сохранено строк: {total_saved} ===")
+    logger.info("Загрузка архива завершена, сохранено строк: %s", total_saved)
 
 
 def main():
@@ -66,4 +69,5 @@ def main():
 
 
 if __name__ == "__main__":
+    configure_logging("etl-worker")
     main()
