@@ -1,8 +1,7 @@
 """HTTP contract for POST /api/v1/recommendations (Pydantic v2).
 
-These models describe the wire format. Database lookups, calculation and
-translation of Pydantic ValidationError into ErrorResponse belong to the API
-handler, which is not implemented yet.
+These models describe the wire format. Database lookups and calculation
+belong to the API handler.
 """
 
 from __future__ import annotations
@@ -85,7 +84,10 @@ class RecommendationRequest(ApiModel):
 
     @model_validator(mode="after")
     def validate_window(self) -> RecommendationRequest:
-        latest_start = self.deadline - timedelta(minutes=self.duration_minutes)
+        try:
+            latest_start = self.deadline - timedelta(minutes=self.duration_minutes)
+        except OverflowError as exc:
+            raise ValueError("deadline must allow the full duration after earliest_start") from exc
         if self.earliest_start > latest_start:
             raise ValueError("deadline must allow the full duration after earliest_start")
         if self.baseline_start is None:

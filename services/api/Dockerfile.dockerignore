@@ -1,0 +1,7 @@
+**
+!services/
+!services/api/
+!services/api/*.py
+!services/api/requirements.txt
+!services/engine/
+!services/engine/*.py

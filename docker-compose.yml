@@ -34,6 +34,30 @@ services:
         condition: service_healthy
     restart: unless-stopped
 
+  api:
+    build:
+      context: .
+      dockerfile: services/api/Dockerfile
+    environment:
+      POSTGRES_HOST: postgres
+      POSTGRES_PORT: 5432
+      POSTGRES_DB: ${POSTGRES_DB:-ecogrid}
+      POSTGRES_USER: ${POSTGRES_USER:-ecogrid}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-ecogrid_dev_password}
+      API_TOKEN: ${API_TOKEN:-}
+      API_CORS_ORIGINS: ${API_CORS_ORIGINS:-http://localhost:5173,http://127.0.0.1:5173}
+    ports:
+      - "${API_PORT:-8000}:8000"
+    depends_on:
+      postgres:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "python", "-c", "from urllib.request import urlopen; urlopen('http://127.0.0.1:8000/health', timeout=3)"]
+      interval: 5s
+      timeout: 4s
+      retries: 3
+    restart: unless-stopped
+
 volumes:
   postgres_data:
 
