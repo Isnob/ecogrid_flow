@@ -2,6 +2,7 @@
 
 import logging
 import os
+import re
 from contextlib import asynccontextmanager
 from datetime import datetime, timezone
 from secrets import compare_digest
@@ -16,6 +17,7 @@ from psycopg import Error as DatabaseError
 from psycopg_pool import ConnectionPool, PoolTimeout
 
 from services.engine import contracts as engine
+from services.observability import log_operation
 
 from .data import InvalidRequest, ceil_hour, load_engine_request
 from .persistence import save_recommendations
@@ -168,3 +170,17 @@ def build_search_timelines(request: engine.EngineRequest) -> list[SearchTimeline
 
 
 app.include_router(recommendations_router)
+
+
+@app.middleware("http")
+async def log_request(request: Request, call_next):
+    request_id = request.headers.get("X-Request-ID", "")
+    with log_operation(request_id if re.fullmatch(r"[a-f0-9]{32}", request_id) else None) as trace_id:
+        response = await call_next(request)
+        response.headers["X-Request-ID"] = trace_id
+        level = logging.ERROR if response.status_code >= 500 else (
+            logging.WARNING if response.status_code >= 400 else logging.INFO
+        )
+        route = getattr(request.scope.get("route"), "path", "-")
+        logger.log(level, "%s %s HTTP %s", request.method, route, response.status_code)
+    return response

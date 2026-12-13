@@ -7,20 +7,23 @@
   затем до следующей публикации.
 """
 
+import logging
 import os
 import signal
-import sys
 import time
 from datetime import datetime, time as clock, timedelta, timezone
 import run_prices
 import run_weather
 
+from services.observability import configure_logging
+
+logger = logging.getLogger(__name__)
 running = True
 
 
 def handle_shutdown(signum, frame):
     global running
-    print("\n[Scheduler] Получен сигнал остановки контейнера. Завершаем работу...")
+    logger.info("Получен сигнал остановки ETL")
     running = False
 
 
@@ -60,15 +63,13 @@ def run_prices_job() -> datetime:
     missing = run_prices.missing_zones_for_tomorrow()
     now = datetime.now(run_prices.MARKET_TZ)
     if missing and now.time() >= PRICES_FALLBACK_DEADLINE:
-        print(
-            f"⚠ Цен на завтра к {PRICES_FALLBACK_DEADLINE:%H:%M} CET нет по зонам: {', '.join(sorted(missing))}",
-            file=sys.stderr,
-        )
+        logger.warning("Цен на завтра к %s CET нет по зонам: %s",
+                       PRICES_FALLBACK_DEADLINE.strftime("%H:%M"), ", ".join(sorted(missing)))
     return next_prices_attempt(now, not missing)
 
 
 def main():
-    print(f"[Scheduler] Старт планировщика ETL. Прогноз погоды обновляется каждые {WEATHER_UPDATE_INTERVAL_HOURS} ч, цены — после публикации.")
+    logger.info("Старт планировщика ETL, интервал прогноза %s ч", WEATHER_UPDATE_INTERVAL_HOURS)
 
     next_weather = time.monotonic()
     next_prices = datetime.now(timezone.utc)
@@ -77,24 +78,25 @@ def main():
         if time.monotonic() >= next_weather:
             try:
                 run_weather.run_pipeline()
-            except Exception as e:
-                print(f"[Scheduler] Непредвиденная ошибка в пайплайне погоды: {e}")
+            except Exception:
+                logger.exception("Ошибка в пайплайне погоды")
             next_weather = time.monotonic() + WEATHER_UPDATE_INTERVAL_HOURS * 3600
-            print(f"[Scheduler] Следующее обновление прогноза погоды через {WEATHER_UPDATE_INTERVAL_HOURS} ч")
+            logger.info("Следующее обновление прогноза через %s ч", WEATHER_UPDATE_INTERVAL_HOURS)
 
         if running and datetime.now(timezone.utc) >= next_prices:
             try:
                 next_prices = run_prices_job()
-            except Exception as e:
-                print(f"[Scheduler] Непредвиденная ошибка в пайплайне цен: {e}")
+            except Exception:
+                logger.exception("Ошибка в пайплайне цен")
                 next_prices = datetime.now(timezone.utc) + PRICES_RETRY_INTERVAL
-            print(f"[Scheduler] Следующая загрузка цен: {next_prices.astimezone(run_prices.MARKET_TZ):%Y-%m-%d %H:%M %Z}")
+            logger.info("Следующая загрузка цен: %s", next_prices.astimezone(run_prices.MARKET_TZ).isoformat())
 
         # Проверяем расписание короткими шагами для быстрого отклика на остановку контейнера
         time.sleep(5)
 
-    print("[Scheduler] Планировщик остановлен.")
+    logger.info("Планировщик ETL остановлен")
 
 
 if __name__ == "__main__":
+    configure_logging("etl-worker")
     main()

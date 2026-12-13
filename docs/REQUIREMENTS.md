@@ -58,7 +58,7 @@
 
 ### 2.3. Информационная безопасность (Security & Privacy)
 * <a id="nfr-sec-01"></a>**NFR-SEC-01 (Zero Outbound Metadata Leaks):** Во внешнюю сеть (Интернет) категорически запрещена передача любых идентифицирующих данных клиента: идентификаторов задач `job_id`, параметров вычислительного кластера, внутренних сетевых адресов и имен серверов. Объем утечки корпоративных метаданных — **строго 0 байт**.
-* <a id="nfr-sec-02"></a>**NFR-SEC-02 (Egress Network Filtering):** Сетевой трафик из Docker-контейнеров во внешнюю сеть должен быть строго ограничен белым списком FQDN-имен (`transparency.entsoe.eu` и `api.open-meteo.com` / `archive-api.open-meteo.com`) исключительно по протоколу HTTPS (порт 443).
+* <a id="nfr-sec-02"></a>**NFR-SEC-02 (Egress Network Filtering):** Сетевой трафик из Docker-контейнеров во внешнюю сеть должен быть строго ограничен белым списком FQDN-имен (`web-api.tp.entsoe.eu`, `api.open-meteo.com`, `archive-api.open-meteo.com`) исключительно по протоколу HTTPS (порт 443). Схема подключения описана в [ADR-004](adr/ADR-004-compose-egress.md).
 * <a id="nfr-sec-03"></a>**NFR-SEC-03 (Authentication & Authorization):** Все входящие HTTP-запросы к API Gateway должны быть авторизованы с использованием статического Bearer API-токена в заголовке `Authorization: Bearer <TOKEN>`. Запросы без токена или с недействительным токеном должны отклоняться со статусом `401 Unauthorized` за время не более **15 мс**.
 
 ### 2.4. Сопровождаемость и переносимость (Maintainability & Portability)
