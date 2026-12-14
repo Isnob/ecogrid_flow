@@ -101,6 +101,9 @@ CREATE INDEX IF NOT EXISTS idx_recommendations_job_id
 CREATE INDEX IF NOT EXISTS idx_recommendations_calculated_at
     ON recommendations (calculated_at);
 
+CREATE UNIQUE INDEX IF NOT EXISTS uq_recommendations_job_calc_fallback
+    ON recommendations (job_id, calculated_at, is_fallback);
+
 
 -- 6. Цены Day-Ahead ENTSO-E (сырые интервалы в исходном шаге PT60M / PT15M, время в UTC)
 CREATE TABLE IF NOT EXISTS entsoe_day_ahead_prices (

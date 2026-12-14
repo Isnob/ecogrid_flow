@@ -1,4 +1,4 @@
-from datetime import datetime, timedelta, timezone
+from datetime import date, datetime, timedelta, timezone
 from decimal import Decimal
 from unittest.mock import Mock
 import xml.etree.ElementTree as ET
@@ -6,6 +6,7 @@ import xml.etree.ElementTree as ET
 import pytest
 import requests
 
+import run_prices
 from collectors import entso_e_days_ahead as prices
 
 UTC = timezone.utc
@@ -137,3 +138,19 @@ def test_negative_price_is_preserved(xml_fixture):
     rows = prices.parse_day_ahead_prices(ET.tostring(root, encoding='unicode'), 'FI')
     assert len(rows) == 96
     assert rows[0][4] == Decimal('-12.34')
+
+
+def test_resolve_date_range_last_days_and_validation():
+    today = date(2026, 12, 14)
+    assert run_prices.resolve_date_range(today=today) == (date(2026, 12, 14), date(2026, 12, 15))
+    assert run_prices.resolve_date_range(last_days=21, today=today) == (date(2026, 11, 23), date(2026, 12, 15))
+    assert run_prices.resolve_date_range(
+        start_date=date(2026, 11, 1), end_date=date(2026, 11, 5), today=today
+    ) == (date(2026, 11, 1), date(2026, 11, 5))
+
+    with pytest.raises(ValueError, match='--last-days'):
+        run_prices.resolve_date_range(last_days=0, today=today)
+    with pytest.raises(ValueError, match='--start-date'):
+        run_prices.resolve_date_range(start_date=date(2026, 12, 1), last_days=21, today=today)
+    with pytest.raises(ValueError, match='позже'):
+        run_prices.resolve_date_range(start_date=date(2026, 12, 10), end_date=date(2026, 12, 1), today=today)

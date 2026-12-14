@@ -3,6 +3,7 @@
 
 Без аргументов загружает сегодняшние и завтрашние сутки поставки.
 С --start-date / --end-date загружает архив за период (Backfill), частями не длиннее года.
+С --last-days N загружает архив за последние N суток перед сегодняшним днём (плюс сегодня и завтра).
 Когда запускать загрузку, решает планировщик (scheduler.py) с помощью missing_zones_for_tomorrow().
 """
 
@@ -178,15 +179,40 @@ def save_checked_prices(conn, zone, records, start, end):
     return len(rows), len(events)
 
 
+def resolve_date_range(
+    start_date: Optional[date] = None,
+    end_date: Optional[date] = None,
+    last_days: Optional[int] = None,
+    today: Optional[date] = None,
+) -> tuple[date, date]:
+    """Определяет диапазон дат загрузки [start_date; end_date] по флагам CLI."""
+    current_day = today or datetime.now(MARKET_TZ).date()
+    if last_days is not None:
+        if start_date is not None or end_date is not None:
+            raise ValueError("--last-days нельзя использовать вместе с --start-date или --end-date")
+        if last_days <= 0:
+            raise ValueError("--last-days должно быть положительным целым числом")
+        return current_day - timedelta(days=last_days), current_day + timedelta(days=1)
+
+    resolved_start = start_date or current_day
+    resolved_end = end_date or current_day + timedelta(days=1)
+    if resolved_start > resolved_end:
+        raise ValueError("Дата начала не может быть позже даты окончания")
+    return resolved_start, resolved_end
+
+
 @log_operation()
-def run_pipeline(start_date: Optional[date] = None, end_date: Optional[date] = None):
+def run_pipeline(
+    start_date: Optional[date] = None,
+    end_date: Optional[date] = None,
+    last_days: Optional[int] = None,
+):
     """
     Загружает цены за диапазон дат [start_date; end_date] включительно — любой длины.
     Без аргументов — за сегодня и завтра по рыночному времени.
+    С last_days — за последние last_days суток перед сегодняшним днём, включая сегодня и завтра.
     """
-    today = datetime.now(MARKET_TZ).date()
-    start_date = start_date or today
-    end_date = end_date or today + timedelta(days=1)
+    start_date, end_date = resolve_date_range(start_date, end_date, last_days)
 
     logger.info("Загрузка цен ENTSO-E за %s — %s", start_date, end_date)
 
@@ -243,9 +269,18 @@ def main():
     parser = argparse.ArgumentParser(description="ETL загрузка цен Day-Ahead ENTSO-E.")
     parser.add_argument("--start-date", type=date.fromisoformat, help="Первые сутки поставки, YYYY-MM-DD")
     parser.add_argument("--end-date", type=date.fromisoformat, help="Последние сутки поставки, YYYY-MM-DD")
+    parser.add_argument(
+        "--last-days",
+        type=int,
+        help="Дозагрузить архив за последние N суток перед сегодняшним днём (плюс сегодня и завтра)",
+    )
 
     args = parser.parse_args()
-    run_pipeline(args.start_date, args.end_date)
+    try:
+        resolve_date_range(args.start_date, args.end_date, args.last_days)
+    except ValueError as exc:
+        parser.error(str(exc))
+    run_pipeline(args.start_date, args.end_date, args.last_days)
 
 
 if __name__ == "__main__":
