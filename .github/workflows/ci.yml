@@ -35,11 +35,12 @@ jobs:
           cache: pip
           cache-dependency-path: |
             services/api/requirements.txt
+            services/api/tests/requirements.txt
             services/engine/tests/requirements.txt
             services/etl/requirements.txt
             services/etl/tests/requirements.txt
       - name: Install test dependencies
-        run: python -m pip install -r services/etl/tests/requirements.txt -r services/engine/tests/requirements.txt ruff==0.17.6
+        run: python -m pip install -r services/etl/tests/requirements.txt -r services/api/tests/requirements.txt ruff==0.17.6
       - name: Lint Python
         run: python -m ruff check services tests infra/logging
       - name: Test ETL, K3 and API

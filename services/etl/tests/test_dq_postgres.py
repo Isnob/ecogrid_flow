@@ -67,10 +67,18 @@ class PostgreSQLDQ(unittest.TestCase):
         self.assertEqual(self.conn.execute("SELECT COUNT(*) FROM open_meteo_forecast").fetchone()[0], 3)
 
     def test_bad_price_is_preserved_in_journal(self):
-        bad = self.price(1, 9999)
-        save_checked_prices(self.conn, "FI", [self.price(0, 10), bad, self.price(2, 30)], self.start, self.end)
+        # BDD 4: a bad DE-LU price must not discard the valid rows in its batch.
+        records = [("DE-LU", *row[1:]) for row in
+                   [self.price(0, 10), self.price(1, 9999), self.price(2, 30)]]
+        save_checked_prices(self.conn, "DE-LU", records, self.start, self.end)
         payload = self.conn.execute("SELECT payload FROM etl_dq_log WHERE reason='price_out_of_range'").fetchone()[0]
+        self.assertEqual(payload[0], "DE-LU")
         self.assertEqual(Decimal(payload[4]), Decimal(9999))
+        originals = self.conn.execute("""SELECT period_start, price
+            FROM entsoe_day_ahead_prices WHERE bidding_zone='DE-LU'
+            AND imputation_method IS NULL ORDER BY period_start""").fetchall()
+        self.assertEqual(originals, [(self.start, Decimal(10)),
+                                    (self.start + timedelta(hours=2), Decimal(30))])
         self.assertEqual(self.conn.execute("SELECT COUNT(*) FROM entsoe_day_ahead_prices WHERE price=9999").fetchone()[0], 0)
 
 if __name__ == "__main__":
