@@ -1,30 +1,27 @@
-"""FastAPI entry point for the recommendations service."""
+"""FastAPI entry point for recommendations and administration."""
 
 import logging
 import os
 import re
 from contextlib import asynccontextmanager
-from datetime import datetime, timezone
-from secrets import compare_digest
 
 from fastapi import APIRouter, Depends, FastAPI, Request
 from fastapi.exceptions import RequestValidationError
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
-from fastapi.routing import APIRoute
-from fastapi.security import HTTPBearer
 from psycopg import Error as DatabaseError
+from psycopg import OperationalError
 from psycopg_pool import ConnectionPool, PoolTimeout
 
 from services.engine import contracts as engine
 from services.observability import log_operation
 
 from .data import InvalidRequest, ceil_hour, load_engine_request
+from .datacenters import DATACENTERS_PATH, router as datacenters_router
+from .http import AuthenticatedRoute, bearer, error_response
 from .persistence import save_recommendations
 from .schemas import (
-    ErrorCode,
     ErrorDetail,
-    ErrorInfo,
     ErrorResponse,
     RecommendationRequest,
     RecommendationResponse,
@@ -34,7 +31,6 @@ from .schemas import (
 
 logger = logging.getLogger(__name__)
 RECOMMENDATIONS_PATH = "/api/v1/recommendations"
-bearer = HTTPBearer(auto_error=False)
 
 
 @asynccontextmanager
@@ -63,33 +59,6 @@ async def lifespan(app: FastAPI):
         pool.close()
 
 
-def error_response(
-    status: int, code: ErrorCode, message: str, details: list[ErrorDetail] | None = None
-) -> JSONResponse:
-    error = ErrorResponse(error=ErrorInfo(code=code, message=message, details=details or []))
-    headers = {"WWW-Authenticate": "Bearer"} if status == 401 else None
-    return JSONResponse(status_code=status, content=error.model_dump(mode="json"), headers=headers)
-
-
-class AuthenticatedRoute(APIRoute):
-    """Authenticate before FastAPI reads or validates the JSON body."""
-
-    def get_route_handler(self):
-        handle_request = super().get_route_handler()
-
-        async def authenticate(request: Request):
-            request.state.received_at = datetime.now(timezone.utc)
-            credentials = await bearer(request)
-            token = request.app.state.api_token
-            if not token or credentials is None or not compare_digest(
-                credentials.credentials.encode(), token
-            ):
-                return error_response(401, "unauthorized", "Invalid or missing Bearer token")
-            return await handle_request(request)
-
-        return authenticate
-
-
 app = FastAPI(title="EcoGrid Flow API", lifespan=lifespan)
 recommendations_router = APIRouter(route_class=AuthenticatedRoute)
 app.add_middleware(
@@ -99,13 +68,13 @@ app.add_middleware(
             "API_CORS_ORIGINS", "http://localhost:5173,http://127.0.0.1:5173"
         ).split(",") if origin.strip()
     ],
-    allow_methods=["GET", "POST"],
+    allow_methods=["GET", "POST", "PUT"],
     allow_headers=["Authorization", "Content-Type"],
 )
 
 
 @app.exception_handler(RequestValidationError)
-async def invalid_body(_request: Request, exc: RequestValidationError) -> JSONResponse:
+async def invalid_body(request: Request, exc: RequestValidationError) -> JSONResponse:
     details = [
         ErrorDetail(
             field=".".join(map(str, error["loc"][1:])) or "body",
@@ -113,7 +82,24 @@ async def invalid_body(_request: Request, exc: RequestValidationError) -> JSONRe
         )
         for error in exc.errors()
     ]
-    return error_response(422, "invalid_request", "Invalid recommendation request", details)
+    route = request.scope.get("route")
+    message = (
+        "Invalid datacenter request" if getattr(route, "path", None) == DATACENTERS_PATH
+        else "Invalid recommendation request"
+    )
+    return error_response(422, "invalid_request", message, details)
+
+
+@app.exception_handler(PoolTimeout)
+@app.exception_handler(OperationalError)
+async def database_unavailable(_request: Request, _exc: Exception) -> JSONResponse:
+    return error_response(503, "data_unavailable", "Database is unavailable")
+
+
+@app.exception_handler(DatabaseError)
+async def database_failed(_request: Request, exc: DatabaseError) -> JSONResponse:
+    logger.error("Database operation failed", exc_info=exc)
+    return error_response(500, "internal_error", "Database operation failed")
 
 
 @app.get("/health", responses={503: {"model": ErrorResponse}})
@@ -170,6 +156,7 @@ def build_search_timelines(request: engine.EngineRequest) -> list[SearchTimeline
 
 
 app.include_router(recommendations_router)
+app.include_router(datacenters_router)
 
 
 @app.middleware("http")

@@ -1,4 +1,4 @@
-"""HTTP contract for POST /api/v1/recommendations (Pydantic v2).
+"""HTTP contracts for recommendations and the datacenter registry (Pydantic v2).
 
 These models describe the wire format. Database lookups and calculation
 belong to the API handler.
@@ -7,6 +7,7 @@ belong to the API handler.
 from __future__ import annotations
 
 from datetime import datetime, timedelta, timezone
+from decimal import Decimal
 from math import isclose
 from typing import Annotated, Literal
 
@@ -61,6 +62,47 @@ NonEmptyString = Annotated[str, StringConstraints(strip_whitespace=True, min_len
 
 class ApiModel(BaseModel):
     model_config = ConfigDict(extra="forbid", allow_inf_nan=False)
+
+
+DatacenterPue = Annotated[Decimal, Field(ge=1, max_digits=4, decimal_places=3)]
+DatacenterPower = Annotated[Decimal, Field(gt=0, max_digits=10, decimal_places=2)]
+
+
+class DatacenterUpdate(ApiModel):
+    """Full replacement of the mutable registry fields for an existing ID."""
+
+    datacenter_id: Annotated[
+        str, StringConstraints(strip_whitespace=True, min_length=1, max_length=50, pattern=r"^[^\x00]+$")
+    ]
+    name: Annotated[
+        str, StringConstraints(strip_whitespace=True, min_length=1, max_length=100, pattern=r"^[^\x00]+$")
+    ]
+    bidding_zone: Literal["DE-LU", "FI", "SE3"]
+    latitude: Decimal = Field(ge=-90, le=90, max_digits=8, decimal_places=5)
+    longitude: Decimal = Field(ge=-180, le=180, max_digits=8, decimal_places=5)
+    base_pue: DatacenterPue
+    max_power_kw: DatacenterPower
+    is_active: StrictBool
+
+
+class DatacenterCreate(DatacenterUpdate):
+    """Create a registry entry with PostgreSQL's defaults for optional fields."""
+
+    base_pue: DatacenterPue = Decimal("1.200")
+    max_power_kw: DatacenterPower = Decimal("1000.00")
+    is_active: StrictBool = True
+
+
+class DatacenterResponse(ApiModel):
+    datacenter_id: str
+    name: str
+    bidding_zone: str
+    latitude: float
+    longitude: float
+    base_pue: float
+    max_power_kw: float
+    is_active: bool
+    created_at: UtcDateTime
 
 
 class RecommendationRequest(ApiModel):
@@ -246,7 +288,7 @@ class RecommendationResponse(ApiModel):
         return self
 
 
-ErrorCode = Literal["invalid_request", "unauthorized", "data_unavailable", "internal_error"]
+ErrorCode = Literal["invalid_request", "unauthorized", "not_found", "conflict", "data_unavailable", "internal_error"]
 
 
 class ErrorDetail(ApiModel):
