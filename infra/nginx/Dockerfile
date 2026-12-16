@@ -13,6 +13,6 @@ FROM base AS web
 RUN apk add --no-cache iptables setpriv \
     && printf '\nstream { include /etc/nginx/stream.conf; }\n' >> /etc/nginx/nginx.conf
 COPY --chmod=755 infra/nginx/start-web.sh /usr/local/bin/start-web
-COPY web/index.html web/style.css web/mock-api.js web/script.js /usr/share/nginx/html/
+COPY web/index.html web/style.css web/api-client.js web/script.js /usr/share/nginx/html/
 ENTRYPOINT ["python3", "/app/infra/logging/stream.py", "web", "/usr/local/bin/start-web"]
 CMD ["nginx", "-g", "daemon off;"]

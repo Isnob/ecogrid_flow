@@ -59,18 +59,6 @@
                                 <option value="SE-STOCKHOLM-01">SE-STOCKHOLM-01</option>
                             </select>
                         </div>
-                        <div class="form-group mock-control">
-                            <label for="mockScenario">Демонстрационный сценарий</label>
-                            <select id="mockScenario">
-                                <option value="combined">Подтверждённый и оценочный</option>
-                                <option value="no_confirmed_window">Нет подтверждённого окна</option>
-                                <option value="baseline_estimated">Базовая цена оценочная</option>
-                                <option value="401">Ошибка 401</option>
-                                <option value="422">Ошибка 422</option>
-                                <option value="503">Ошибка 503</option>
-                            </select>
-                            <span>Не входит в запрос API.</span>
-                        </div>
                     </div>
                 </details>
                 <fieldset class="form-group zones-group">
@@ -95,7 +83,7 @@
             <div id="resultContent" hidden>
                 <div class="results-heading">
                     <div>
-                        <p class="eyebrow">FR-API-03 · мок-контракт</p>
+                        <p class="eyebrow">FR-API-03 · живой API</p>
                         <h2>Результат расчёта</h2>
                     </div>
                     <span class="status-badge" id="resultStatus"></span>
@@ -109,13 +97,13 @@
                     <div id="costChart" class="cost-chart" role="img" aria-label="Почасовая стоимость рекомендованных окон"></div>
                 </section>
                 <details class="glass-card debug-card">
-                    <summary>Показать мок-ответ API</summary>
-                    <pre id="mockJson"></pre>
+                    <summary>Показать ответ API</summary>
+                    <pre id="apiJson"></pre>
                 </details>
             </div>
         </section>
     </main>
-    <script src="mock-api.js?v=7"></script>
-    <script src="script.js?v=8"></script>
+    <script src="api-client.js?v=1"></script>
+    <script src="script.js?v=9"></script>
 </body>
 </html>

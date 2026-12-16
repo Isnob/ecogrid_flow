@@ -22,11 +22,11 @@ body{background:radial-gradient(circle at 15% 20%,rgba(90,150,255,.16),transpare
 .advanced-options{grid-column:1/-1;padding:13px 15px;border:1px solid #dbe5ef;border-radius:15px;background:rgba(247,250,253,.8)}
 .advanced-options summary{width:fit-content;color:#285d82;font-size:14px;font-weight:800;cursor:pointer}
 .advanced-options[open] summary{margin-bottom:14px}
-.advanced-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;align-items:start}
+.advanced-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;align-items:start}
 .advanced-grid>.form-group{min-width:0}
 .advanced-grid>.form-group>label{min-height:2.7em;display:flex;align-items:flex-end;line-height:1.35}
 .advanced-grid input,.advanced-grid select{height:46px;min-width:0}
-.mock-control span{color:#7a8781;font-size:12px;line-height:1.35}
+.submit-button:disabled{opacity:.68;cursor:wait;transform:none;box-shadow:none}
 
 /* RecommendationResponse-only result view. */
 .reason-card{grid-column:1/-1;padding:16px 19px;display:flex;gap:12px;align-items:center;border-color:#efc37a;background:rgba(255,248,232,.88)}

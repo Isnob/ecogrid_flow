@@ -70,7 +70,7 @@
    docker compose ps
    ```
    После обновления уже собранного стека выполни `docker compose up -d --build`.
-   [Веб-калькулятор](http://localhost:8080/) доступен на `WEB_PORT` и использует мок. На том же адресе Nginx проксирует [`/health`](http://localhost:8080/health), [Swagger UI](http://localhost:8080/docs) и запросы под `/api/`. В Swagger нажать **Authorize** и ввести значение `API_TOKEN`. Для доступа с другого origin задать его в `API_CORS_ORIGINS`.
+   [Веб-калькулятор](http://localhost:8080/) доступен на `WEB_PORT` и отправляет запросы в живой FastAPI через same-origin `/api/`. Nginx подставляет Bearer-токен из серверной переменной `API_TOKEN`, поэтому секрет не попадает в HTML/JavaScript и не хранится в браузере. На том же адресе доступны [`/health`](http://localhost:8080/health) и [Swagger UI](http://localhost:8080/docs). При прямом обращении к API на `API_PORT` токен по-прежнему нужно передавать в `Authorization: Bearer …`. Для доступа с другого origin задать его в `API_CORS_ORIGINS`.
    По умолчанию опубликованные порты доступны на loopback. `WEB_BIND_ADDRESS` управляет адресом веб-порта. Для локальных подключений сохраняются `API_PORT` и `POSTGRES_PORT`.
 3. Проверить подключение к БД:
    ```shell

@@ -8,7 +8,8 @@ const recommendationsNode = document.querySelector('#recommendations');
 const statusNode = document.querySelector('#resultStatus');
 const chartNode = document.querySelector('#costChart');
 const chartCaption = document.querySelector('#chartCaption');
-const mockJson = document.querySelector('#mockJson');
+const apiJson = document.querySelector('#apiJson');
+const submitButton = form.querySelector('[type="submit"]');
 
 const DATACENTER_LABELS = {
     'FI-HELSINKI-01': 'Финляндия · Хельсинки',
@@ -150,7 +151,7 @@ function renderResult(response) {
     recommendationsNode.innerHTML = reason + response.recommendations.map(item => recommendationCard(item, response.reason)).join('');
     chartCaption.textContent = response.reason ? REASON_TEXT[response.reason] : 'Почасовые значения каждого выбранного окна. Отрицательные цены показаны ниже нулевой линии.';
     renderChart(response.recommendations);
-    mockJson.textContent = JSON.stringify(response, null, 2);
+    apiJson.textContent = JSON.stringify(response, null, 2);
     resultContent.scrollIntoView({behavior: 'smooth', block: 'start'});
 }
 
@@ -163,14 +164,21 @@ function renderApiError(error) {
     resultContent.hidden = true;
 }
 
-form.addEventListener('submit', event => {
+function setSubmitting(submitting) {
+    submitButton.disabled = submitting;
+    submitButton.textContent = submitting ? 'Рассчитываем…' : 'Рассчитать оптимальное окно';
+}
+
+form.addEventListener('submit', async event => {
     event.preventDefault();
     const request = readRequest();
     if (!request) return;
+    setSubmitting(true);
     try {
-        const scenario = document.querySelector('#mockScenario').value;
-        renderResult(window.EcoGridMockApi.createRecommendationResponse(request, scenario));
+        renderResult(await window.EcoGridApi.createRecommendation(request));
     } catch (error) {
         renderApiError(error);
+    } finally {
+        setSubmitting(false);
     }
 });
