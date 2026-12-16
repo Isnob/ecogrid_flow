@@ -206,11 +206,12 @@ def run_pipeline(
     start_date: Optional[date] = None,
     end_date: Optional[date] = None,
     last_days: Optional[int] = None,
-):
+) -> tuple[int, int, int]:
     """
     Загружает цены за диапазон дат [start_date; end_date] включительно — любой длины.
     Без аргументов — за сегодня и завтра по рыночному времени.
     С last_days — за последние last_days суток перед сегодняшним днём, включая сегодня и завтра.
+    Возвращает (total_saved, succeeded_chunks, failed_chunks).
     """
     start_date, end_date = resolve_date_range(start_date, end_date, last_days)
 
@@ -218,6 +219,8 @@ def run_pipeline(
 
     with get_connection() as conn:
         total_saved = 0
+        succeeded_chunks = 0
+        failed_chunks = 0
         for zone in BIDDING_ZONES:
             chunk_start = start_date
             while chunk_start <= end_date:
@@ -234,12 +237,15 @@ def run_pipeline(
                     count, issues = save_checked_prices(conn, zone, records, _market_midnight(chunk_start).astimezone(UTC), _market_midnight(chunk_end + timedelta(days=1)).astimezone(UTC))
                     logger.info("Зона %s: сохранено %s интервалов, событий DQ: %s", zone, count, issues)
                     total_saved += count
+                    succeeded_chunks += 1
                 except Exception as e:
                     # Ошибка одной зоны не ломает сбор для остальных
+                    failed_chunks += 1
                     logger.error("Ошибка обработки %s: %s", zone, e)
                 chunk_start = chunk_end + timedelta(days=1)
 
     logger.info("Загрузка цен завершена, сохранено интервалов: %s", total_saved)
+    return total_saved, succeeded_chunks, failed_chunks
 
 
 def missing_zones_for_tomorrow() -> Set[str]:
@@ -280,7 +286,10 @@ def main():
         resolve_date_range(args.start_date, args.end_date, args.last_days)
     except ValueError as exc:
         parser.error(str(exc))
-    run_pipeline(args.start_date, args.end_date, args.last_days)
+    _, succeeded_chunks, failed_chunks = run_pipeline(args.start_date, args.end_date, args.last_days)
+    if failed_chunks > 0 and succeeded_chunks == 0:
+        logger.error("Загрузка цен завершилась ошибкой по всем зонам")
+        raise SystemExit(1)
 
 
 if __name__ == "__main__":
