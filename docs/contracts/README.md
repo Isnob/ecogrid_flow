@@ -5,7 +5,7 @@
 | Контракт | Файл | Пишет | Ревьюит | Состояние |
 | :--- | :--- | :---: | :---: | :--- |
 | K3. Вход и выход расчетного ядра | [engine.md](engine.md), `services/engine/contracts.py` | Арина | Александр | Контракт в `develop` |
-| K4. REST API | [api.md](api.md), `services/api/schemas.py` (позже — OpenAPI из FastAPI) | Александр | Максим, Григорий | Контракт в `develop`; HTTP-обработчик не реализован |
+| K4. REST API | [Рекомендации](api.md), [реестр ЦОД](datacenters.md), `services/api/schemas.py` | Александр | Максим, Григорий | FastAPI и OpenAPI |
 
 Схема БД (K2) описана в [data/ERD.md](../data/ERD.md), маппинги внешних источников (K1) — в [data/s2t/](../data/s2t/).
 
