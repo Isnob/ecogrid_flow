@@ -80,7 +80,11 @@
    ```shell
    docker compose run --rm etl-worker python run_historical_weather.py --start-date 2023-10-01 --end-date 2026-10-20
    ```
-5. Загрузить архив цен по всем зонам за последние 21 сутки UTC для fallback. Даты в команде включительные:
+5. Загрузить архив цен по всем зонам за последние 21 сутки UTC для fallback одной командой (дополнительно подтянет сегодня и завтра):
+   ```shell
+   docker compose run --rm etl-worker python run_prices.py --last-days 21
+   ```
+   При необходимости выгрузить произвольный исторический интервал (включительно) можно указать даты вручную:
    ```shell
    docker compose run --rm etl-worker python run_prices.py --start-date 2023-10-01 --end-date 2026-10-28
    ```
