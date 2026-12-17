@@ -24,13 +24,13 @@ flowchart LR
 
 | Компонент | Что делает | Где в репозитории | Владелец | Состояние |
 | :--- | :--- | :--- | :---: | :--- |
-| **etl-worker** | Загружает погоду и цены, проверяет качество данных, пишет в БД | `services/etl/` | Богдан | Почасовой прогноз погоды обновляется каждые 3 ч, архив — разовым запуском. Цены — после публикации около 13:00 CET с повтором каждые 15 мин, пока не появятся цены на завтра; архив разовым запуском. DQ цен и прогноза реализован; архив погоды загружается без этого DQ-gate |
-| **PostgreSQL** | Хранит цены, погоду, справочник ЦОД, задачи и рекомендации | `infra/db/init.sql` | Богдан | 7 таблиц (включая `etl_dq_log`), представление полных почасовых цен с `is_estimated`, сид 3 ЦОД |
-| **API** | Принимает запрос, собирает данные из БД, вызывает ядро, сохраняет и возвращает рекомендацию | `services/api/main.py` | Александр | FastAPI с проверкой готовности `/health`, Bearer-авторизацией и Swagger UI |
-| **Расчетное ядро** | Модель PUE и поиск самого дешевого окна и ЦОД под дедлайн | `services/engine/contracts.py` | Арина | API вызывает `recommend()` по K3 |
-| **Веб-портал** | Форма задачи и график стоимости по часам | `web/` | Максим | Nginx раздаёт статику и проксирует API. Форма использует мок |
-| **Тесты и DQ** | Тестовые данные, автотесты, правила проверки данных | `services/etl/tests/`, `run_prices.py`, `run_weather.py` | Григорий (тесты), Богдан (DQ) | Фикстуры, тесты сборщиков и DQ; проверки PostgreSQL включаются через `DQ_TEST_DSN` |
-| **Инфраструктура** | Docker Compose, CI, фильтрация egress, JSONL | `docker-compose.yml`, `.github/workflows/ci.yml` | Александр | Compose запускает веб, API, БД, ETL и шлюз. CI проверяет PR в `develop` |
+| **etl-worker** | Загружает погоду и цены, проверяет качество данных, пишет в БД | [`services/etl/`](../services/etl/scheduler.py) | Богдан | Почасовой прогноз погоды обновляется каждые 3 ч, архив — разовым запуском. Цены — после публикации около 13:00 CET с повтором каждые 15 мин, пока не появятся цены на завтра; архив разовым запуском. DQ цен и прогноза реализован; архив погоды загружается без этого DQ-gate |
+| **PostgreSQL** | Хранит цены, погоду, справочник ЦОД, задачи и рекомендации | [`infra/db/init.sql`](../infra/db/init.sql) | Богдан | 7 таблиц (включая `etl_dq_log`), представление полных почасовых цен с `is_estimated`, сид 3 ЦОД |
+| **API** | Принимает запрос, собирает данные из БД, вызывает ядро, сохраняет и возвращает рекомендацию | [`services/api/main.py`](../services/api/main.py) | Александр | FastAPI с проверкой готовности `/health`, Bearer-авторизацией и Swagger UI |
+| **Расчетное ядро** | Модель PUE и поиск самого дешевого окна и ЦОД под дедлайн | [`services/engine/contracts.py`](../services/engine/contracts.py), [`engine.py`](../services/engine/engine.py) | Арина | API вызывает `recommend()` по K3 |
+| **Веб-портал** | Форма задачи и график стоимости по часам | [`web/`](../web/index.html) | Максим | Nginx раздаёт статику и проксирует API. Форма использует мок ([`mock-api.js`](../web/mock-api.js)) |
+| **Тесты и DQ** | Тестовые данные, автотесты, правила проверки данных | [`services/etl/tests/`](../services/etl/tests/test_dq_gate.py), [`run_prices.py`](../services/etl/run_prices.py), [`run_weather.py`](../services/etl/run_weather.py) | Григорий (тесты), Богдан (DQ) | Фикстуры, тесты сборщиков и DQ; проверки PostgreSQL включаются через `DQ_TEST_DSN` |
+| **Инфраструктура** | Docker Compose, CI, фильтрация egress, JSONL | [`docker-compose.yml`](../docker-compose.yml), [`.github/workflows/ci.yml`](../.github/workflows/ci.yml) | Александр | Compose запускает веб, API, БД, ETL и шлюз. CI проверяет PR в `develop` |
 
 ---
 
@@ -52,10 +52,10 @@ flowchart LR
 
 | Контракт | Между кем | Пишет | Ревьюит | Где лежит | Состояние |
 | :--- | :--- | :---: | :---: | :--- | :--- |
-| **K1. Внешние источники** | ENTSO-E, Open-Meteo → etl-worker | Богдан | Григорий | [S2T-маппинги](data/s2t/) | Сборщики Open-Meteo и ENTSO-E реализованы; для живой загрузки цен нужен токен |
-| **K2. Схема БД** | etl-worker → БД → API | Богдан | Александр, Григорий | `infra/db/init.sql`, [ERD](data/ERD.md) | Готово (v1) |
-| **K3. Вход и выход ядра** | API ↔ ядро | Арина | Александр | [контракт](contracts/engine.md), `services/engine/contracts.py` | Реализован |
-| **K4. REST API** | API ↔ веб-портал, клиент | Александр | Максим, Григорий | [контракт](contracts/api.md), `services/api/schemas.py` | Реализован `POST /api/v1/recommendations` |
+| **K1. Внешние источники** | ENTSO-E, Open-Meteo → etl-worker | Богдан | Григорий | [S2T-маппинги](data/s2t/S2T_open_meteo.md) | Сборщики Open-Meteo и ENTSO-E реализованы; для живой загрузки цен нужен токен |
+| **K2. Схема БД** | etl-worker → БД → API | Богдан | Александр, Григорий | [`infra/db/init.sql`](../infra/db/init.sql), [ERD](data/ERD.md) | Готово (v1) |
+| **K3. Вход и выход ядра** | API ↔ ядро | Арина | Александр | [контракт](contracts/engine.md), [`services/engine/contracts.py`](../services/engine/contracts.py) | Реализован |
+| **K4. REST API** | API ↔ веб-портал, клиент | Александр | Максим, Григорий | [контракт](contracts/api.md), [`services/api/schemas.py`](../services/api/schemas.py) | Реализован `POST /api/v1/recommendations` |
 
 ---
 
