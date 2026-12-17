@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 210" width="1280" height="210" role="img" aria-label="Процессы, ADR и исследования">
+  <defs>
+    <clipPath id="c_banner-guide.svg"><rect width="1280" height="210" rx="24"/></clipPath>
+    <radialGradient id="rg_banner-guide.svg" cx="86%" cy="50%" r="48%">
+      <stop offset="0%" stop-color="#EC4899" stop-opacity="0.14"/>
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="bar_banner-guide.svg" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#EC4899"/>
+      <stop offset="65%" stop-color="#7C4DFF"/>
+      <stop offset="100%" stop-color="#7C4DFF" stop-opacity="0"/>
+    </linearGradient>
+    <filter id="b_banner-guide.svg" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="9"/>
+    </filter>
+  </defs>
+  <g clip-path="url(#c_banner-guide.svg)">
+    <rect width="1280" height="210" fill="#FFFFFF"/>
+    <rect width="1280" height="210" fill="url(#rg_banner-guide.svg)"/>
+    <!-- Directional Gemini Tail Line at Bottom -->
+    <rect x="52" y="182" width="540" height="3.5" rx="1.75" fill="url(#bar_banner-guide.svg)"/>
+    <path d="M 1191.70,105.00 L 1191.16,107.83 L 1189.62,110.57 L 1187.34,113.13 L 1184.67,115.49 L 1182.04,117.70 L 1179.83,119.84 L 1178.33,122.04 L 1177.70,124.41 L 1177.89,127.06 L 1178.74,130.02 L 1179.91,133.25 L 1181.04,136.63 L 1181.74,139.99 L 1181.70,143.12 L 1180.75,145.85 L 1178.87,148.03 L 1176.17,149.63 L 1172.91,150.71 L 1169.42,151.42 L 1166.04,152.02 L 1163.05,152.77 L 1160.66,153.92 L 1158.92,155.66 L 1157.77,158.05 L 1157.02,161.04 L 1156.42,164.42 L 1155.71,167.91 L 1154.63,171.17 L 1153.03,173.87 L 1150.85,175.75 L 1148.12,176.70 L 1144.99,176.74 L 1141.63,176.04 L 1138.25,174.91 L 1135.02,173.74 L 1132.06,172.89 L 1129.41,172.70 L 1127.04,173.33 L 1124.84,174.83 L 1122.70,177.04 L 1120.49,179.67 L 1118.13,182.34 L 1115.57,184.62 L 1112.83,186.16 L 1110.00,186.70 L 1107.17,186.16 L 1104.43,184.62 L 1101.87,182.34 L 1099.51,179.67 L 1097.30,177.04 L 1095.16,174.83 L 1092.96,173.33 L 1090.59,172.70 L 1087.94,172.89 L 1084.98,173.74 L 1081.75,174.91 L 1078.37,176.04 L 1075.01,176.74 L 1071.88,176.70 L 1069.15,175.75 L 1066.97,173.87 L 1065.37,171.17 L 1064.29,167.91 L 1063.58,164.42 L 1062.98,161.04 L 1062.23,158.05 L 1061.08,155.66 L 1059.34,153.92 L 1056.95,152.77 L 1053.96,152.02 L 1050.58,151.42 L 1047.09,150.71 L 1043.83,149.63 L 1041.13,148.03 L 1039.25,145.85 L 1038.30,143.12 L 1038.26,139.99 L 1038.96,136.63 L 1040.09,133.25 L 1041.26,130.02 L 1042.11,127.06 L 1042.30,124.41 L 1041.67,122.04 L 1040.17,119.84 L 1037.96,117.70 L 1035.33,115.49 L 1032.66,113.13 L 1030.38,110.57 L 1028.84,107.83 L 1028.30,105.00 L 1028.84,102.17 L 1030.38,99.43 L 1032.66,96.87 L 1035.33,94.51 L 1037.96,92.30 L 1040.17,90.16 L 1041.67,87.96 L 1042.30,85.59 L 1042.11,82.94 L 1041.26,79.98 L 1040.09,76.75 L 1038.96,73.37 L 1038.26,70.01 L 1038.30,66.88 L 1039.25,64.15 L 1041.13,61.97 L 1043.83,60.37 L 1047.09,59.29 L 1050.58,58.58 L 1053.96,57.98 L 1056.95,57.23 L 1059.34,56.08 L 1061.08,54.34 L 1062.23,51.95 L 1062.98,48.96 L 1063.58,45.58 L 1064.29,42.09 L 1065.37,38.83 L 1066.97,36.13 L 1069.15,34.25 L 1071.88,33.30 L 1075.01,33.26 L 1078.37,33.96 L 1081.75,35.09 L 1084.98,36.26 L 1087.94,37.11 L 1090.59,37.30 L 1092.96,36.67 L 1095.16,35.17 L 1097.30,32.96 L 1099.51,30.33 L 1101.87,27.66 L 1104.43,25.38 L 1107.17,23.84 L 1110.00,23.30 L 1112.83,23.84 L 1115.57,25.38 L 1118.13,27.66 L 1120.49,30.33 L 1122.70,32.96 L 1124.84,35.17 L 1127.04,36.67 L 1129.41,37.30 L 1132.06,37.11 L 1135.02,36.26 L 1138.25,35.09 L 1141.63,33.96 L 1144.99,33.26 L 1148.12,33.30 L 1150.85,34.25 L 1153.03,36.13 L 1154.63,38.83 L 1155.71,42.09 L 1156.42,45.58 L 1157.02,48.96 L 1157.77,51.95 L 1158.92,54.34 L 1160.66,56.08 L 1163.05,57.23 L 1166.04,57.98 L 1169.42,58.58 L 1172.91,59.29 L 1176.17,60.37 L 1178.87,61.97 L 1180.75,64.15 L 1181.70,66.88 L 1181.74,70.01 L 1181.04,73.37 L 1179.91,76.75 L 1178.74,79.98 L 1177.89,82.94 L 1177.70,85.59 L 1178.33,87.96 L 1179.83,90.16 L 1182.04,92.30 L 1184.67,94.51 L 1187.34,96.87 L 1189.62,99.43 L 1191.16,102.17 Z" fill="#EC4899" fill-opacity="0.10"/>
+    
+        <clipPath id="cl_banner-guide.svg"><rect x="1044" y="64" width="74" height="86" rx="37"/></clipPath>
+        <rect x="1044" y="64" width="74" height="86" rx="37" fill="#EC4899"/>
+        <circle cx="1132" cy="108" r="42" fill="#7C4DFF"/>
+        <g clip-path="url(#cl_banner-guide.svg)">
+          <circle cx="1132" cy="108" r="42" fill="#F9A8D4"/>
+          <circle cx="1132" cy="108" r="42" fill="#FFFFFF" fill-opacity="0.5" filter="url(#b_banner-guide.svg)"/>
+        </g>
+        
+    
+    <g>
+      <rect x="52" y="34" width="274" height="28" rx="14.0" fill="#0B1120" fill-opacity="0.86" stroke="#FFFFFF" stroke-opacity="0.18" stroke-width="1"/>
+      <circle cx="68" cy="48.0" r="4" fill="#EC4899"/>
+      <text x="80" y="52.2" font-family="'Google Sans Code', 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.5" font-weight="600" fill="#F1F5F9" letter-spacing="0.06em">ECOGRID FLOW · ENGINEERING DOCS</text>
+    </g>
+    
+    <text x="52" y="118" font-family="'Google Sans', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="38" font-weight="700" fill="#0B1120" letter-spacing="-0.025em">Процессы, ADR и исследования</text>
+    <text x="52" y="152" font-family="'Google Sans', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="16.5" font-weight="400" fill="#475569">Правила командной работы, архитектурные решения и моделирование PUE / рынка</text>
+  </g>
+  <rect x="0.75" y="0.75" width="1278.5" height="208.5" rx="24" fill="none" stroke="#E2E8F0" stroke-width="1.5"/>
+</svg>

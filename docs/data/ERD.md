@@ -1,14 +1,28 @@
+<p align="center">
+  <img src="../assets/banner-data.svg" alt="Схема данных и ER-диаграмма EcoGrid Flow" width="100%" />
+</p>
+
+<p align="center">
+  <a href="../../README.md">Overview</a> &nbsp;·&nbsp;
+  <a href="../ARCHITECTURE.md">Архитектура</a> &nbsp;·&nbsp;
+  <a href="../REQUIREMENTS.md">Требования</a> &nbsp;·&nbsp;
+  <a href="../contracts/README.md">Контракты</a> &nbsp;·&nbsp;
+  <strong>ERD</strong> &nbsp;·&nbsp;
+  <a href="sources.md">Источники</a> &nbsp;·&nbsp;
+  <a href="../adr/README.md">ADR</a>
+</p>
+
+<br />
+
 # ER-диаграмма базы данных EcoGrid Flow
 
 | Параметр документа  | Значение                                                                                                                    |
 | :------------------ | :-------------------------------------------------------------------------------------------------------------------------- |
-| **Источник истины** | [`infra/db/init.sql`](../../infra/db/init.sql) — диаграмма описывает схему ровно в том виде, в каком ее создает этот скрипт |
+| **Источник истины** | [`infra/db/init.sql`](../../infra/db/init.sql) — диаграмма описывает схему ровно в том виде, в каком её создаёт этот скрипт |
 | **СУБД**            | PostgreSQL 16 (On-Premise контур)                                                                                           |
 | **Объекты**         | 7 таблиц + 1 представление (`v_entsoe_prices_hourly`)                                                                       |
 | **Время**           | Все метки времени — `TIMESTAMPTZ` в UTC                                                                                     |
 | **Деньги**          | Цены — `NUMERIC(8, 2)` в EUR/MWh, стоимости — `NUMERIC(12, 4)` в EUR, валюта — код ISO 4217 (`VARCHAR(3)`)                  |
-
----
 
 ## 1. Диаграмма
 

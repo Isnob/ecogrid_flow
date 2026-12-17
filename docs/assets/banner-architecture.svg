@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 210" width="1280" height="210" role="img" aria-label="Архитектура EcoGrid Flow">
+  <defs>
+    <clipPath id="c_banner-architecture.svg"><rect width="1280" height="210" rx="24"/></clipPath>
+    <radialGradient id="rg_banner-architecture.svg" cx="86%" cy="50%" r="48%">
+      <stop offset="0%" stop-color="#3186FF" stop-opacity="0.14"/>
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="bar_banner-architecture.svg" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#3186FF"/>
+      <stop offset="65%" stop-color="#00A9BB"/>
+      <stop offset="100%" stop-color="#00A9BB" stop-opacity="0"/>
+    </linearGradient>
+    <filter id="b_banner-architecture.svg" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="9"/>
+    </filter>
+  </defs>
+  <g clip-path="url(#c_banner-architecture.svg)">
+    <rect width="1280" height="210" fill="#FFFFFF"/>
+    <rect width="1280" height="210" fill="url(#rg_banner-architecture.svg)"/>
+    <!-- Directional Gemini Tail Line at Bottom -->
+    <rect x="52" y="182" width="540" height="3.5" rx="1.75" fill="url(#bar_banner-architecture.svg)"/>
+    <path d="M 1191.70,105.00 L 1191.37,107.84 L 1190.42,110.62 L 1188.92,113.29 L 1187.00,115.82 L 1184.85,118.20 L 1182.62,120.44 L 1180.49,122.58 L 1178.62,124.68 L 1177.12,126.81 L 1176.06,129.04 L 1175.44,131.44 L 1175.22,134.04 L 1175.30,136.85 L 1175.55,139.85 L 1175.82,143.00 L 1175.95,146.21 L 1175.78,149.37 L 1175.22,152.38 L 1174.16,155.13 L 1172.59,157.52 L 1170.51,159.48 L 1167.99,161.00 L 1165.12,162.08 L 1162.03,162.79 L 1158.85,163.22 L 1155.71,163.50 L 1152.70,163.77 L 1149.92,164.18 L 1147.40,164.85 L 1145.15,165.88 L 1143.13,167.32 L 1141.29,169.16 L 1139.55,171.37 L 1137.81,173.83 L 1135.99,176.42 L 1134.03,178.96 L 1131.87,181.28 L 1129.50,183.22 L 1126.93,184.64 L 1124.19,185.46 L 1121.33,185.63 L 1118.43,185.17 L 1115.54,184.16 L 1112.71,182.71 L 1110.00,181.00 L 1107.41,179.19 L 1104.93,177.47 L 1102.54,176.00 L 1100.18,174.89 L 1097.79,174.23 L 1095.33,174.04 L 1092.73,174.27 L 1089.98,174.84 L 1087.06,175.61 L 1084.01,176.42 L 1080.87,177.10 L 1077.73,177.49 L 1074.66,177.45 L 1071.78,176.89 L 1069.15,175.75 L 1066.85,174.05 L 1064.92,171.83 L 1063.36,169.20 L 1062.13,166.28 L 1061.15,163.22 L 1060.32,160.17 L 1059.53,157.26 L 1058.65,154.59 L 1057.55,152.23 L 1056.15,150.19 L 1054.38,148.45 L 1052.25,146.96 L 1049.77,145.63 L 1047.04,144.34 L 1044.18,143.00 L 1041.34,141.51 L 1038.68,139.78 L 1036.36,137.79 L 1034.51,135.50 L 1033.23,132.94 L 1032.56,130.16 L 1032.51,127.22 L 1033.01,124.20 L 1033.94,121.17 L 1035.15,118.20 L 1036.48,115.33 L 1037.75,112.59 L 1038.79,109.98 L 1039.46,107.46 L 1039.70,105.00 L 1039.46,102.54 L 1038.79,100.02 L 1037.75,97.41 L 1036.48,94.67 L 1035.15,91.80 L 1033.94,88.83 L 1033.01,85.80 L 1032.51,82.78 L 1032.56,79.84 L 1033.23,77.06 L 1034.51,74.50 L 1036.36,72.21 L 1038.68,70.22 L 1041.34,68.49 L 1044.18,67.00 L 1047.04,65.66 L 1049.77,64.37 L 1052.25,63.04 L 1054.38,61.55 L 1056.15,59.81 L 1057.55,57.77 L 1058.65,55.41 L 1059.53,52.74 L 1060.32,49.83 L 1061.15,46.78 L 1062.13,43.72 L 1063.36,40.80 L 1064.92,38.17 L 1066.85,35.95 L 1069.15,34.25 L 1071.78,33.11 L 1074.66,32.55 L 1077.73,32.51 L 1080.87,32.90 L 1084.01,33.58 L 1087.06,34.39 L 1089.98,35.16 L 1092.73,35.73 L 1095.33,35.96 L 1097.79,35.77 L 1100.18,35.11 L 1102.54,34.00 L 1104.93,32.53 L 1107.41,30.81 L 1110.00,29.00 L 1112.71,27.29 L 1115.54,25.84 L 1118.43,24.83 L 1121.33,24.37 L 1124.19,24.54 L 1126.93,25.36 L 1129.50,26.78 L 1131.87,28.72 L 1134.03,31.04 L 1135.99,33.58 L 1137.81,36.17 L 1139.55,38.63 L 1141.29,40.84 L 1143.13,42.68 L 1145.15,44.12 L 1147.40,45.15 L 1149.92,45.82 L 1152.70,46.23 L 1155.71,46.50 L 1158.85,46.78 L 1162.03,47.21 L 1165.12,47.92 L 1167.99,49.00 L 1170.51,50.52 L 1172.59,52.48 L 1174.16,54.87 L 1175.22,57.62 L 1175.78,60.63 L 1175.95,63.79 L 1175.82,67.00 L 1175.55,70.15 L 1175.30,73.15 L 1175.22,75.96 L 1175.44,78.56 L 1176.06,80.96 L 1177.12,83.19 L 1178.62,85.32 L 1180.49,87.42 L 1182.62,89.56 L 1184.85,91.80 L 1187.00,94.18 L 1188.92,96.71 L 1190.42,99.38 L 1191.37,102.16 Z" fill="#3186FF" fill-opacity="0.10"/>
+    
+        <clipPath id="cl_banner-architecture.svg"><circle cx="1078" cy="105" r="42"/></clipPath>
+        <circle cx="1078" cy="105" r="42" fill="#3186FF"/>
+        <circle cx="1132" cy="105" r="42" fill="#00A9BB"/>
+        <g clip-path="url(#cl_banner-architecture.svg)">
+          <circle cx="1132" cy="105" r="42" fill="#7EE8FF"/>
+          <circle cx="1132" cy="105" r="42" fill="#FFFFFF" fill-opacity="0.5" filter="url(#b_banner-architecture.svg)"/>
+        </g>
+        
+    
+    <g>
+      <rect x="52" y="34" width="244" height="28" rx="14.0" fill="#0B1120" fill-opacity="0.86" stroke="#FFFFFF" stroke-opacity="0.18" stroke-width="1"/>
+      <circle cx="68" cy="48.0" r="4" fill="#3186FF"/>
+      <text x="80" y="52.2" font-family="'Google Sans Code', 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.5" font-weight="600" fill="#F1F5F9" letter-spacing="0.06em">ECOGRID FLOW · ARCHITECTURE</text>
+    </g>
+    
+    <text x="52" y="118" font-family="'Google Sans', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="38" font-weight="700" fill="#0B1120" letter-spacing="-0.025em">Архитектура EcoGrid Flow</text>
+    <text x="52" y="152" font-family="'Google Sans', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="16.5" font-weight="400" fill="#475569">Компоненты, потоки данных, контракты K1–K4 и On-Premise VPC-контур</text>
+  </g>
+  <rect x="0.75" y="0.75" width="1278.5" height="208.5" rx="24" fill="none" stroke="#E2E8F0" stroke-width="1.5"/>
+</svg>

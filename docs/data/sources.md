@@ -1,6 +1,26 @@
+<p align="center">
+  <img src="../assets/banner-data.svg" alt="Источники данных и DQ Gate EcoGrid Flow" width="100%" />
+</p>
+
+<p align="center">
+  <a href="../../README.md">Overview</a> &nbsp;·&nbsp;
+  <a href="../ARCHITECTURE.md">Архитектура</a> &nbsp;·&nbsp;
+  <a href="../REQUIREMENTS.md">Требования</a> &nbsp;·&nbsp;
+  <a href="../contracts/README.md">Контракты</a> &nbsp;·&nbsp;
+  <a href="ERD.md">ERD</a> &nbsp;·&nbsp;
+  <strong>Источники</strong> &nbsp;·&nbsp;
+  <a href="../adr/README.md">ADR</a>
+</p>
+
+<br />
+
 # Источники данных
 
-Каталог внешних и внутренних источников данных EcoGrid Flow и правила их загрузки. Схема таблиц, в которые попадают данные, — в [ER-диаграмме](ERD.md); маппинг полей источник → таблица — в [S2T](s2t/).
+Каталог внешних и внутренних источников данных **EcoGrid Flow** и правила их загрузки. Схема таблиц, в которые попадают данные, — в [ER-диаграмме](ERD.md); маппинг полей источник → таблица — в [S2T](s2t/).
+
+<p align="center">
+  <img src="../assets/dq-pipeline.svg" alt="Конвейер загрузки, DQ Gate и режим Fallback" width="100%" />
+</p>
 
 ## 1. Каталог источников
 

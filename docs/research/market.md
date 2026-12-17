@@ -1,3 +1,17 @@
+<p align="center">
+  <img src="../assets/banner-guide.svg" alt="Анализ рынка EcoGrid Flow" width="100%" />
+</p>
+
+<p align="center">
+  <a href="../../README.md">Overview</a> &nbsp;·&nbsp;
+  <a href="../ARCHITECTURE.md">Архитектура</a> &nbsp;·&nbsp;
+  <a href="../REQUIREMENTS.md">Требования</a> &nbsp;·&nbsp;
+  <a href="pue.md">Исследование PUE</a> &nbsp;·&nbsp;
+  <strong>Анализ рынка</strong>
+</p>
+
+<br />
+
 # Ресерч: можно ли продать EcoGrid Flow
 
 | Поле | Значение |

@@ -1,0 +1,177 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 510" width="1280" height="510" role="img" aria-label="Архитектура и потоки данных EcoGrid Flow">
+  <defs>
+    <clipPath id="archClip"><rect width="1280" height="510" rx="28"/></clipPath>
+    <linearGradient id="bgNavy" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#030A3B"/>
+      <stop offset="55%" stop-color="#06124A"/>
+      <stop offset="100%" stop-color="#050816"/>
+    </linearGradient>
+    <radialGradient id="coreGlow" cx="61%" cy="49%" r="36%">
+      <stop offset="0%" stop-color="#3186FF" stop-opacity="0.32"/>
+      <stop offset="55%" stop-color="#00A9BB" stop-opacity="0.14"/>
+      <stop offset="100%" stop-color="#030A3B" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="tailBlue" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#3186FF" stop-opacity="0.18"/>
+      <stop offset="100%" stop-color="#5CE1FF" stop-opacity="1"/>
+    </linearGradient>
+    <linearGradient id="tailGreen" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#0EBC5F" stop-opacity="0.20"/>
+      <stop offset="100%" stop-color="#69F0AE" stop-opacity="1"/>
+    </linearGradient>
+    <linearGradient id="tailViolet" x1="100%" y1="0%" x2="0%" y2="0%">
+      <stop offset="0%" stop-color="#8B5CF6" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#C4B5FD" stop-opacity="1"/>
+    </linearGradient>
+    <linearGradient id="coreA" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#3186FF"/>
+      <stop offset="100%" stop-color="#00A9BB"/>
+    </linearGradient>
+    <linearGradient id="coreB" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0EBC5F"/>
+      <stop offset="100%" stop-color="#00A9BB"/>
+    </linearGradient>
+    <filter id="softGlow" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="10"/>
+    </filter>
+    <clipPath id="coreLensClip"><circle cx="755" cy="248" r="36"/></clipPath>
+    <marker id="arrowCyan" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#5CE1FF"/>
+    </marker>
+    <marker id="arrowMint" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#69F0AE"/>
+    </marker>
+    <marker id="arrowViolet" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#C4B5FD"/>
+    </marker>
+  </defs>
+
+  <g clip-path="url(#archClip)">
+    <rect width="1280" height="510" fill="url(#bgNavy)"/>
+    <rect width="1280" height="510" fill="url(#coreGlow)"/>
+
+    <!-- Header bar -->
+    <text x="52" y="54" font-family="'Google Sans Code', 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.5" font-weight="600" fill="#7DD3FC" letter-spacing="0.1em">SYSTEM TOPOLOGY · ON-PREMISE VPC ISOLATION</text>
+    <text x="52" y="88" font-family="'Google Sans', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="28" font-weight="700" fill="#F8FAFC" letter-spacing="-0.02em">Поток данных и контракты EcoGrid Flow</text>
+    <rect x="976" y="42" width="252" height="32" rx="16" fill="#FFFFFF" fill-opacity="0.08" stroke="#69F0AE" stroke-opacity="0.45" stroke-width="1"/>
+    <circle cx="994" cy="58" r="4.2" fill="#69F0AE"/>
+    <text x="1008" y="62.5" font-family="'Google Sans Code', 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.5" font-weight="600" fill="#E2FBE8">0 BYTES OUTBOUND METADATA</text>
+
+    <!-- External Sources Column (Left) -->
+    <text x="52" y="132" font-family="'Google Sans Code', 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.5" font-weight="600" fill="#94A3B8" letter-spacing="0.08em">EXTERNAL APIS (HTTPS 443)</text>
+
+    <g>
+      <rect x="52" y="148" width="212" height="94" rx="20" fill="#0B1638" fill-opacity="0.92" stroke="#3186FF" stroke-opacity="0.45" stroke-width="1.2"/>
+      <text x="72" y="178" font-family="'Google Sans', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="15.5" font-weight="700" fill="#F8FAFC">ENTSO-E</text>
+      <text x="72" y="199" font-family="'Google Sans', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12.5" fill="#CBD5E1">Цены Day-Ahead</text>
+      <text x="72" y="222" font-family="'Google Sans Code', 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10" fill="#7DD3FC">DE-LU · FI · SE3 · 13:00 CET</text>
+    </g>
+
+    <g>
+      <rect x="52" y="264" width="212" height="94" rx="20" fill="#0B1638" fill-opacity="0.92" stroke="#00A9BB" stroke-opacity="0.45" stroke-width="1.2"/>
+      <text x="72" y="294" font-family="'Google Sans', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="15.5" font-weight="700" fill="#F8FAFC">Open-Meteo</text>
+      <text x="72" y="315" font-family="'Google Sans', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12.5" fill="#CBD5E1">Прогноз и архив погоды</text>
+      <text x="72" y="338" font-family="'Google Sans Code', 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11" fill="#5EEAD4">T2m · 16d · каждые 3 ч</text>
+    </g>
+
+    <!-- ON-PREMISE VPC BOUNDARY -->
+    <rect x="294" y="114" width="934" height="304" rx="24" fill="#FFFFFF" fill-opacity="0.03" stroke="#5CE1FF" stroke-opacity="0.32" stroke-width="1.3" stroke-dasharray="6 6"/>
+    <text x="316" y="136" font-family="'Google Sans Code', 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.5" font-weight="600" fill="#5CE1FF" letter-spacing="0.08em">ON-PREMISE DOCKER COMPOSE CONTOUR (CLIENT VPC)</text>
+
+    <!-- Egress Gateway -->
+    <g>
+      <rect x="306" y="198" width="114" height="114" rx="20" fill="#0F1C44" stroke="#5CE1FF" stroke-opacity="0.55" stroke-width="1.2"/>
+      <text x="363" y="236" text-anchor="middle" font-family="'Google Sans', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="14.5" font-weight="700" fill="#F8FAFC">egress</text>
+      <text x="363" y="256" text-anchor="middle" font-family="'Google Sans', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.5" fill="#CBD5E1">FQDN Whitelist</text>
+      <text x="363" y="276" text-anchor="middle" font-family="'Google Sans Code', 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.5" fill="#7DD3FC">ADR-004</text>
+      <text x="363" y="296" text-anchor="middle" font-family="'Google Sans Code', 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10" fill="#94A3B8">HTTPS only</text>
+    </g>
+
+    <!-- etl-worker + DQ Gate -->
+    <g>
+      <rect x="456" y="154" width="178" height="94" rx="20" fill="#0B183C" stroke="#0EBC5F" stroke-opacity="0.55" stroke-width="1.2"/>
+      <text x="474" y="182" font-family="'Google Sans', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="15.5" font-weight="700" fill="#F8FAFC">etl-worker</text>
+      <text x="474" y="202" font-family="'Google Sans', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12" fill="#CBD5E1">Сбор + DQ Gate (ADR-003)</text>
+      <text x="474" y="226" font-family="'Google Sans Code', 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.5" fill="#69F0AE">K1 · boundary_mean</text>
+    </g>
+
+    <!-- PostgreSQL 16 -->
+    <g>
+      <rect x="456" y="278" width="178" height="112" rx="20" fill="#0B183C" stroke="#3186FF" stroke-opacity="0.65" stroke-width="1.4"/>
+      <text x="474" y="308" font-family="'Google Sans', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="15.5" font-weight="700" fill="#F8FAFC">PostgreSQL 16</text>
+      <text x="474" y="328" font-family="'Google Sans', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12" fill="#CBD5E1">7 таблиц + hourly VIEW</text>
+      <text x="474" y="348" font-family="'Google Sans Code', 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.5" fill="#7DD3FC">v_entsoe_prices_hourly</text>
+      <text x="474" y="368" font-family="'Google Sans Code', 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.5" fill="#94A3B8">K2 · ADR-002 · UTC</text>
+    </g>
+
+    <!-- Optimization Core (1+1=3 Refraction Node!) -->
+    <g>
+      <rect x="684" y="152" width="214" height="238" rx="24" fill="#0A1436" stroke="#5CE1FF" stroke-opacity="0.55" stroke-width="1.4"/>
+      <!-- 1+1=3 Mini Sculpture inside Core -->
+      <circle cx="755" cy="248" r="36" fill="url(#coreA)" fill-opacity="0.88"/>
+      <circle cx="803" cy="248" r="36" fill="url(#coreB)" fill-opacity="0.88"/>
+      <g clip-path="url(#coreLensClip)">
+        <circle cx="803" cy="248" r="36" fill="#A5F3FC"/>
+        <circle cx="803" cy="248" r="36" fill="#FFFFFF" fill-opacity="0.55" filter="url(#softGlow)"/>
+      </g>
+      <text x="742" y="253" text-anchor="middle" font-family="'Google Sans', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="13" font-weight="700" fill="#FFFFFF">API</text>
+      <text x="816" y="253" text-anchor="middle" font-family="'Google Sans', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="13" font-weight="700" fill="#FFFFFF">PUE</text>
+
+      <text x="791" y="184" text-anchor="middle" font-family="'Google Sans', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="16" font-weight="700" fill="#F8FAFC">FastAPI ↔ Core</text>
+      <text x="791" y="203" text-anchor="middle" font-family="'Google Sans Code', 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.5" fill="#7DD3FC">K3 · EngineRequest / Response</text>
+
+      <text x="791" y="314" text-anchor="middle" font-family="'Google Sans', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12" fill="#E2E8F0">Sliding Window O(M)</text>
+      <text x="791" y="334" text-anchor="middle" font-family="'Google Sans', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.5" fill="#94A3B8">Primary + 21d Fallback</text>
+      <text x="791" y="362" text-anchor="middle" font-family="'Google Sans Code', 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.5" fill="#69F0AE">p95 ≤ 200ms · Bearer Auth</text>
+    </g>
+
+    <!-- Consumers Column (Right inside VPC) -->
+    <g>
+      <rect x="974" y="154" width="226" height="100" rx="20" fill="#13173A" stroke="#A78BFA" stroke-opacity="0.55" stroke-width="1.2"/>
+      <text x="994" y="184" font-family="'Google Sans', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="15.5" font-weight="700" fill="#F8FAFC">Nginx + Web Portal</text>
+      <text x="994" y="205" font-family="'Google Sans', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12" fill="#CBD5E1">Калькулятор и прокси /api/</text>
+      <text x="994" y="229" font-family="'Google Sans Code', 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.5" fill="#C4B5FD">K4 · trace_id · :8080</text>
+    </g>
+
+    <g>
+      <rect x="974" y="280" width="226" height="108" rx="20" fill="#13173A" stroke="#A78BFA" stroke-opacity="0.55" stroke-width="1.2"/>
+      <text x="994" y="310" font-family="'Google Sans', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="15.5" font-weight="700" fill="#F8FAFC">Оркестратор клиента</text>
+      <text x="994" y="331" font-family="'Google Sans', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12" fill="#CBD5E1">Airflow / Spark / dbt / CI</text>
+      <text x="994" y="355" font-family="'Google Sans Code', 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.5" fill="#C4B5FD">POST /api/v1/recommendations</text>
+    </g>
+
+    <!-- Directional Gemini Gradient Connectors -->
+    <!-- ENTSO-E -> egress -->
+    <path d="M 264,195 C 284,195 284,236 304,236" fill="none" stroke="url(#tailBlue)" stroke-width="2.6" marker-end="url(#arrowCyan)"/>
+    <!-- Open-Meteo -> egress -->
+    <path d="M 264,311 C 284,311 284,274 304,274" fill="none" stroke="url(#tailBlue)" stroke-width="2.6" marker-end="url(#arrowCyan)"/>
+    <!-- egress -> etl-worker -->
+    <path d="M 420,236 C 438,236 438,200 454,200" fill="none" stroke="url(#tailGreen)" stroke-width="2.6" marker-end="url(#arrowMint)"/>
+    <!-- etl-worker -> Postgres -->
+    <line x1="545" y1="248" x2="545" y2="275" stroke="#69F0AE" stroke-width="2.6" marker-end="url(#arrowMint)"/>
+    <!-- Postgres <-> FastAPI/Core -->
+    <path d="M 634,316 L 681,316" fill="none" stroke="url(#tailBlue)" stroke-width="2.6" marker-end="url(#arrowCyan)"/>
+    <path d="M 684,350 L 637,350" fill="none" stroke="#69F0AE" stroke-width="2.2" stroke-dasharray="4 3" marker-end="url(#arrowMint)"/>
+    <text x="659" y="308" text-anchor="middle" font-family="'Google Sans Code', 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" fill="#7DD3FC">SQL</text>
+    <text x="659" y="366" text-anchor="middle" font-family="'Google Sans Code', 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" fill="#69F0AE">TXN</text>
+    <!-- Consumers -> FastAPI -->
+    <path d="M 974,204 C 936,204 936,232 901,232" fill="none" stroke="url(#tailViolet)" stroke-width="2.6" marker-end="url(#arrowViolet)"/>
+    <path d="M 974,334 C 936,334 936,294 901,294" fill="none" stroke="url(#tailViolet)" stroke-width="2.6" marker-end="url(#arrowViolet)"/>
+    <text x="936" y="268" text-anchor="middle" font-family="'Google Sans Code', 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10" fill="#C4B5FD">K4 JSON</text>
+
+    <!-- Bottom Contract Legend Strip (Glimmer Dark Pills) -->
+    <g font-family="'Google Sans Code', 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.5" font-weight="600">
+      <rect x="52" y="444" width="268" height="34" rx="17" fill="#FFFFFF" fill-opacity="0.06" stroke="#69F0AE" stroke-opacity="0.35"/>
+      <text x="186" y="465" text-anchor="middle" fill="#D1FAE5">K1 · Внешние API → ETL</text>
+
+      <rect x="342" y="444" width="268" height="34" rx="17" fill="#FFFFFF" fill-opacity="0.06" stroke="#5CE1FF" stroke-opacity="0.35"/>
+      <text x="476" y="465" text-anchor="middle" fill="#E0F2FE">K2 · PostgreSQL 16 (init.sql)</text>
+
+      <rect x="632" y="444" width="288" height="34" rx="17" fill="#FFFFFF" fill-opacity="0.06" stroke="#38BDF8" stroke-opacity="0.45"/>
+      <text x="776" y="465" text-anchor="middle" fill="#BAE6FD">K3 · FastAPI ↔ Engine Core</text>
+
+      <rect x="942" y="444" width="286" height="34" rx="17" fill="#FFFFFF" fill-opacity="0.06" stroke="#C4B5FD" stroke-opacity="0.4"/>
+      <text x="1085" y="465" text-anchor="middle" fill="#EDE9FE">K4 · REST API /recommendations</text>
+    </g>
+  </g>
+</svg>

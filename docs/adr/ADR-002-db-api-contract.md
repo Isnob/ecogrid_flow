@@ -1,3 +1,19 @@
+<p align="center">
+  <img src="../assets/banner-guide.svg" alt="ADR-002 — Контракт между БД и API" width="100%" />
+</p>
+
+<p align="center">
+  <a href="../../README.md">Overview</a> &nbsp;·&nbsp;
+  <a href="../ARCHITECTURE.md">Архитектура</a> &nbsp;·&nbsp;
+  <a href="README.md">Все ADR</a> &nbsp;·&nbsp;
+  <a href="ADR-001-engine-input-data.md">ADR-001</a> &nbsp;·&nbsp;
+  <strong>ADR-002</strong> &nbsp;·&nbsp;
+  <a href="ADR-003-dq-gate.md">ADR-003</a> &nbsp;·&nbsp;
+  <a href="ADR-004-compose-egress.md">ADR-004</a>
+</p>
+
+<br />
+
 # ADR-002. Контракт между БД и API: кто пишет, кто читает, как меняется схема
 
 | Поле | Значение |

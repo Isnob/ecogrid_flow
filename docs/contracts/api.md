@@ -1,6 +1,23 @@
+<p align="center">
+  <img src="../assets/banner-contracts.svg" alt="Контракт K4 REST API" width="100%" />
+</p>
+
+<p align="center">
+  <a href="../../README.md">Overview</a> &nbsp;·&nbsp;
+  <a href="../ARCHITECTURE.md">Архитектура</a> &nbsp;·&nbsp;
+  <a href="README.md">Все контракты</a> &nbsp;·&nbsp;
+  <a href="engine.md">K3 · Ядро</a> &nbsp;·&nbsp;
+  <strong>K4 · REST API</strong>
+</p>
+
+<br />
+
 # K4. POST /api/v1/recommendations
 
-Контракт HTTP для формы веб-портала и оркестратора. Основание: [FR-API-01…03](../REQUIREMENTS.md#fr-api-01), [ADR-001](../adr/ADR-001-engine-input-data.md) и [ADR-002](../adr/ADR-002-db-api-contract.md). Исполняемые модели находятся в [`services/api/schemas.py`](../../services/api/schemas.py). Swagger UI доступен по `/docs`, проверка готовности PostgreSQL по `GET /health`.
+Контракт HTTP для формы веб-портала и оркестратора клиента. Основание: [FR-API-01…03](../REQUIREMENTS.md#fr-api-01), [ADR-001](../adr/ADR-001-engine-input-data.md) и [ADR-002](../adr/ADR-002-db-api-contract.md). Исполняемые Pydantic-модели находятся в [`services/api/schemas.py`](../../services/api/schemas.py).
+
+> [!TIP]
+> Интерактивная документация Swagger UI доступна по `/docs`, проверка готовности PostgreSQL — по `GET /health`.
 
 ## Запрос
 

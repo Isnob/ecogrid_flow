@@ -1,3 +1,19 @@
+<p align="center">
+  <img src="../assets/banner-guide.svg" alt="ADR-001 — Входные данные расчётного ядра" width="100%" />
+</p>
+
+<p align="center">
+  <a href="../../README.md">Overview</a> &nbsp;·&nbsp;
+  <a href="../ARCHITECTURE.md">Архитектура</a> &nbsp;·&nbsp;
+  <a href="README.md">Все ADR</a> &nbsp;·&nbsp;
+  <strong>ADR-001</strong> &nbsp;·&nbsp;
+  <a href="ADR-002-db-api-contract.md">ADR-002</a> &nbsp;·&nbsp;
+  <a href="ADR-003-dq-gate.md">ADR-003</a> &nbsp;·&nbsp;
+  <a href="ADR-004-compose-egress.md">ADR-004</a>
+</p>
+
+<br />
+
 # ADR-001. Входные данные расчетного ядра: время, горизонт, погода, сборка рядов
 
 | Поле                      | Значение                                                                                                                                                                                                                                                                                                                                              |

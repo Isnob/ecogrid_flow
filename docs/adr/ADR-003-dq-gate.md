@@ -1,6 +1,30 @@
+<p align="center">
+  <img src="../assets/banner-guide.svg" alt="ADR-003 — Восстановление коротких пропусков в DQ Gate" width="100%" />
+</p>
+
+<p align="center">
+  <a href="../../README.md">Overview</a> &nbsp;·&nbsp;
+  <a href="../ARCHITECTURE.md">Архитектура</a> &nbsp;·&nbsp;
+  <a href="README.md">Все ADR</a> &nbsp;·&nbsp;
+  <a href="ADR-001-engine-input-data.md">ADR-001</a> &nbsp;·&nbsp;
+  <a href="ADR-002-db-api-contract.md">ADR-002</a> &nbsp;·&nbsp;
+  <strong>ADR-003</strong> &nbsp;·&nbsp;
+  <a href="ADR-004-compose-egress.md">ADR-004</a>
+</p>
+
+<br />
+
 # ADR-003. Восстановление коротких пропусков в DQ Gate
 
-Статус: Принято (26.11.2026). Задача: ID24_EGF-28. Ревью: Богдан; контракт с API и ядром — Александр и Арина.
+| Поле | Значение |
+| :--- | :--- |
+| **Статус** | Принято (26.11.2026) |
+| **Задача** | `ID24_EGF-28` |
+| **Ревью** | Богдан; контракт с API и ядром — Александр и Арина |
+
+<p align="center">
+  <img src="../assets/dq-pipeline.svg" alt="Конвейер Data Quality Gate и режим Fallback" width="100%" />
+</p>
 
 ETL ([run_prices.py](../../services/etl/run_prices.py), [run_weather.py](../../services/etl/run_weather.py)) проверяет цены (−500…4000 EUR/MWh), температуру (−50…50 °C) и влажность (0…100%). Плохие строки попадают в журнал [`etl_dq_log`](../data/ERD.md#происхождение-данных-и-журнал), корректные — в рабочие таблицы ([init.sql](../../infra/db/init.sql)). Проверяется всё запрошенное окно, в том числе края и пустой ответ.
 

@@ -1,6 +1,25 @@
+<p align="center">
+  <img src="../assets/banner-guide.svg" alt="Исследование PUE для EcoGrid Flow" width="100%" />
+</p>
+
+<p align="center">
+  <a href="../../README.md">Overview</a> &nbsp;·&nbsp;
+  <a href="../ARCHITECTURE.md">Архитектура</a> &nbsp;·&nbsp;
+  <a href="../REQUIREMENTS.md">Требования</a> &nbsp;·&nbsp;
+  <a href="../contracts/engine.md">Контракт ядра</a> &nbsp;·&nbsp;
+  <strong>Исследование PUE</strong> &nbsp;·&nbsp;
+  <a href="market.md">Анализ рынка</a>
+</p>
+
+<br />
+
 # Исследование PUE для EcoGrid Flow
 
 **Цель:** проверить температурную модель охлаждения и выбрать обоснованные параметры для синтетических ЦОД во Франкфурте, Хельсинки и Стокгольме.
+
+<p align="center">
+  <img src="../assets/pue-economics.svg" alt="Модель динамического PUE(T) и экономика окна запуска" width="100%" />
+</p>
 
 ## 1. Какой PUE характерен для разных типов ЦОД?
 

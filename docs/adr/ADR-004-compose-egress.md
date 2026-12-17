@@ -1,6 +1,26 @@
+<p align="center">
+  <img src="../assets/banner-guide.svg" alt="ADR-004 — Исходящий трафик Docker Compose" width="100%" />
+</p>
+
+<p align="center">
+  <a href="../../README.md">Overview</a> &nbsp;·&nbsp;
+  <a href="../ARCHITECTURE.md">Архитектура</a> &nbsp;·&nbsp;
+  <a href="README.md">Все ADR</a> &nbsp;·&nbsp;
+  <a href="ADR-001-engine-input-data.md">ADR-001</a> &nbsp;·&nbsp;
+  <a href="ADR-002-db-api-contract.md">ADR-002</a> &nbsp;·&nbsp;
+  <a href="ADR-003-dq-gate.md">ADR-003</a> &nbsp;·&nbsp;
+  <strong>ADR-004</strong>
+</p>
+
+<br />
+
 # ADR-004. Исходящий трафик Docker Compose
 
-**Статус** — предложено в рамках `ID24_EGF-35`.
+| Поле | Значение |
+| :--- | :--- |
+| **Статус** | Предложено |
+| **Задача** | `ID24_EGF-35` |
+| **Связанное требование** | [`NFR-SEC-02`](../REQUIREMENTS.md#23-информационная-безопасность-security--privacy) |
 
 ## Контекст
 

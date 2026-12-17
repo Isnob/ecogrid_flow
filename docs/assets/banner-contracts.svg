@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 210" width="1280" height="210" role="img" aria-label="Контракты сервисов (K1–K4)">
+  <defs>
+    <clipPath id="c_banner-contracts.svg"><rect width="1280" height="210" rx="24"/></clipPath>
+    <radialGradient id="rg_banner-contracts.svg" cx="86%" cy="50%" r="48%">
+      <stop offset="0%" stop-color="#7C4DFF" stop-opacity="0.14"/>
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="bar_banner-contracts.svg" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#7C4DFF"/>
+      <stop offset="65%" stop-color="#3186FF"/>
+      <stop offset="100%" stop-color="#3186FF" stop-opacity="0"/>
+    </linearGradient>
+    <filter id="b_banner-contracts.svg" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="9"/>
+    </filter>
+  </defs>
+  <g clip-path="url(#c_banner-contracts.svg)">
+    <rect width="1280" height="210" fill="#FFFFFF"/>
+    <rect width="1280" height="210" fill="url(#rg_banner-contracts.svg)"/>
+    <!-- Directional Gemini Tail Line at Bottom -->
+    <rect x="52" y="182" width="540" height="3.5" rx="1.75" fill="url(#bar_banner-contracts.svg)"/>
+    <path d="M 1192.08,105.00 L 1191.85,107.86 L 1191.17,110.68 L 1190.08,113.42 L 1188.63,116.05 L 1186.89,118.56 L 1184.96,120.93 L 1182.92,123.18 L 1180.87,125.32 L 1178.88,127.38 L 1177.04,129.40 L 1175.40,131.42 L 1174.00,133.49 L 1172.85,135.65 L 1171.94,137.94 L 1171.26,140.37 L 1170.74,142.96 L 1170.34,145.70 L 1169.97,148.57 L 1169.55,151.53 L 1169.03,154.53 L 1168.32,157.51 L 1167.36,160.39 L 1166.12,163.12 L 1164.57,165.61 L 1162.70,167.81 L 1160.52,169.67 L 1158.07,171.16 L 1155.38,172.28 L 1152.51,173.03 L 1149.52,173.45 L 1146.47,173.58 L 1143.41,173.50 L 1140.40,173.27 L 1137.47,172.99 L 1134.66,172.74 L 1131.97,172.60 L 1129.39,172.64 L 1126.93,172.90 L 1124.54,173.42 L 1122.21,174.22 L 1119.88,175.27 L 1117.52,176.54 L 1115.10,177.97 L 1112.60,179.48 L 1110.00,181.00 L 1107.30,182.42 L 1104.50,183.66 L 1101.63,184.63 L 1098.72,185.25 L 1095.81,185.47 L 1092.94,185.25 L 1090.16,184.58 L 1087.50,183.47 L 1084.99,181.96 L 1082.67,180.09 L 1080.53,177.94 L 1078.57,175.58 L 1076.78,173.12 L 1075.11,170.62 L 1073.52,168.19 L 1071.96,165.87 L 1070.38,163.73 L 1068.73,161.81 L 1066.94,160.11 L 1065.00,158.63 L 1062.86,157.35 L 1060.53,156.22 L 1058.02,155.19 L 1055.36,154.20 L 1052.59,153.17 L 1049.78,152.05 L 1046.99,150.78 L 1044.32,149.30 L 1041.84,147.59 L 1039.62,145.63 L 1037.74,143.42 L 1036.23,140.98 L 1035.14,138.33 L 1034.47,135.52 L 1034.21,132.59 L 1034.32,129.59 L 1034.75,126.58 L 1035.44,123.59 L 1036.28,120.67 L 1037.20,117.84 L 1038.11,115.10 L 1038.91,112.47 L 1039.54,109.93 L 1039.94,107.45 L 1040.08,105.00 L 1039.94,102.55 L 1039.54,100.07 L 1038.91,97.53 L 1038.11,94.90 L 1037.20,92.16 L 1036.28,89.33 L 1035.44,86.41 L 1034.75,83.42 L 1034.32,80.41 L 1034.21,77.41 L 1034.47,74.48 L 1035.14,71.67 L 1036.23,69.02 L 1037.74,66.58 L 1039.62,64.37 L 1041.84,62.41 L 1044.32,60.70 L 1046.99,59.22 L 1049.78,57.95 L 1052.59,56.83 L 1055.36,55.80 L 1058.02,54.81 L 1060.53,53.78 L 1062.86,52.65 L 1065.00,51.37 L 1066.94,49.89 L 1068.73,48.19 L 1070.38,46.27 L 1071.96,44.13 L 1073.52,41.81 L 1075.11,39.38 L 1076.78,36.88 L 1078.57,34.42 L 1080.53,32.06 L 1082.67,29.91 L 1084.99,28.04 L 1087.50,26.53 L 1090.16,25.42 L 1092.94,24.75 L 1095.81,24.53 L 1098.72,24.75 L 1101.63,25.37 L 1104.50,26.34 L 1107.30,27.58 L 1110.00,29.00 L 1112.60,30.52 L 1115.10,32.03 L 1117.52,33.46 L 1119.88,34.73 L 1122.21,35.78 L 1124.54,36.58 L 1126.93,37.10 L 1129.39,37.36 L 1131.97,37.40 L 1134.66,37.26 L 1137.47,37.01 L 1140.40,36.73 L 1143.41,36.50 L 1146.47,36.42 L 1149.52,36.55 L 1152.51,36.97 L 1155.38,37.72 L 1158.07,38.84 L 1160.52,40.33 L 1162.70,42.19 L 1164.57,44.39 L 1166.12,46.88 L 1167.36,49.61 L 1168.32,52.49 L 1169.03,55.47 L 1169.55,58.47 L 1169.97,61.43 L 1170.34,64.30 L 1170.74,67.04 L 1171.26,69.63 L 1171.94,72.06 L 1172.85,74.35 L 1174.00,76.51 L 1175.40,78.58 L 1177.04,80.60 L 1178.88,82.62 L 1180.87,84.68 L 1182.92,86.82 L 1184.96,89.07 L 1186.89,91.44 L 1188.63,93.95 L 1190.08,96.58 L 1191.17,99.32 L 1191.85,102.14 Z" fill="#7C4DFF" fill-opacity="0.10"/>
+    
+        <clipPath id="cl_banner-contracts.svg"><rect x="1032" y="75" width="106" height="58" rx="29"/></clipPath>
+        <rect x="1032" y="75" width="106" height="58" rx="29" fill="#7C4DFF"/>
+        <rect x="1096" y="62" width="76" height="86" rx="28" fill="#3186FF"/>
+        <g clip-path="url(#cl_banner-contracts.svg)">
+          <rect x="1096" y="62" width="76" height="86" rx="28" fill="#C4B5FD"/>
+          <rect x="1096" y="62" width="76" height="86" rx="28" fill="#FFFFFF" fill-opacity="0.52" filter="url(#b_banner-contracts.svg)"/>
+        </g>
+        
+    
+    <g>
+      <rect x="52" y="34" width="244" height="28" rx="14.0" fill="#0B1120" fill-opacity="0.86" stroke="#FFFFFF" stroke-opacity="0.18" stroke-width="1"/>
+      <circle cx="68" cy="48.0" r="4" fill="#7C4DFF"/>
+      <text x="80" y="52.2" font-family="'Google Sans Code', 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.5" font-weight="600" fill="#F1F5F9" letter-spacing="0.06em">ECOGRID FLOW · API & ENGINE</text>
+    </g>
+    
+    <text x="52" y="118" font-family="'Google Sans', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="38" font-weight="700" fill="#0B1120" letter-spacing="-0.025em">Контракты сервисов (K1–K4)</text>
+    <text x="52" y="152" font-family="'Google Sans', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="16.5" font-weight="400" fill="#475569">Стыки между внешними API, PostgreSQL 16, расчётным ядром и REST API</text>
+  </g>
+  <rect x="0.75" y="0.75" width="1278.5" height="208.5" rx="24" fill="none" stroke="#E2E8F0" stroke-width="1.5"/>
+</svg>

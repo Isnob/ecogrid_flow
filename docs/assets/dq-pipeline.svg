@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 300" width="1280" height="300" role="img" aria-label="Конвейер Data Quality Gate и режим Fallback EcoGrid Flow">
+  <defs>
+    <clipPath id="dqClip"><rect width="1280" height="300" rx="28"/></clipPath>
+    <linearGradient id="dqArrow" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#00A9BB" stop-opacity="0.25"/>
+      <stop offset="100%" stop-color="#00A9BB" stop-opacity="1"/>
+    </linearGradient>
+    <marker id="dqHead" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#00A9BB"/>
+    </marker>
+    <marker id="dqHeadWarn" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#EA580C"/>
+    </marker>
+  </defs>
+
+  <g clip-path="url(#dqClip)">
+    <rect width="1280" height="300" fill="#F8FAFD"/>
+
+    <text x="52" y="44" font-family="'Google Sans Code', 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11" font-weight="600" fill="#00A9BB" letter-spacing="0.08em">ADR-003 · DATA QUALITY GATE &amp; GRACEFUL DEGRADATION</text>
+    <text x="52" y="74" font-family="'Google Sans', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="22" font-weight="700" fill="#0F172A">От сырых котировок до надёжной почасовой сетки</text>
+
+    <!-- Stage 1 -->
+    <g>
+      <rect x="52" y="106" width="236" height="128" rx="22" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2"/>
+      <text x="72" y="136" font-family="'Google Sans Code', 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.5" font-weight="700" fill="#00A9BB">01 · INGESTION</text>
+      <text x="72" y="160" font-family="'Google Sans', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="15.5" font-weight="700" fill="#0F172A">ENTSO-E + Open-Meteo</text>
+      <text x="72" y="182" font-family="'Google Sans', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12" fill="#475569">Приведение к UTC</text>
+      <text x="72" y="202" font-family="'Google Sans', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12" fill="#475569">PT60M / PT15M, EUR/MWh</text>
+      <text x="72" y="220" font-family="'Google Sans Code', 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.5" fill="#64748B">ON CONFLICT DO UPDATE</text>
+    </g>
+
+    <!-- Stage 2 -->
+    <g>
+      <rect x="342" y="106" width="256" height="128" rx="22" fill="#FFFFFF" stroke="#00A9BB" stroke-width="1.5"/>
+      <text x="362" y="136" font-family="'Google Sans Code', 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.5" font-weight="700" fill="#00A9BB">02 · PYTHON DQ GATE</text>
+      <text x="362" y="160" font-family="'Google Sans', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="15.5" font-weight="700" fill="#0F172A">Валидация + Импутация</text>
+      <text x="362" y="182" font-family="'Google Sans', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12" fill="#475569">Цены: [-500; +4000] EUR/MWh</text>
+      <text x="362" y="202" font-family="'Google Sans', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12" fill="#475569">Пропуски ≤ 1 ч → boundary_mean</text>
+      <text x="362" y="220" font-family="'Google Sans Code', 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.5" fill="#EA580C">Аномалии → etl_dq_log</text>
+    </g>
+
+    <!-- Stage 3 -->
+    <g>
+      <rect x="652" y="106" width="262" height="128" rx="22" fill="#FFFFFF" stroke="#3186FF" stroke-width="1.4"/>
+      <text x="672" y="136" font-family="'Google Sans Code', 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.5" font-weight="700" fill="#2563EB">03 · HOURLY VIEW</text>
+      <text x="672" y="160" font-family="'Google Sans', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="15.5" font-weight="700" fill="#0F172A">v_entsoe_prices_hourly</text>
+      <text x="672" y="182" font-family="'Google Sans', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12" fill="#475569">Только полные часы (1 или 4 тчк)</text>
+      <text x="672" y="202" font-family="'Google Sans', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12" fill="#475569">Приоритет исходного ряда</text>
+      <text x="672" y="220" font-family="'Google Sans Code', 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.5" fill="#2563EB">Флаг is_estimated (BOOL)</text>
+    </g>
+
+    <!-- Stage 4 -->
+    <g>
+      <rect x="968" y="106" width="260" height="128" rx="22" fill="#0B1120" stroke="#0EBC5F" stroke-opacity="0.55" stroke-width="1.4"/>
+      <text x="988" y="136" font-family="'Google Sans Code', 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.5" font-weight="700" fill="#69F0AE">04 · ENGINE OUTPUT</text>
+      <text x="988" y="160" font-family="'Google Sans', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="15.5" font-weight="700" fill="#F8FAFC">Primary vs Fallback</text>
+      <text x="988" y="182" font-family="'Google Sans', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12" fill="#CBD5E1">is_fallback=false → автозапуск</text>
+      <text x="988" y="202" font-family="'Google Sans', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12" fill="#CBD5E1">is_fallback=true → 21d медиана</text>
+      <text x="988" y="220" font-family="'Google Sans Code', 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.5" fill="#7DD3FC">100% graceful availability</text>
+    </g>
+
+    <!-- Arrows -->
+    <line x1="288" y1="170" x2="338" y2="170" stroke="#00A9BB" stroke-width="2.6" stroke-linecap="round" marker-end="url(#dqHead)"/>
+    <line x1="598" y1="170" x2="648" y2="170" stroke="#00A9BB" stroke-width="2.6" stroke-linecap="round" marker-end="url(#dqHead)"/>
+    <line x1="914" y1="170" x2="964" y2="170" stroke="#00A9BB" stroke-width="2.6" stroke-linecap="round" marker-end="url(#dqHead)"/>
+
+    <!-- Footer note -->
+    <text x="52" y="272" font-family="'Google Sans', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12" fill="#64748B">Исходная строка всегда перезаписывает восстановленную; восстановленная строка никогда не затирает реальный прогноз или цену.</text>
+  </g>
+  <rect x="0.75" y="0.75" width="1278.5" height="298.5" rx="28" fill="none" stroke="#E2E8F0" stroke-width="1.5"/>
+</svg>

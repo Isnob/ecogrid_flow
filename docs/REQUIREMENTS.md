@@ -1,18 +1,32 @@
+<p align="center">
+  <img src="assets/banner-requirements.svg" alt="Спецификация требований проекта EcoGrid Flow" width="100%" />
+</p>
+
+<p align="center">
+  <a href="../README.md">Overview</a> &nbsp;·&nbsp;
+  <a href="ARCHITECTURE.md">Архитектура</a> &nbsp;·&nbsp;
+  <strong>Требования</strong> &nbsp;·&nbsp;
+  <a href="contracts/README.md">Контракты</a> &nbsp;·&nbsp;
+  <a href="data/ERD.md">Данные и ERD</a> &nbsp;·&nbsp;
+  <a href="adr/README.md">ADR</a> &nbsp;·&nbsp;
+  <a href="research/pue.md">Исследования</a> &nbsp;·&nbsp;
+  <a href="../CONTRIBUTING.md">Процессы</a>
+</p>
+
+<br />
+
 # Спецификация требований проекта EcoGrid Flow
 
-Данный документ содержит полный сводный реестр всех требований к On-Premise сервису оптимизации вычислительных нагрузок **EcoGrid Flow** (версия спецификации v1.1.0).
+Полный сводный реестр требований к On-Premise сервису оптимизации вычислительных нагрузок **EcoGrid Flow** (версия спецификации `v1.1.0`, формулировки в стандарте RFC 2119).
 
----
-
-## Содержание
-1. [Функциональные требования (FR)](#1-функциональные-требования-functional-requirements--fr)
-2. [Нефункциональные требования (NFR)](#2-нефункциональные-требования-non-functional-requirements--nfr)
-3. [Требования к данным и хранилищу (DR)](#3-требования-к-данным-data-requirements--dr)
-4. [Архитектурно значимые требования (ASR)](#4-архитектурно-значимые-требования-architecturally-significant-requirements--asr)
-5. [Ограничения (Constraints) и Допущения (Assumptions)](#5-ограничения-constraints-и-допущения-assumptions)
-6. [Матрица приоритизации (MoSCoW)](#6-матрица-приоритизации-moscow)
-
----
+| Раздел | Содержание |
+| :--- | :--- |
+| [1. Функциональные требования (FR)](#1-функциональные-требования-functional-requirements--fr) | API Gateway, Optimization Core, ETL & DQ Gate, Web UI |
+| [2. Нефункциональные требования (NFR)](#2-нефункциональные-требования-non-functional-requirements--nfr) | Производительность, надёжность, безопасность, сопровождаемость |
+| [3. Требования к данным (DR)](#3-требования-к-данным-data-requirements--dr) | Таблицы БД, частота загрузки, объёмы, TTL, диапазоны и регламент при пропусках |
+| [4. Архитектурно значимые требования (ASR)](#4-архитектурно-значимые-требования-architecturally-significant-requirements--asr) | Ключевые драйверы архитектуры: VPC-изоляция, p95 ≤ 200 мс, Timeseries, Non-preemptive |
+| [5. Ограничения и допущения](#5-ограничения-constraints-и-допущения-assumptions) | Бюджет, сроки, стек, инфраструктурные допущения |
+| [6. Матрица приоритизации (MoSCoW)](#6-матрица-приоритизации-moscow) | Распределение требований по Release 0.5 и Release 1.0 |
 
 ## 1. Функциональные требования (Functional Requirements — FR)
 

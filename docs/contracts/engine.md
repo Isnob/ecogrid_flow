@@ -1,9 +1,24 @@
-# Контракт расчетного ядра
+<p align="center">
+  <img src="../assets/banner-contracts.svg" alt="Контракт K3 расчётного ядра" width="100%" />
+</p>
 
-Контракт K3 отделяет расчетное ядро от БД и REST API. API Саня собирает
-почасовые данные из БД, превращает их в `EngineRequest` и передает в
-`recommend(...)`. Ядро возвращает `EngineResponse`; API может отдать его
-почти без преобразований.
+<p align="center">
+  <a href="../../README.md">Overview</a> &nbsp;·&nbsp;
+  <a href="../ARCHITECTURE.md">Архитектура</a> &nbsp;·&nbsp;
+  <a href="README.md">Все контракты</a> &nbsp;·&nbsp;
+  <strong>K3 · Ядро</strong> &nbsp;·&nbsp;
+  <a href="api.md">K4 · REST API</a>
+</p>
+
+<br />
+
+# Контракт расчётного ядра (K3)
+
+Контракт **K3** отделяет расчётное ядро от БД и REST API. API собирает почасовые ряды из PostgreSQL, формирует `EngineRequest` и передаёт его в `recommend(...)`. Ядро возвращает `EngineResponse`, который API сохраняет и отдаёт клиенту почти без преобразований.
+
+<p align="center">
+  <img src="../assets/pue-economics.svg" alt="Модель PUE и поиск окна в расчётном ядре" width="100%" />
+</p>
 
 ## Что принимает ядро
 
