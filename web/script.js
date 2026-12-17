@@ -10,6 +10,8 @@ const chartNode = document.querySelector('#costChart');
 const chartCaption = document.querySelector('#chartCaption');
 const apiJson = document.querySelector('#apiJson');
 const submitButton = form.querySelector('[type="submit"]');
+const tokenField = document.querySelector('#apiToken');
+window.addEventListener('pageshow', () => { tokenField.value = ''; });
 
 const DATACENTER_LABELS = {
     'FI-HELSINKI-01': 'Финляндия · Хельсинки',
@@ -175,7 +177,8 @@ form.addEventListener('submit', async event => {
     if (!request) return;
     setSubmitting(true);
     try {
-        renderResult(await window.EcoGridApi.createRecommendation(request));
+        const token = tokenField.value;
+        renderResult(await window.EcoGridApi.createRecommendation(request, {token}));
     } catch (error) {
         renderApiError(error);
     } finally {

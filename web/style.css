@@ -19,6 +19,8 @@ body{background:radial-gradient(circle at 15% 20%,rgba(90,150,255,.16),transpare
 @media(max-width:650px){.main{width:min(100% - 22px,1240px);padding-top:24px}.form-card,.chart-card{padding:22px}#taskForm{grid-template-columns:1fr}.zones-group,.submit-button{grid-column:1}.zones-group .zones{grid-template-columns:1fr}.recommendations{grid-template-columns:1fr}.chart-heading{flex-direction:column}.window-legend{align-self:flex-start}.chart-controls-panel{padding:13px}.series-controls{display:grid;grid-template-columns:1fr}.series-toggle{width:100%}.time-control-group{display:grid;grid-template-columns:1fr 1fr}.time-control-group label{grid-column:1/-1}.time-control-group select{grid-column:1/-1;width:100%}.chart-window-label{font-size:12px}.cost-chart{height:280px;overflow-x:auto}.cost-chart-svg{min-width:640px}}
 
 /* K4 request options stay out of the main form until the user needs them. */
+.token-group{grid-column:1/-1}
+.token-group input{width:100%;min-height:46px;padding:0 13px;border:1px solid #d5e0da;border-radius:13px;color:#1d2a24;background:rgba(255,255,255,.8)}
 .advanced-options{grid-column:1/-1;padding:13px 15px;border:1px solid #dbe5ef;border-radius:15px;background:rgba(247,250,253,.8)}
 .advanced-options summary{width:fit-content;color:#285d82;font-size:14px;font-weight:800;cursor:pointer}
 .advanced-options[open] summary{margin-bottom:14px}

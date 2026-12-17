@@ -39,6 +39,10 @@
                     <label for="power">Суммарная мощность оборудования для задачи, кВт</label>
                     <input id="power" name="required_power_kw" type="number" min="0.1" step="0.1" placeholder="10" required>
                 </div>
+                <div class="form-group token-group">
+                    <label for="apiToken">Bearer-токен API</label>
+                    <input id="apiToken" type="password" autocomplete="off" spellcheck="false">
+                </div>
                 <details class="advanced-options">
                     <summary>Дополнительные параметры</summary>
                     <div class="advanced-grid">
@@ -103,7 +107,7 @@
             </div>
         </section>
     </main>
-    <script src="api-client.js?v=2"></script>
-    <script src="script.js?v=9"></script>
+    <script src="api-client.js?v=3"></script>
+    <script src="script.js?v=10"></script>
 </body>
 </html>

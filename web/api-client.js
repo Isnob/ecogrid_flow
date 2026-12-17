@@ -1,7 +1,7 @@
 (function exposeApiClient(globalScope) {
     'use strict';
 
-    const RECOMMENDATIONS_URL = '/calculator/recommendations';
+    const RECOMMENDATIONS_URL = '/api/v1/recommendations';
     const ERROR_CODES = {
         401: 'unauthorized',
         422: 'invalid_request',
@@ -38,6 +38,7 @@
     }
 
     async function createRecommendation(request, options = {}) {
+        const token = options.token?.trim();
         const fetchImpl = options.fetchImpl || globalScope.fetch;
         if (typeof fetchImpl !== 'function') {
             throw new ApiError(0, {
@@ -51,10 +52,12 @@
                 method: 'POST',
                 headers: {
                     Accept: 'application/json',
-                    'Content-Type': 'application/json'
+                    'Content-Type': 'application/json',
+                    ...(token ? {Authorization: `Bearer ${token}`} : {})
                 },
                 body: JSON.stringify(request),
                 cache: 'no-store',
+                redirect: 'error',
                 credentials: 'same-origin',
                 signal: options.signal
             });

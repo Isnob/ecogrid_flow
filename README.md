@@ -70,8 +70,8 @@
    docker compose ps
    ```
    После обновления уже собранного стека выполни `docker compose up -d --build`.
-   Веб-калькулятор доступен на `http://localhost:8080/`. Его локальный маршрут `POST /calculator/recommendations` принимает JSON и проксирует только расчёт рекомендаций. Nginx добавляет серверный `API_TOKEN` на этом маршруте.
-   Для запросов к защищённому API под `/api/` передавай собственный `Authorization: Bearer …`. Nginx передаёт этот заголовок в FastAPI. Веб-порт опубликован на loopback, как и порты `API_PORT` и `POSTGRES_PORT`. Маршрут калькулятора предназначен для локального запуска.
+   Веб-калькулятор доступен на `http://localhost:8080/`. Введи значение `API_TOKEN` в поле «Bearer-токен API». Страница держит его в поле ввода и отправляет в заголовке `Authorization` запроса `POST /api/v1/recommendations`. Nginx передаёт заголовок, а FastAPI проверяет токен.
+   Порты опубликованы на loopback. Для публикации веб-интерфейса используй HTTPS.
 3. Проверить подключение к БД:
    ```shell
    docker compose exec postgres psql -U ecogrid -d ecogrid -c "SELECT datacenter_id FROM datacenters;"

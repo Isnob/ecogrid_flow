@@ -35,11 +35,19 @@ function response(status, body) {
     });
     assert.deepEqual(result, success);
     assert.equal(captured.url, RECOMMENDATIONS_URL);
-    assert.equal(captured.url, '/calculator/recommendations');
+    assert.equal(captured.url, '/api/v1/recommendations');
     assert.equal(captured.options.method, 'POST');
     assert.equal(captured.options.headers['Content-Type'], 'application/json');
     assert.equal(captured.options.headers.Authorization, undefined);
     assert.deepEqual(JSON.parse(captured.options.body), request);
+    await createRecommendation(request, {
+        token: 'example-token',
+        fetchImpl: async (_url, options) => {
+            assert.equal(options.headers.Authorization, 'Bearer example-token');
+            assert.deepEqual(JSON.parse(options.body), request);
+            return response(200, success);
+        }
+    });
 
     for (const [status, code] of [[401, 'unauthorized'], [422, 'invalid_request'], [503, 'data_unavailable']]) {
         const body = {error: {code, message: `HTTP ${status}`, details: []}};
