@@ -3,7 +3,7 @@
 Дисциплина «Программная инженерия»  
 Профиль «Инженерия данных», первый семестр
 
-**Название проекта:** EcoGrid Flow (On-Premise аналитический B2B-сервис оптимизации расписания и маршрутизации ресурсоёмких вычислений)  
+**Название проекта:** EcoGrid Flow  
 **Учебная группа:** ИД24  
 **Ссылка на пространство в «Сфера.Знания»:** https://fa.saas.sferaplatform.ru/knowledge/pages?id=679  
 **Ссылка на проект в «Сфера.Задачи»:** https://fa.saas.sferaplatform.ru/tasks/area/ID24_EGF/view/332  
@@ -35,17 +35,17 @@
 ## 2. Организация и управление разработкой
 
 - **Порядок работы:** Kanban-подход с WIP-ограничением (не более одной задачи в работе на участника), двухнедельными контрольными точками (`M1`–`M5`), обязательным код-ревью и Definition of Done ([CONTRIBUTING.md](../../../CONTRIBUTING.md)).
-- **Декомпозиция и этапы:** работы разбиты по 5 эпикам (`ID24_EGF-9` Web, `ID24_EGF-10` Backend, `ID24_EGF-11` Core engine, `ID24_EGF-12` Storage layer, `ID24_EGF-13` Ingestion & DQ), фичам и задачам спринта `release 0.5` (подробно — в [семинаре 5](../seminars/seminar_5/README.md)).
+- **Декомпозиция и этапы:** работы разбиты по 5 эпикам (`ID24_EGF-9` Web, `ID24_EGF-10` Backend, `ID24_EGF-11` Core engine, `ID24_EGF-12` Storage layer, `ID24_EGF-13` Ingestion & DQ), фичам и задачам спринта `release 0.5` (подробно — в [семинаре 5](https://fa.saas.sferaplatform.ru/knowledge/pages?id=1188)).
 - **Контрольные точки:** утверждение паспорта и ролей (`M1`), спецификация требований и контрактов (`M2`), готовность БД, ETL и прототипа веба (`M3` / [ТКУ1](../tku1/README.md)), реализация ядра K3 и API K4 (`M4`), интеграция Compose/CI и подготовка к сдаче версии 0.5 (`M5`, декабрь 2026).
 - **Распределение ответственности:** принцип «API/контракт раньше кода» — поставщик пишет контракт (K1–K4, [ARCHITECTURE](../../ARCHITECTURE.md#3-контракты-между-частями)), потребитель его ревьюит; сквозные решения фиксируются через ADR ([ADR-001](../../adr/ADR-001-engine-input-data.md), [ADR-002](../../adr/ADR-002-db-api-contract.md), [ADR-003](../../adr/ADR-003-dq-gate.md), [ADR-004](../../adr/ADR-004-compose-egress.md)).
-- **Ключевые риски и меры реагирования:** задержка токена ENTSO-E или недоступность API (работа по сохранённым XML-фикстурам, режим fallback по 3-недельной медиане, [ADR-001](../../adr/ADR-001-engine-input-data.md#2-горизонт-расчета-fallback-и-формат-результата)), рассинхронизация интерфейсов (контракты K3/K4 в коде и [ADR-002](../../adr/ADR-002-db-api-contract.md)), утечка метаданных клиента наружу (сетевая изоляция через `egress`-шлюз, [ADR-004](../../adr/ADR-004-compose-egress.md#решение)). Реестр рисков — в [семинаре 6](../seminars/seminar_6/README.md).
+- **Ключевые риски и меры реагирования:** задержка токена ENTSO-E или недоступность API (работа по сохранённым XML-фикстурам, режим fallback по 3-недельной медиане, [ADR-001](../../adr/ADR-001-engine-input-data.md#2-горизонт-расчета-fallback-и-формат-результата)), рассинхронизация интерфейсов (контракты K3/K4 в коде и [ADR-002](../../adr/ADR-002-db-api-contract.md)), утечка метаданных клиента наружу (сетевая изоляция через `egress`-шлюз, [ADR-004](../../adr/ADR-004-compose-egress.md#решение)). Реестр рисков — в [семинаре 6](https://fa.saas.sferaplatform.ru/knowledge/pages?id=1309).
 - **Ссылки:** [доска «Сфера.Задачи»](https://fa.saas.sferaplatform.ru/tasks/area/ID24_EGF/view/332), [«Сфера.Знания»](https://fa.saas.sferaplatform.ru/knowledge/pages?id=679), [`CONTRIBUTING.md`](https://github.com/Isnob/ecogrid_flow/blob/develop/CONTRIBUTING.md).
 
 ---
 
 ## 3. Предметная область и требования
 
-- **Модели процессов до и после внедрения:** до внедрения вычислительные пайплайны запускаются по статичному расписанию в одном ЦОД без учёта цен на электроэнергию и температуры охлаждения; после внедрения оркестратор или пользователь запрашивает `POST /api/v1/recommendations` ([main.py](../../../services/api/main.py)), получает оптимальный ЦОД и окно запуска до дедлайна с оценкой экономии относительно базового сценария (`baseline_cost_eur`). Подробные диаграммы и контекст — в [семинаре 3](../seminars/seminar_3/README.md).
+- **Модели процессов до и после внедрения:** до внедрения вычислительные пайплайны запускаются по статичному расписанию в одном ЦОД без учёта цен на электроэнергию и температуры охлаждения; после внедрения оркестратор или пользователь запрашивает `POST /api/v1/recommendations` ([main.py](../../../services/api/main.py)), получает оптимальный ЦОД и окно запуска до дедлайна с оценкой экономии относительно базового сценария (`baseline_cost_eur`). Подробные диаграммы и контекст — в [семинаре 3](https://fa.saas.sferaplatform.ru/knowledge/pages?id=969).
 - **Источники данных ([sources.md](../../data/sources.md), [S2T_open_meteo](../../data/s2t/S2T_open_meteo.md), [S2T_jobs](../../data/s2t/S2T_jobs.md), [S2T_recommendations](../../data/s2t/S2T_recommendations.md)):**
   1. **[ENTSO-E Transparency Platform](../../../services/etl/collectors/entso_e_days_ahead.py)** — почасовые/15-минутные цены Day-Ahead (`PT60M` / `PT15M`, EUR/MWh) для зон `DE-LU`, `FI`, `SE3` (ежедневный опрос после 13:00 CET + исторический архив).
   2. **[Open-Meteo API](../../../services/etl/collectors/open_meteo.py)** — почасовой прогноз погоды на 16 дней (обновление каждые 3 часа) и метеоархив ([open_meteo_historical.py](../../../services/etl/collectors/open_meteo_historical.py)) по координатам ЦОД.
@@ -98,8 +98,8 @@ flowchart TD
 
 ## 6. Тестирование
 
-- **Стратегия ([семинар 9](../seminars/seminar_9/README.md)):** пирамида тестирования (ориентир 70% модульных / 20% интеграционных / 10% системных тестов + приёмочные сценарии), изоляция тестов от внешней сети и рабочей БД.
-- **Автоматизированные тесты и проверки данных ([семинар 10](../seminars/seminar_10/README.md)):**
+- **Стратегия ([семинар 9](https://fa.saas.sferaplatform.ru/knowledge/pages?id=1532)):** пирамида тестирования (ориентир 70% модульных / 20% интеграционных / 10% системных тестов + приёмочные сценарии), изоляция тестов от внешней сети и рабочей БД.
+- **Автоматизированные тесты и проверки данных ([семинар 10](https://fa.saas.sferaplatform.ru/knowledge/pages?id=2191)):**
   - Модульные и контрактные тесты Python ([test_dq_gate.py](../../../services/etl/tests/test_dq_gate.py), [test_prices.py](../../../services/etl/tests/test_prices.py), [test_weather.py](../../../services/etl/tests/test_weather.py), [test_recommend.py](../../../services/engine/tests/test_recommend.py), [test_contract_boundary.py](../../../services/api/tests/test_contract_boundary.py)): на локальном прогоне **15.12.2026** пройдено **111 passed, 3 skipped** за `0.24s` (3 теста [test_dq_postgres.py](../../../services/etl/tests/test_dq_postgres.py) пропущены локально без `DQ_TEST_DSN`; в CI запускаются с `postgres:16`).
   - Тест веб-мока (`node --test` [mock-api.test.js](../../../web/mock-api.test.js)): **1 passed, 0 failed**.
   - Интеграционные BDD- и нагрузочные тесты API + PostgreSQL ([test_acceptance.py](../../../services/api/tests/integration/test_acceptance.py), [test_load.py](../../../services/api/tests/integration/test_load.py), задача `ID24_EGF-40`): реализованы и вмержены в `origin/develop` (`PR #22`).
@@ -109,24 +109,24 @@ flowchart TD
 
 ## 7. Эксплуатация и сопровождение
 
-- **Показатели обслуживания и конфигурация ([семинар 11](../seminars/seminar_11/README.md)):** настроены healthchecks для `postgres`, `api`, `web`, `egress` (интервал 5 с, политика `restart: unless-stopped`), единый вывод логов в `stdout` в формате JSON Lines ([observability.py](../../../services/observability.py), [stream.py](../../../infra/logging/stream.py)) со сквозным `trace_id` и маскированием токенов. Конфигурация вынесена в `.env` (образец [.env.example](../../../.env.example)).
+- **Показатели обслуживания и конфигурация ([семинар 11](https://fa.saas.sferaplatform.ru/knowledge/pages?id=2194)):** настроены healthchecks для `postgres`, `api`, `web`, `egress` (интервал 5 с, политика `restart: unless-stopped`), единый вывод логов в `stdout` в формате JSON Lines ([observability.py](../../../services/observability.py), [stream.py](../../../infra/logging/stream.py)) со сквозным `trace_id` и маскированием токенов. Конфигурация вынесена в `.env` (образец [.env.example](../../../.env.example)).
 - **Инструкция запуска и восстановления:** развёртывание одной командой `docker compose up -d` ([docker-compose.yml](../../../docker-compose.yml)), проверка БД и справочника ЦОД, идемпотентное применение схемы [init.sql](../../../infra/db/init.sql), команды дозагрузки погоды и цен ([run_historical_weather.py](../../../services/etl/run_historical_weather.py), [run_prices.py](../../../services/etl/run_prices.py)), остановка `docker compose down` с сохранением данных в volume `postgres_data`.
-- **Учебный сценарий инцидента ([семинар 12](../seminars/seminar_12/README.md)):** подготовлены runbooks для сбоев ENTSO-E, срабатывания DQ Gate и отказа БД/API. Проведена проверка обработки отказов источника цен и DQ на автотестах (`28 passed in 0.08s`); полномасштабный прогон падения контейнеров на живом Docker-стеке с замером RTO перенесён на этап финальной приёмки.
+- **Учебный сценарий инцидента ([семинар 12](https://fa.saas.sferaplatform.ru/knowledge/pages?id=2195)):** подготовлены runbooks для сбоев ENTSO-E, срабатывания DQ Gate и отказа БД/API. Проведена проверка обработки отказов источника цен и DQ на автотестах (`28 passed in 0.08s`); полномасштабный прогон падения контейнеров на живом Docker-стеке с замером RTO перенесён на этап финальной приёмки.
 
 ---
 
 ## 8. Управление версиями и поставка ПО
 
-- **Правила Git и проверка изменений:** интеграционная ветка `develop`, релизная `master`, рабочие ветки `feature/ID24_EGF-NN-*` / `infra/*` / `docs/*`, обязательный PR с approve по матрице ревью ([CONTRIBUTING.md](../../../CONTRIBUTING.md), [семинар 13](../seminars/seminar_13/README.md)).
+- **Правила Git и проверка изменений:** интеграционная ветка `develop`, релизная `master`, рабочие ветки `feature/ID24_EGF-NN-*` / `infra/*` / `docs/*`, обязательный PR с approve по матрице ревью ([CONTRIBUTING.md](../../../CONTRIBUTING.md), [семинар 13](https://fa.saas.sferaplatform.ru/knowledge/pages?id=2198)).
 - **Непрерывная интеграция ([ci.yml](../../../.github/workflows/ci.yml)):** на каждый PR в `develop` GitHub Actions поднимает `postgres:16` и запускает `ruff check` и `pytest` с `DQ_TEST_DSN`.
-- **Контейнеризация, безопасность и поставка ([docker-compose.yml](../../../docker-compose.yml), [ADR-004](../../adr/ADR-004-compose-egress.md), [семинар 14](../seminars/seminar_14/README.md)):** стек из 5 контейнеров разделён на 4 внутренние Docker-сети и 2 граничные; `egress` ([egress.conf](../../../infra/nginx/egress.conf)) разрешает только `GET` к 3 HTTPS-адресам (`web-api.tp.entsoe.eu`, `api.open-meteo.com`, `archive-api.open-meteo.com`); на контейнерах снят `NET_RAW`, отключён IPv6 и исходящий трафик с `web` ([start-web.sh](../../../infra/nginx/start-web.sh)); API защищён Bearer-токеном.
+- **Контейнеризация, безопасность и поставка ([docker-compose.yml](../../../docker-compose.yml), [ADR-004](../../adr/ADR-004-compose-egress.md), [семинар 14](https://fa.saas.sferaplatform.ru/knowledge/pages?id=2199)):** стек из 5 контейнеров разделён на 4 внутренние Docker-сети и 2 граничные; `egress` ([egress.conf](../../../infra/nginx/egress.conf)) разрешает только `GET` к 3 HTTPS-адресам (`web-api.tp.entsoe.eu`, `api.open-meteo.com`, `archive-api.open-meteo.com`); на контейнерах снят `NET_RAW`, отключён IPv6 и исходящий трафик с `web` ([start-web.sh](../../../infra/nginx/start-web.sh)); API защищён Bearer-токеном.
 - **Возврат к предыдущей версии и ограничения:** откат выполняется переключением на предыдущий коммит/тег и `docker compose up -d --build` с сохранением `postgres_data`. Ограничения на 15.12.2026: `ADR-004` имеет статус «Предложено», отсутствует автоматический CD и сканирование образов/зависимостей в CI, релизный тег `v0.5` в `master` пока не выставлен.
 
 ---
 
 ## 9. Оценка качества и итоговый аудит
 
-Допуск к выпуску 0.5 определяется прохождением `ruff`, `pytest`, реализацией Must-требований и соблюдением DoD ([семинары 15–16](../seminars/seminar_15-16/README.md)):
+Допуск к выпуску 0.5 определяется прохождением `ruff`, `pytest`, реализацией Must-требований и соблюдением DoD ([семинары 15–16](https://fa.saas.sferaplatform.ru/knowledge/pages?id=2200)):
 
 | Показатель качества | Целевое значение | Фактическое значение (15.12.2026) | Результат проверки / ссылка |
 | :--- | :--- | :--- | :--- |
