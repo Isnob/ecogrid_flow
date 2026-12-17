@@ -117,29 +117,72 @@ function recommendationCard(item, reason) {
     </article>`;
 }
 
-function renderChart(recommendations) {
-    chartNode.innerHTML = recommendations.map(item => {
-        const maxAbsolutePrice = Math.max(1, ...item.hourly_costs.map(point => Math.abs(point.price_eur_per_mwh)));
-        const bars = item.hourly_costs.map(point => {
-            const price = Number(point.price_eur_per_mwh);
-            const height = Math.max(3, Math.abs(price) / maxAbsolutePrice * 43);
-            const date = new Date(point.timestamp);
-            const hour = `${String(date.getUTCHours()).padStart(2, '0')}:00`;
-            const classes = ['price-bar', price < 0 ? 'negative' : '', point.price_is_estimated ? 'estimated' : ''].filter(Boolean).join(' ');
-            const temperature = point.temperature_c === null ? 'base PUE' : `${number(point.temperature_c)} °C`;
-            const title = `${formatUtc(point.timestamp)}; ${point.minutes} мин; ${number(price)} EUR/МВт⋅ч; ${money(point.cost_eur)}; PUE ${number(point.pue)}; ${temperature}`;
-            return `<div class="price-column" title="${escapeHtml(title)}">
-                <span class="price-value">${number(price)}</span>
-                <i class="${classes}" style="--bar-height:${height}%"></i>
-                <span class="price-time">${hour}</span>
-            </div>`;
-        }).join('');
-        return `<section class="window-chart ${item.is_fallback ? 'estimated' : ''}">
-            <div class="window-chart-heading"><strong>${item.is_fallback ? 'Оценка' : 'Подтверждено'}</strong><span>${formatUtc(item.recommended_start)} — ${formatUtc(item.recommended_end)}</span></div>
-            <div class="price-plot"><span class="zero-axis"></span>${bars}</div>
-        </section>`;
+const chartSelect = document.querySelector('#chartDatacenter');
+const chartLegend = document.querySelector('#chartLegend');
+const chartColors = ['#176dde', '#7945ce', '#a65316'];
+let chartTimelines = [];
+
+function renderChart() {
+    const visible = chartTimelines.filter(series =>
+        !chartSelect.value || series.target_datacenter === chartSelect.value);
+    const points = visible.flatMap(series => series.hours);
+    if (!points.length) {
+        chartLegend.replaceChildren();
+        chartNode.textContent = 'Нет почасовых цен.';
+        return;
+    }
+    const hours = [...new Set(points.map(point => Date.parse(point.timestamp)))].sort((a, b) => a - b);
+    const first = hours[0];
+    const last = hours.at(-1);
+    const prices = points.map(point => point.price_eur_per_mwh);
+    const min = Math.min(...prices);
+    const max = Math.max(...prices);
+    const lower = min === max ? min - 1 : min;
+    const upper = min === max ? max + 1 : max;
+    const x = time => first === last ? 421 : 62 + (time - first) / (last - first) * 718;
+    const y = price => 22 + (upper - price) / (upper - lower) * 212;
+    const timeLabel = new Intl.DateTimeFormat('ru-RU', {
+        day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit', timeZone: 'UTC'
+    });
+    const tickCount = Math.min(5, hours.length);
+    const ticks = Array.from({length: tickCount}, (_, i) =>
+        hours[Math.round(i * (hours.length - 1) / Math.max(1, tickCount - 1))]);
+    const grid = Array.from({length: 5}, (_, i) => {
+        const price = lower + (upper - lower) * i / 4;
+        const row = y(price);
+        return `<line class="chart-grid-line" x1="62" y1="${row}" x2="780" y2="${row}"/>
+            <text class="chart-axis-label" x="53" y="${row + 4}" text-anchor="end">${number(price)}</text>`;
     }).join('');
+    const labels = ticks.map(time => `<text class="chart-axis-label" x="${x(time)}" y="254"
+        text-anchor="middle">${timeLabel.format(time)}</text>`).join('');
+    const lines = visible.map(series => {
+        const coords = series.hours.map(point => ({
+            x: x(Date.parse(point.timestamp)), y: y(point.price_eur_per_mwh), point
+        }));
+        const path = coords.map(point => `${point.x},${point.y}`).join(' ');
+        const markers = coords.map(({x, y, point}) => `<circle class="chart-point"
+            cx="${x}" cy="${y}" r="3" style="stroke:${series.color}"><title>${escapeHtml(series.target_datacenter)}
+            · ${timeLabel.format(new Date(point.timestamp))} UTC · ${number(point.price_eur_per_mwh)} EUR/МВт⋅ч${point.price_is_estimated ? ' (оценка)' : ''}</title></circle>`).join('');
+        return `<polyline class="price-line" style="stroke:${series.color}" points="${path}"/>${markers}`;
+    }).join('');
+    chartLegend.innerHTML = visible.map(series => `<span><i style="background:${series.color}"></i>
+        ${escapeHtml(series.target_datacenter)}</span>`).join('');
+    chartNode.innerHTML = `<svg class="cost-chart-svg" viewBox="0 0 840 275">
+        ${grid}${labels}${lines}
+    </svg>`;
 }
+
+function setChartTimelines(timelines) {
+    chartTimelines = timelines.map((series, index) => ({
+        ...series, color: chartColors[index % chartColors.length]
+    }));
+    chartSelect.replaceChildren(new Option('Все ЦОД', ''),
+        ...chartTimelines.map(series => new Option(series.target_datacenter, series.target_datacenter)));
+    chartSelect.disabled = chartTimelines.length < 2;
+    renderChart();
+}
+
+chartSelect.addEventListener('change', renderChart);
 
 function renderResult(response) {
     emptyState.hidden = true;
@@ -151,8 +194,8 @@ function renderResult(response) {
         ? `<aside class="glass-card reason-card"><strong>${response.reason}</strong><span>${REASON_TEXT[response.reason]}</span></aside>`
         : '';
     recommendationsNode.innerHTML = reason + response.recommendations.map(item => recommendationCard(item, response.reason)).join('');
-    chartCaption.textContent = response.reason ? REASON_TEXT[response.reason] : 'Почасовые значения каждого выбранного окна. Отрицательные цены показаны ниже нулевой линии.';
-    renderChart(response.recommendations);
+    chartCaption.textContent = 'По горизонтали — часы UTC, по вертикали — цена в EUR/МВт⋅ч.';
+    setChartTimelines(response.search_timelines ?? []);
     apiJson.textContent = JSON.stringify(response, null, 2);
     resultContent.scrollIntoView({behavior: 'smooth', block: 'start'});
 }
