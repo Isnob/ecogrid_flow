@@ -143,7 +143,7 @@ erDiagram
 | `open_meteo_forecast` | `(datacenter_id, forecast_time)` | `idx_open_meteo_forecast_time (forecast_time)` |
 | `open_meteo_historical_weather` | `(datacenter_id, observed_at)` | `idx_open_meteo_historical_time (observed_at)` |
 | `jobs` | `job_id` | `idx_jobs_created_at (created_at)` |
-| `recommendations` | `recommendation_id` | `idx_recommendations_job_id (job_id)`, `idx_recommendations_calculated_at (calculated_at)` |
+| `recommendations` | `recommendation_id` | `idx_recommendations_job_id (job_id)`, `idx_recommendations_calculated_at (calculated_at)`, `uq_recommendations_job_calc_fallback UNIQUE (job_id, calculated_at, is_fallback)` |
 
 `resolution` входит в ключ цен, потому что за одни сутки ENTSO-E может опубликовать ряд и с шагом `PT60M`, и с шагом `PT15M`. API собирает цены для расчетного ядра не из таблицы, а из представления `v_entsoe_prices_hourly` — единой почасовой сетки.
 

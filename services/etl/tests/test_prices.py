@@ -1,11 +1,14 @@
-from datetime import datetime, timedelta, timezone
+from contextlib import nullcontext
+from datetime import date, datetime, timedelta, timezone
 from decimal import Decimal
+import sys
 from unittest.mock import Mock
 import xml.etree.ElementTree as ET
 
 import pytest
 import requests
 
+import run_prices
 from collectors import entso_e_days_ahead as prices
 
 UTC = timezone.utc
@@ -137,3 +140,43 @@ def test_negative_price_is_preserved(xml_fixture):
     rows = prices.parse_day_ahead_prices(ET.tostring(root, encoding='unicode'), 'FI')
     assert len(rows) == 96
     assert rows[0][4] == Decimal('-12.34')
+
+
+def test_resolve_date_range_last_days_and_validation():
+    today = date(2026, 12, 14)
+    assert run_prices.resolve_date_range(today=today) == (date(2026, 12, 14), date(2026, 12, 15))
+    assert run_prices.resolve_date_range(last_days=21, today=today) == (date(2026, 11, 23), date(2026, 12, 15))
+    assert run_prices.resolve_date_range(
+        start_date=date(2026, 11, 1), end_date=date(2026, 11, 5), today=today
+    ) == (date(2026, 11, 1), date(2026, 11, 5))
+
+    with pytest.raises(ValueError, match='--last-days'):
+        run_prices.resolve_date_range(last_days=0, today=today)
+    with pytest.raises(ValueError, match='--start-date'):
+        run_prices.resolve_date_range(start_date=date(2026, 12, 1), last_days=21, today=today)
+    with pytest.raises(ValueError, match='позже'):
+        run_prices.resolve_date_range(start_date=date(2026, 12, 10), end_date=date(2026, 12, 1), today=today)
+
+
+def _mock_pipeline_deps(monkeypatch, fetch_side_effect):
+    monkeypatch.setattr(run_prices, 'get_connection', lambda: nullcontext(Mock()))
+    monkeypatch.setattr(run_prices, 'fetch_day_ahead_prices', Mock(side_effect=fetch_side_effect))
+    monkeypatch.setattr(run_prices, 'save_checked_prices', Mock(return_value=(0, 0)))
+    monkeypatch.setattr(sys, 'argv', ['run_prices.py'])
+
+
+def test_main_exits_nonzero_when_all_zones_fail(monkeypatch):
+    _mock_pipeline_deps(monkeypatch, RuntimeError('ENTSOE_API_TOKEN is missing'))
+    with pytest.raises(SystemExit) as exc:
+        run_prices.main()
+    assert exc.value.code == 1
+
+
+def test_main_succeeds_when_at_least_one_zone_succeeds(monkeypatch):
+    _mock_pipeline_deps(monkeypatch, [[], RuntimeError('zone 2 failed'), RuntimeError('zone 3 failed')])
+    run_prices.main()
+
+
+def test_main_succeeds_when_all_zones_return_empty_without_errors(monkeypatch):
+    _mock_pipeline_deps(monkeypatch, lambda *args, **kwargs: [])
+    run_prices.main()
