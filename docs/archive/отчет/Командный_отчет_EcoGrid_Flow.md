@@ -62,15 +62,16 @@
 
 ```mermaid
 flowchart TD
-    ENTSOE["ENTSO-E API (цены Day-Ahead)"] --> Egress
-    OM["Open-Meteo API (погода)"] --> Egress
-    Egress["Шлюз egress (Nginx, белый список 3 маршрутов)"] --> ETL["etl-worker (сбор + DQ Gate)"]
-    ETL --> DB["PostgreSQL 16 (7 таблиц + view)"]
-    Client["Клиент / Оркестратор"] --> Web["web (Nginx: статика + прокси /api/)"]
-    Web --> API["api (FastAPI, Bearer-auth)"]
-    API --> DB
-    API --> Core["Расчетное ядро K3 (PUE + скользящее окно)"]
-    Core --> API
+    ENTSOE["ENTSO-E API (цены Day-Ahead)"] -->|"GET /entsoe"| Egress["Шлюз egress (Nginx, белый список 3 маршрутов)"]
+    OM["Open-Meteo API (погода)"] -->|"GET /forecast, /archive"| Egress
+    Egress --> ETL["etl-worker (сбор + DQ Gate)"]
+    ETL -->|"Запись цен, погоды, etl_dq_log"| DB["PostgreSQL 16 (7 таблиц + view)"]
+
+    User["Пользователь (браузер)"] -->|"HTML/CSS/JS и запросы /api/"| Web["web (Nginx: статика + прокси /api/)"]
+    Airflow["Оркестратор (Airflow)"] -->|"POST /api/v1/recommendations"| Web
+    Web <-->|"Проксирование запросов и JSON-ответов"| API["api (FastAPI, Bearer-auth)"]
+    API <-->|"Чтение цен, погоды, ЦОД; запись jobs и recommendations"| DB
+    API <-->|"Ряды по ЦОД и расчёт окна"| Core["Расчетное ядро K3 (PUE + скользящее окно)"]
 ```
 
 - **Состав компонентов и потоки данных ([docs/ARCHITECTURE.md](../../ARCHITECTURE.md)):**
@@ -171,7 +172,6 @@ flowchart TD
 
 | Незавершенная задача / технический долг | Причина / приоритет | Ответственный |
 | :--- | :--- | :--- |
-| Загрузка полного 3-летнего архива цен ENTSO-E (код `--last-days` и индекс `recommendations` уже вмержены в `develop` через `PR #21`) | Требуется активный токен ENTSO-E и разовый запуск бэкфилла; высокий приоритет | Леонов Б. П. |
 | Ревью и слияние `PR #24` (выравнивание веба по K4 и подключение к FastAPI, `ID24_EGF-37`, `ID24_EGF-38`) | Реализовано на ветке, ожидает ревью и слияния в `develop`; высокий приоритет для закрытия v0.5 | Томов М. С. |
 | Ревью и слияние `PR #25` (эндпоинты реестра ЦОД `/api/v1/datacenters`, `ID24_EGF-36`) и утверждение `ADR-004` | Реализовано на ветке, ожидает ревью и слияния в `develop`; средний приоритет | Зейферт А. С. |
 | Выставление тега `v0.5` в `master` и живой прогон учебного инцидента на Compose-стеке | Зависит от слияния PR #24, #25; высокий приоритет | Леонов Б. П., Витрик Г. С. |
