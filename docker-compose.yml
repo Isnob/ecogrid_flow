@@ -59,7 +59,7 @@ services:
       POSTGRES_DB: ${POSTGRES_DB:-ecogrid}
       POSTGRES_USER: ${POSTGRES_USER:-ecogrid}
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-ecogrid_dev_password}
-      API_TOKEN: ${API_TOKEN:-}
+      API_TOKEN: ${API_TOKEN:?Set API_TOKEN in .env}
       API_CORS_ORIGINS: ${API_CORS_ORIGINS:-http://localhost:5173,http://127.0.0.1:5173}
     depends_on:
       postgres:
@@ -83,11 +83,11 @@ services:
     sysctls:
       net.ipv6.conf.all.disable_ipv6: '1'
     ports:
-      - "${WEB_BIND_ADDRESS:-127.0.0.1}:${WEB_PORT:-8080}:80"
+      - "127.0.0.1:${WEB_PORT:-8080}:80"
       - "127.0.0.1:${API_PORT:-8000}:8000"
       - "127.0.0.1:${POSTGRES_PORT:-5432}:5432"
     volumes:
-      - ./infra/nginx/web.conf:/etc/nginx/conf.d/default.conf:ro
+      - ./infra/nginx/web.conf.template:/etc/nginx/templates/default.conf.template:ro
       - ./infra/nginx/stream.conf:/etc/nginx/stream.conf:ro
     depends_on:
       api:

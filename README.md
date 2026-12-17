@@ -70,8 +70,8 @@
    docker compose ps
    ```
    После обновления уже собранного стека выполни `docker compose up -d --build`.
-   [Веб-калькулятор](http://localhost:8080/) доступен на `WEB_PORT` и использует мок. На том же адресе Nginx проксирует [`/health`](http://localhost:8080/health), [Swagger UI](http://localhost:8080/docs) и запросы под `/api/`. В Swagger нажать **Authorize** и ввести значение `API_TOKEN`. Для доступа с другого origin задать его в `API_CORS_ORIGINS`.
-   По умолчанию опубликованные порты доступны на loopback. `WEB_BIND_ADDRESS` управляет адресом веб-порта. Для локальных подключений сохраняются `API_PORT` и `POSTGRES_PORT`.
+   Веб-калькулятор доступен на `http://localhost:8080/`. Введи значение `API_TOKEN` в поле «Bearer-токен API». Страница держит его в поле ввода и отправляет в заголовке `Authorization` запроса `POST /api/v1/recommendations`. Nginx передаёт заголовок, а FastAPI проверяет токен.
+   Порты опубликованы на loopback. Для публикации веб-интерфейса используй HTTPS.
 3. Проверить подключение к БД:
    ```shell
    docker compose exec postgres psql -U ecogrid -d ecogrid -c "SELECT datacenter_id FROM datacenters;"
