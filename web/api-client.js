@@ -1,7 +1,7 @@
 (function exposeApiClient(globalScope) {
     'use strict';
 
-    const RECOMMENDATIONS_URL = '/api/v1/recommendations';
+    const RECOMMENDATIONS_URL = '/calculator/recommendations';
     const ERROR_CODES = {
         401: 'unauthorized',
         422: 'invalid_request',

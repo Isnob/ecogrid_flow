@@ -35,6 +35,7 @@ function response(status, body) {
     });
     assert.deepEqual(result, success);
     assert.equal(captured.url, RECOMMENDATIONS_URL);
+    assert.equal(captured.url, '/calculator/recommendations');
     assert.equal(captured.options.method, 'POST');
     assert.equal(captured.options.headers['Content-Type'], 'application/json');
     assert.equal(captured.options.headers.Authorization, undefined);

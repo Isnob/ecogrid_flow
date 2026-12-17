@@ -86,7 +86,7 @@ services:
     sysctls:
       net.ipv6.conf.all.disable_ipv6: '1'
     ports:
-      - "${WEB_BIND_ADDRESS:-127.0.0.1}:${WEB_PORT:-8080}:80"
+      - "127.0.0.1:${WEB_PORT:-8080}:80"
       - "127.0.0.1:${API_PORT:-8000}:8000"
       - "127.0.0.1:${POSTGRES_PORT:-5432}:5432"
     volumes:

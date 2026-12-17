@@ -70,8 +70,8 @@
    docker compose ps
    ```
    После обновления уже собранного стека выполни `docker compose up -d --build`.
-   [Веб-калькулятор](http://localhost:8080/) доступен на `WEB_PORT` и отправляет запросы в живой FastAPI через same-origin `/api/`. Nginx подставляет Bearer-токен из серверной переменной `API_TOKEN`, поэтому секрет не попадает в HTML/JavaScript и не хранится в браузере. На том же адресе доступны [`/health`](http://localhost:8080/health) и [Swagger UI](http://localhost:8080/docs). При прямом обращении к API на `API_PORT` токен по-прежнему нужно передавать в `Authorization: Bearer …`. Для доступа с другого origin задать его в `API_CORS_ORIGINS`.
-   По умолчанию опубликованные порты доступны на loopback. `WEB_BIND_ADDRESS` управляет адресом веб-порта. Для локальных подключений сохраняются `API_PORT` и `POSTGRES_PORT`.
+   Веб-калькулятор доступен на `http://localhost:8080/`. Его локальный маршрут `POST /calculator/recommendations` принимает JSON и проксирует только расчёт рекомендаций. Nginx добавляет серверный `API_TOKEN` на этом маршруте.
+   Для запросов к защищённому API под `/api/` передавай собственный `Authorization: Bearer …`. Nginx передаёт этот заголовок в FastAPI. Веб-порт опубликован на loopback, как и порты `API_PORT` и `POSTGRES_PORT`. Маршрут калькулятора предназначен для локального запуска.
 3. Проверить подключение к БД:
    ```shell
    docker compose exec postgres psql -U ecogrid -d ecogrid -c "SELECT datacenter_id FROM datacenters;"
