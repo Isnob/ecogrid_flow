@@ -1,27 +1,27 @@
 # Семинар 11. Эксплуатация и сопровождение
 
 **Дата:** 15.12.2026  
-**Статус:** Оформлено на базе фактической конфигурации Docker Compose, `services/observability.py` и `README.md`  
+**Статус:** Оформлено на базе фактической конфигурации [Docker Compose](../../../../docker-compose.yml), [`services/observability.py`](../../../../services/observability.py) и [README.md](../../../../README.md)  
 **Владелец инфраструктуры:** Александр Зейферт (Lead Backend / DevOps)
 
 ---
 
 ## 1. Целевые показатели обслуживания
 
-Целевые эксплуатационные метрики зафиксированы в [docs/REQUIREMENTS.md](../../../REQUIREMENTS.md):
+Целевые эксплуатационные метрики зафиксированы в [docs/REQUIREMENTS.md](../../../REQUIREMENTS.md#22-надежность-и-доступность-reliability--availability):
 
 | Показатель | Требование | Целевое значение | Фактическое состояние (15.12.2026) |
 | :--- | :--- | :--- | :--- |
-| **Время восстановления (RTO)** | `NFR-REL-02` | $\le 30$ с (перезапуск контейнера `unless-stopped` + `/health`) | Настроено в `docker-compose.yml` (`interval: 5s`, `restart: unless-stopped`) |
-| **Деградация при сбое внешних API** | `NFR-REL-03` | 100% ответов в режиме Fallback, погрешность оценки $\le 15\%$ | Реализовано в ядре K3 (медиана за 3 недели, `is_fallback = true`) |
-| **Структурированное логирование** | `NFR-MAINT-03` | 100% логов в `stdout` в формате JSON Lines (JSONL) | Реализовано в `services/observability.py` и `infra/logging/stream.py` |
-| **Доступность 24/7/365 (Uptime)** | `NFR-REL-01` | $\ge 99.9\%$ ($\le 43$ мин простоя/мес) | Перенесено во 2-й семестр (Release 1.0) |
+| **Время восстановления (RTO)** | [`NFR-REL-02`](../../../REQUIREMENTS.md#22-надежность-и-доступность-reliability--availability) | $\le 30$ с (перезапуск контейнера `unless-stopped` + `/health`) | Настроено в [`docker-compose.yml`](../../../../docker-compose.yml) (`interval: 5s`, `restart: unless-stopped`) |
+| **Деградация при сбое внешних API** | [`NFR-REL-03`](../../../REQUIREMENTS.md#22-надежность-и-доступность-reliability--availability) | 100% ответов в режиме Fallback, погрешность оценки $\le 15\%$ | Реализовано в [ядре K3](../../../../services/engine/engine.py) (медиана за 3 недели, `is_fallback = true`, [ADR-001](../../../adr/ADR-001-engine-input-data.md#2-горизонт-расчета-fallback-и-формат-результата)) |
+| **Структурированное логирование** | [`NFR-MAINT-03`](../../../REQUIREMENTS.md#24-сопровождаемость-и-переносимость-maintainability--portability) | 100% логов в `stdout` в формате JSON Lines (JSONL) | Реализовано в [`services/observability.py`](../../../../services/observability.py) и [`infra/logging/stream.py`](../../../../infra/logging/stream.py) |
+| **Доступность 24/7/365 (Uptime)** | [`NFR-REL-01`](../../../REQUIREMENTS.md#22-надежность-и-доступность-reliability--availability) | $\ge 99.9\%$ ($\le 43$ мин простоя/мес) | Перенесено во 2-й семестр (Release 1.0) |
 
 ---
 
 ## 2. Конфигурация и секреты
 
-Конфигурация передаётся через файл `.env` (исключён из Git, шаблон — `.env.example`):
+Конфигурация передаётся через файл `.env` (исключён из Git, шаблон — [`.env.example`](../../../../.env.example)):
 
 | Переменная | Назначение | Значение по умолчанию / источник |
 | :--- | :--- | :--- |
@@ -36,16 +36,16 @@
 
 ## 3. Наблюдаемость и проверки готовности (Healthchecks)
 
-1. **JSON Lines логирование (`services/observability.py`, `infra/logging/stream.py`):**
+1. **JSON Lines логирование ([`services/observability.py`](../../../../services/observability.py), [`infra/logging/stream.py`](../../../../infra/logging/stream.py)):**
    - Каждый лог содержит поля `timestamp` (ISO 8601 UTC), `level` (`INFO`/`WARNING`/`ERROR`), `trace_id`, `component`, `execution_time_ms` и `message`.
    - Секреты (`securityToken=...`, `Bearer ...`) автоматически маскируются регулярным выражением `_secrets` на `[redacted]`.
-   - Nginx-логи (`web` и `egress`) передают `$request_id` как `trace_id` для сквозной трассировки запроса.
-2. **Healthchecks в `docker-compose.yml`:**
+   - Nginx-логи (`web` и `egress`, [`web.conf`](../../../../infra/nginx/web.conf), [`egress.conf`](../../../../infra/nginx/egress.conf)) передают `$request_id` как `trace_id` для сквозной трассировки запроса.
+2. **Healthchecks в [`docker-compose.yml`](../../../../docker-compose.yml):**
    - `postgres`: `pg_isready -U $POSTGRES_USER -d $POSTGRES_DB` (каждые 5 с).
    - `api`: HTTP GET `http://127.0.0.1:8000/health` (каждые 5 с).
    - `web`: `wget -q -O /dev/null http://127.0.0.1/health` (каждые 5 с).
    - `egress`: `wget -q -O /dev/null http://127.0.0.1:8080/health` (каждые 5 с).
-3. **Журнал качества данных:** таблица `etl_dq_log` в PostgreSQL фиксирует отбракованные записи и пропуски при работе ETL.
+3. **Журнал качества данных:** таблица [`etl_dq_log`](../../../data/ERD.md#происхождение-данных-и-журнал) в PostgreSQL ([init.sql](../../../../infra/db/init.sql)) фиксирует отбракованные записи и пропуски при работе ETL.
 
 ---
 
