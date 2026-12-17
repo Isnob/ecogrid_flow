@@ -89,7 +89,7 @@ def test_fetch_request_and_real_response(monkeypatch, xml_fixture):
         'securityToken': 'test-token-not-a-secret', 'documentType': 'A44',
         'in_Domain': '10Y1001A1001A46L', 'out_Domain': '10Y1001A1001A46L',
         'periodStart': '202511142300', 'periodEnd': '202511152300',
-    }, timeout=30)
+    }, timeout=90)
 
 
 @pytest.mark.parametrize('status', [200, 401])
@@ -180,3 +180,16 @@ def test_main_succeeds_when_at_least_one_zone_succeeds(monkeypatch):
 def test_main_succeeds_when_all_zones_return_empty_without_errors(monkeypatch):
     _mock_pipeline_deps(monkeypatch, lambda *args, **kwargs: [])
     run_prices.main()
+
+
+@pytest.mark.parametrize("needs_backfill,expected_kwargs", [(True, {"last_days": 21}), (False, {})])
+def test_scheduler_runs_backfill_only_when_history_missing(monkeypatch, needs_backfill, expected_kwargs):
+    import scheduler
+
+    run_mock = Mock(return_value=(0, 0, 0))
+    monkeypatch.setattr(run_prices, "needs_history_backfill", lambda: needs_backfill)
+    monkeypatch.setattr(run_prices, "run_pipeline", run_mock)
+    monkeypatch.setattr(run_prices, "missing_zones_for_tomorrow", lambda: set())
+
+    scheduler.run_prices_job()
+    run_mock.assert_called_once_with(**expected_kwargs)

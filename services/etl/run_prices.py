@@ -27,8 +27,8 @@ STEPS = {"PT60M": timedelta(hours=1), "PT15M": timedelta(minutes=15)}
 # Сутки поставки на рынке Day-Ahead считаются по центральноевропейскому времени
 MARKET_TZ = ZoneInfo("Europe/Brussels")
 
-# ENTSO-E отдаёт за один запрос не больше года
-MAX_CHUNK_DAYS = 365
+# ENTSO-E отдаёт за один запрос до года, но крупные ответы часто рвутся по таймауту
+MAX_CHUNK_DAYS = 5
 
 
 def number(value, low, high):
@@ -264,6 +264,24 @@ def missing_zones_for_tomorrow() -> Set[str]:
             )
             zones = {row[0] for row in cur.fetchall()}
     return set(BIDDING_ZONES) - zones
+
+
+def needs_history_backfill(days: int = 21) -> bool:
+    """Проверяет, не хватает ли в БД истории цен для fallback хотя бы по одной зоне."""
+    today = datetime.now(MARKET_TZ).date()
+    start = _market_midnight(today - timedelta(days=days))
+    end = _market_midnight(today)
+    with get_connection() as conn:
+        with conn.cursor() as cur:
+            cur.execute(
+                """SELECT bidding_zone FROM v_entsoe_prices_hourly
+                   WHERE hour_start >= %s AND hour_start < %s AND NOT is_estimated
+                   GROUP BY bidding_zone
+                   HAVING COUNT(*) >= %s""",
+                (start, end, (days - 1) * 24),
+            )
+            zones = {row[0] for row in cur.fetchall()}
+    return bool(set(BIDDING_ZONES) - zones)
 
 
 def _market_midnight(day: date) -> datetime:

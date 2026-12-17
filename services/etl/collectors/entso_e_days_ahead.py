@@ -54,7 +54,7 @@ def fetch_day_ahead_prices(
     }
 
     try:
-        response = requests.get(ENTSOE_API_URL, params=params, timeout=30)
+        response = requests.get(ENTSOE_API_URL, params=params, timeout=90)
     except requests.RequestException as e:
         # Текст исключения requests содержит адрес запроса вместе с токеном
         raise RuntimeError(f"Ошибка запроса к ENTSO-E ({bidding_zone}): {type(e).__name__}") from None
