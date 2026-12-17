@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>EcoGrid Flow — рекомендации</title>
-    <link rel="stylesheet" href="style.css?v=8">
+    <link rel="stylesheet" href="style.css?v=9">
 </head>
 <body>
     <header class="header">
@@ -95,10 +95,14 @@
                 <div id="recommendations" class="recommendations"></div>
                 <section class="glass-card chart-card">
                     <div class="chart-heading">
-                        <div><h3>Стоимость выбранных окон</h3><p id="chartCaption"></p></div>
-                        <span class="chart-unit">EUR/МВт⋅ч</span>
+                        <div><h3>Почасовые цены по ЦОД</h3><p id="chartCaption"></p></div>
+                        <div class="chart-filter">
+                            <label for="chartDatacenter">ЦОД на графике</label>
+                            <select id="chartDatacenter"></select>
+                        </div>
                     </div>
-                    <div id="costChart" class="cost-chart" role="img" aria-label="Почасовая стоимость рекомендованных окон"></div>
+                    <div id="chartLegend" class="price-legend"></div>
+                    <div id="costChart" class="cost-chart line-chart" role="img" aria-label="Почасовые цены по ЦОД, время UTC"></div>
                 </section>
                 <details class="glass-card debug-card">
                     <summary>Показать ответ API</summary>
@@ -108,6 +112,6 @@
         </section>
     </main>
     <script src="api-client.js?v=3"></script>
-    <script src="script.js?v=10"></script>
+    <script src="script.js?v=11"></script>
 </body>
 </html>
