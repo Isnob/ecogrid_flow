@@ -57,8 +57,12 @@ def next_prices_attempt(now: datetime, tomorrow_loaded: bool) -> datetime:
 
 
 def run_prices_job() -> datetime:
-    """Загружает цены за сегодня и завтра и возвращает время следующей загрузки."""
-    run_prices.run_pipeline()
+    """Загружает цены (при нехватке истории — с 21-дневным fallback) и возвращает время следующей загрузки."""
+    if run_prices.needs_history_backfill():
+        logger.info("В БД не хватает 21-дневной истории цен — запускаю дозагрузку для fallback")
+        run_prices.run_pipeline(last_days=21)
+    else:
+        run_prices.run_pipeline()
 
     missing = run_prices.missing_zones_for_tomorrow()
     now = datetime.now(run_prices.MARKET_TZ)
